@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const crypto = require('node:crypto');
 const root = path.resolve(__dirname, '../..');
 const math = require(path.join(root,'PersonalFinance.AdminMvc/wwwroot/js/category-customization.js'));
 const manifest = JSON.parse(fs.readFileSync(path.join(root,'shared/category-customization/catalog.json'),'utf8'));
@@ -9,6 +10,10 @@ const sandbox={window:{}};
 vm.runInNewContext(fs.readFileSync(path.join(root,'PersonalFinance.AdminMvc/wwwroot/js/category-catalog.js'),'utf8'),sandbox);
 let passed=0;
 function check(name, body){body();passed++;console.log('PASS '+name);}
+check('Canonical provenance is independent of Windows text line endings',()=>{
+ const raw=fs.readFileSync(path.join(root,'shared/category-customization/catalog.json'),'utf8').replaceAll('\r\n','\n');
+ assert.equal(sandbox.window.owliCategoryCatalog.manifestSha256,crypto.createHash('sha256').update(raw).digest('hex'));
+});
 check('All 44 icon identifiers, labels and ordering match canonical manifest',()=>{
  const expected=manifest.groups.flatMap(g=>g.icons.map(i=>[i.key,i.label]));
  assert.equal(expected.length,44);

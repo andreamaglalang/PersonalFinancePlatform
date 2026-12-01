@@ -4,7 +4,7 @@ namespace PersonalFinance.Domain.Categories;
 public sealed record CategoryIconDefinition(string Key, string Label, string Group, string GroupLabel);
 public static class CategoryCatalog
 {
-    public const string ManifestSha256 = "6d48a06586db41bdacaf2a95ef37e3f9e72c2014c8dd3433c132679d3e8956de";
+    public const string ManifestSha256 = "7ea147b8839e051a97161b71a9e01f9f24d1158941e675326c232e2b4c6dd6bd";
     public static readonly System.Collections.Generic.IReadOnlyList<CategoryIconDefinition> Icons = new CategoryIconDefinition[]
     {
         new("food", "Food", "food_drinks", "Food & drinks"),

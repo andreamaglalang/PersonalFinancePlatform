@@ -2,7 +2,8 @@
 import hashlib,html,json,re,sys,xml.etree.ElementTree as ET
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
-raw=(root/'shared/category-customization/catalog.json').read_bytes()
+# Git/Windows may translate text endings. Provenance must be identical on Linux CI and Windows.
+raw=(root/'shared/category-customization/catalog.json').read_bytes().replace(b'\r\n',b'\n')
 data=json.loads(raw); checksum=hashlib.sha256(raw).hexdigest()
 icons=[dict(icon,group=g['key'],groupLabel=g['label']) for g in data['groups'] for icon in g['icons']]
 assert len(icons)==44 and len({i['key'] for i in icons})==44 and len(data['presets'])==16
