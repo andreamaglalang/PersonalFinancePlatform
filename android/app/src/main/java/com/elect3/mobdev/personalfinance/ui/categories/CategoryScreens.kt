@@ -1,5 +1,7 @@
 package com.elect3.mobdev.personalfinance.ui.categories
 
+import com.elect3.mobdev.personalfinance.ui.components.*
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -339,11 +341,13 @@ internal fun CatalogMessageBanner(catalog: CategoryCatalogViewModel, state: Cate
     val success = message.kind in setOf(CatalogMessageKind.Added, CatalogMessageKind.Updated, CatalogMessageKind.Deleted,
         CatalogMessageKind.Deactivated, CatalogMessageKind.Reactivated)
     Box(Modifier.fillMaxSize().navigationBarsPadding().padding(start = 16.dp, end = 16.dp, bottom = 96.dp), contentAlignment = Alignment.BottomCenter) {
-        Surface(shape = LocalOwliShapes.current.alert, color = if (success) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.errorContainer,
-            contentColor = if (success) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onErrorContainer, shadowElevation = 6.dp) {
-            Text(if (success && catalog.demo) stringResource(R.string.cs_demo_status, text) else text,
-                style = LocalOwliTypography.current.label,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp).semantics { liveRegion = LiveRegionMode.Polite })
+        val (background, foreground) = feedbackColors(catalogFeedback(message.kind))
+        Surface(shape = LocalOwliShapes.current.alert, color = background,
+            contentColor = foreground, shadowElevation = 6.dp) {
+            Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp).semantics { liveRegion = LiveRegionMode.Polite }, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Icon(painterResource(if (success) R.drawable.ic_cat_check else R.drawable.ic_owli_alert), null, modifier = Modifier.size(18.dp))
+                Text(if (success && catalog.demo) stringResource(R.string.cs_demo_status, text) else text, style = LocalOwliTypography.current.label)
+            }
         }
     }
 }

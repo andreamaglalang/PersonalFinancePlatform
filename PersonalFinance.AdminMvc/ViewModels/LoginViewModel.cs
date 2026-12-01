@@ -10,6 +10,8 @@ public sealed class LoginViewModel
     public string Password { get; set; } = string.Empty;
     public string? ReturnUrl { get; set; }
     public string? Message { get; set; }
+    [Microsoft.AspNetCore.Mvc.ModelBinding.BindNever]
+    public FeedbackKind MessageKind { get; set; } = FeedbackKind.Error;
 }
 
 public sealed class RegisterViewModel

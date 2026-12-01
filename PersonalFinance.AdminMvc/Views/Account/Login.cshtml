@@ -17,19 +17,19 @@
         <p class="sub">Access your finances securely.</p>
         @if (!string.IsNullOrEmpty(Model.Message))
         {
-            <p class="notice login-notice" role="alert"><partial name="_NavIcon" model='"alert"' />@Model.Message</p>
+            <p class="notice login-notice feedback @FeedbackPresentation.Css(Model.MessageKind)" role="alert"><partial name="_NavIcon" model='"alert"' />@Model.Message</p>
         }
         @if (TempData["RegistrationNotice"] is string registrationNotice)
         {
-            <p class="success-notice" role="status">@registrationNotice</p>
+            <p class="success-notice feedback feedback-success" role="status">@registrationNotice</p>
         }
         @if (TempData["SessionExpiredNotice"] is string expiredNotice && TempData.Peek("PasswordChangedNotice") is null)
         {
-            <p class="notice login-notice" role="alert"><partial name="_NavIcon" model='"alert"' />@expiredNotice</p>
+            <p class="notice feedback feedback-warning" role="alert"><partial name="_NavIcon" model='"alert"' />@expiredNotice</p>
         }
         @if (TempData["PasswordChangedNotice"] is string passwordChangedNotice)
         {
-            <p class="success-notice" role="status">@passwordChangedNotice</p>
+            <p class="success-notice feedback feedback-success" role="status">@passwordChangedNotice</p>
         }
         <form asp-controller="Account" asp-action="Login" method="post" data-busy="Signing in…">
             <input type="hidden" asp-for="ReturnUrl" />

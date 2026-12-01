@@ -47,9 +47,11 @@ internal static class E2eRegressionChecks
             foreach (System.Text.RegularExpressions.Match token in System.Text.RegularExpressions.Regex.Matches(line, @"var\((--[\w-]+)"))
                 if (!css.Contains(token.Groups[1].Value + ":", StringComparison.Ordinal) && !site.Contains(token.Groups[1].Value + ":", StringComparison.Ordinal))
                     throw new InvalidOperationException($"Budget status text uses undefined colour token {token.Groups[1].Value}.");
-        // E7: with no category of the chosen type the form must say so and link to adding one.
+        // E7: empty category state offers the inline add action without discarding a financial draft.
         var create = File.ReadAllText(MvcProject.FindFile("Areas", "Member", "Views", "Activity", "Create.cshtml"));
-        if (!create.Contains("data-no-categories", StringComparison.Ordinal) || !create.Contains("asp-controller=\"Categories\"", StringComparison.Ordinal))
+        var inlineActions = File.ReadAllText(MvcProject.FindFile("Views", "Shared", "_InlineCategoryActions.cshtml"));
+        if (!create.Contains("data-no-categories", StringComparison.Ordinal) || !create.Contains("_InlineCategoryActions", StringComparison.Ordinal)
+            || !inlineActions.Contains("data-inline-add", StringComparison.Ordinal))
             throw new InvalidOperationException("Add transaction must explain when no category of the chosen type exists.");
         // F1-F3 (financial integrity): identities and versions come from the form the user opened, never re-read at submit.
         var goalsController = File.ReadAllText(MvcProject.FindFile("Areas", "Member", "Controllers", "SavingsGoalsController.cs"));

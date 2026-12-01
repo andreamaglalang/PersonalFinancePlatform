@@ -1,5 +1,7 @@
 package com.elect3.mobdev.personalfinance.ui.transactions
 
+import com.elect3.mobdev.personalfinance.ui.components.*
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -852,7 +854,8 @@ private fun LoadingPanel(label: String) {
 
 @Composable
 private fun MessagePanel(title: String, message: String, isError: Boolean = false, actions: @Composable () -> Unit) {
-    Surface(shape = LocalOwliShapes.current.group, color = if (isError) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.surface,
+    val (background, foreground) = feedbackColors(if (isError) FeedbackKind.Error else FeedbackKind.Information)
+    Surface(shape = LocalOwliShapes.current.group, color = background, contentColor = foreground,
         border = BorderStroke(1.dp, LocalOwliColors.current.hairline), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(title, style = LocalOwliTypography.current.bodyStrong, modifier = Modifier.semantics { heading(); liveRegion = LiveRegionMode.Polite })

@@ -8,7 +8,7 @@
 </header>
     @if (TempData["BudgetNotice"] is string notice)
     {
-        <p class="success-notice" role="status">@notice</p>
+        <p class="success-notice feedback feedback-success" role="status">@notice</p>
     }
 <section class="card category-list budget-list" aria-label="Monthly budgets for the signed-in account">
     <form asp-action="Index" method="get" class="category-filters" data-busy="Loading budgets…">

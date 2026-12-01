@@ -1,5 +1,7 @@
 package com.elect3.mobdev.personalfinance.ui.account
 
+import com.elect3.mobdev.personalfinance.ui.components.*
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -36,6 +38,7 @@ internal fun LiveAccountEditor(live: LiveAccountPlanRepository, password: Boolea
     var fresh by remember { mutableStateOf("") }
     var confirm by remember { mutableStateOf("") }
     var message by remember { mutableStateOf<String?>(null) }
+    var messageKind by remember { mutableStateOf(FeedbackKind.Error) }
     // Field messages for the password form (index 0 current, 1 new, 2 confirm); cleared when that field changes.
     var fieldErrors by remember { mutableStateOf(mapOf<Int, String>()) }
     val resources = LocalContext.current.resources
@@ -72,7 +75,7 @@ internal fun LiveAccountEditor(live: LiveAccountPlanRepository, password: Boolea
                     Text(email)
                     OutlinedTextField(name, { if (it.length <= 100) name = it }, enabled = !busy, label = { Text("Display name") }, singleLine = true)
                 }
-                message?.let { Text(it, color = if (finished) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error) }
+                message?.let { FeedbackMessage(it, messageKind) }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     TextButton(enabled = !busy, onClick = { current = ""; fresh = ""; confirm = ""; onClose(); if (password && finished) onSessionEnded() }) { Text("Close") }
                     if (!finished && !password) TextButton(enabled = !busy, onClick = { scope.launch { load() } }) { Text("Reload") }
@@ -92,13 +95,13 @@ internal fun LiveAccountEditor(live: LiveAccountPlanRepository, password: Boolea
                         message = null
                         if (!valid) message = if (password) null else "Enter your full name."
                         else scope.launch {
-                            busy = true; message = null
+                            busy = true; message = null; messageKind = FeedbackKind.Error
                             val result = if (password) live.changePassword(current, fresh, confirm) else live.updateProfile(name, version)
                             when(result) {
-                                is FinanceResult.Success -> { finished = true; message = if (password) "Password changed. Sign in again." else "Profile saved." }
+                                is FinanceResult.Success -> { messageKind = FeedbackKind.Success; finished = true; message = if (password) "Password changed. Sign in again." else "Profile saved." }
                                 is FinanceResult.Failure -> {
                                     message = liveFailure(result.reason, true, account = true, message = result.message)
-                                    if (password && result.reason in uncertainFailures) { finished = true; message = "Password change could not be confirmed. Sign in again to check; do not resubmit automatically." }
+                                    if (password && result.reason in uncertainFailures) { messageKind = FeedbackKind.Warning; finished = true; message = "Password change could not be confirmed. Sign in again to check; do not resubmit automatically." }
                                 }
                             }
                             if (password) { current = ""; fresh = ""; confirm = ""; if (finished) onPasswordChanged(result is FinanceResult.Success) }

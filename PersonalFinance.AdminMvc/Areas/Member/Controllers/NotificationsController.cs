@@ -20,6 +20,7 @@ public sealed class NotificationsController(NotificationsApiClient notifications
     public async Task<IActionResult> Index([FromQuery] MemberNotificationIndexViewModel model, CancellationToken ct)
     {
         model.Notice = TempData["NotificationNotice"] as string;
+        model.NoticeKind = Enum.TryParse<FeedbackKind>(TempData["NotificationKind"] as string, out var kind) ? kind : FeedbackKind.Information;
         if (model.Page < 1 || (long)(model.Page - 1) * NotificationsApiClient.PageSize > int.MaxValue)
         {
             Response.StatusCode = 400;
@@ -64,6 +65,7 @@ public sealed class NotificationsController(NotificationsApiClient notifications
             await MemberSessionGate.RejectAsync(User, sessions, HttpContext);
             return RedirectToAction("Login", "Account");
         }
+        TempData["NotificationKind"] = FeedbackPresentation.ReadResult(result).ToString();
         TempData["NotificationNotice"] = result == 204 ? success
             : result == 404 ? "That notification is no longer available." : MemberSessionGate.Message(result, mutation: true);
         return RedirectToAction(nameof(Index), new { UnreadOnly = unreadOnly, Page = page < 1 ? 1 : page });

@@ -14,7 +14,7 @@
     </header>
     <partial name="_PlanNavigation" />
     @if (Model.Error is not null) { <p class="notice login-notice" role="alert">@Model.Error</p> }
-    @if (Model.Notice is not null) { <p class="notice login-notice" role="status">@Model.Notice</p> }
+    @if (Model.Notice is not null) { <p class="feedback feedback-success" role="status">@Model.Notice</p> }
     <nav class="plan-month" aria-label="Budget month">
         @if (month.Year > 1 || month.Month > 1) { <a class="member-btn member-btn-secondary" aria-label="Previous month" href="@Url.Action("Index", new { Month = month.AddMonths(-1).ToString("yyyy-MM", invariant) })">‹</a> }
         <details class="plan-month-picker"><summary>@month.ToString("MMMM yyyy", invariant)</summary>

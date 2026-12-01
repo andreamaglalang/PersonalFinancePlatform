@@ -142,3 +142,15 @@
 - Raw: raw/owli/2026-11-28-phase9-corrections.md
 - Updated: financial invariants and integration/deployment contracts
 - Verified: 690 numbered .NET/SQL/worker checks plus MVC/ReportsContract; Android687/693; lint0errors. No production/device certification.
+
+## [2026-12-01] verify | Focused semantic feedback correction
+- Disposition: local branch from approved dev5342a236; not pushed, merged or activated.
+- Raw: raw/owli/2026-12-01-semantic-feedback.md
+- Updated: semantic feedback article/index; presentation only, no financial contracts.
+- Verified: MVC61 semantic assertions plus existing UI harness; Android77 focused JVM tests, debug APK and instrumentation compilation. Device/install and live MVC activation not performed.
+
+## [2026-12-01] verify | Inline category management
+- Disposition: local enhancement after separate semantic-feedback commit; not published or activated.
+- Raw: raw/owli/2026-12-01-inline-categories.md
+- Updated: inline category article/index and focused implementation guide.
+- Verified: MVC gateway19/browser26; existing MVC harness; Android106 JVM tests. No operational financial writes or device installation.

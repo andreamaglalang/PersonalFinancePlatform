@@ -10,11 +10,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>@ViewData["Title"] — OWLI</title>
+    <script src="~/js/inline-categories.js" asp-append-version="true"></script>
     <script src="~/js/owli-ui.js" asp-append-version="true"></script>
     <link rel="icon" href="~/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/owlight.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/member.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/feedback.css" asp-append-version="true" />
 </head>
 <body class="member-shell">
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -75,5 +77,6 @@
             <button value="confirm">Log out</button>
         </form>
     </dialog>
+    <partial name="_InlineCategoryDialog" />
 </body>
 </html>

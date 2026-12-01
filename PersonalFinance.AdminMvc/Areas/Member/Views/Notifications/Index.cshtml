@@ -16,7 +16,7 @@
     }
     @if (Model.Notice is not null)
     {
-        <p class="notice" role="status">@Model.Notice</p>
+        <p class="feedback @FeedbackPresentation.Css(Model.NoticeKind)" role="status">@Model.Notice</p>
     }
 
     <form class="member-filter member-filter-notify" method="get" asp-action="Index" asp-route-Page="1">
@@ -74,7 +74,7 @@
                     var manilaTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(notification.CreatedAtUtc, DateTimeKind.Utc), manilaZone);
                     <li class="member-list-item@(unread ? " member-list-item-unread" : "")">
                         <div class="member-list-main">
-                            <span class="member-notification-icon" aria-hidden="true"><partial name="_NavIcon" model="icon" /></span>
+                            <span class="member-notification-icon @FeedbackPresentation.Css(FeedbackPresentation.Notification(notification.Type))" aria-hidden="true"><partial name="_NavIcon" model="icon" /></span>
                             <p class="member-list-title">
                                 <span class="member-list-message">@notification.Message</span>
                                 @if (unread)

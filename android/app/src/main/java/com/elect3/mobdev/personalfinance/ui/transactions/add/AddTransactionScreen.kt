@@ -1,5 +1,7 @@
 package com.elect3.mobdev.personalfinance.ui.transactions.add
 
+import com.elect3.mobdev.personalfinance.ui.components.*
+
 import androidx.compose.foundation.BorderStroke
 import com.elect3.mobdev.personalfinance.ui.auth.owliFieldColors
 import androidx.activity.compose.BackHandler
@@ -124,11 +126,11 @@ fun AddTransactionScreen(model: AddTransactionViewModel, state: AddTransactionUi
                     is FormSaveState.Failed -> ErrorText(if (state.foreignCurrency && save.reason == FinanceFailure.InvalidInput)
                         R.string.fx_conversion_rejected else R.string.form_save_failed)
                     is FormSaveState.OutcomeUnknown -> {
-                        ErrorText(if (state.foreignCurrency && save.reason == UnknownCreationReason.ServerFailure)
-                            R.string.fx_conversion_server_failure else R.string.form_outcome_unknown)
+                        FeedbackMessage(stringResource(if (state.foreignCurrency && save.reason == UnknownCreationReason.ServerFailure)
+                            R.string.fx_conversion_server_failure else R.string.form_outcome_unknown), FeedbackKind.Warning)
                         if (!state.unknownEditing) TextButton(onClick = model::requestUnknownEdit) { Text(stringResource(R.string.form_edit_unknown)) }
                     }
-                    is FormSaveState.Succeeded -> Text(stringResource(if (account) R.string.form_account_success else R.string.form_offline_success))
+                    is FormSaveState.Succeeded -> FeedbackMessage(stringResource(if (account) R.string.form_account_success else R.string.form_offline_success), if (account) FeedbackKind.Success else FeedbackKind.Information)
                     else -> Unit
                 }
                 Button(onClick = { focus.clearFocus(); if (state.completed) model.back() else if (uncertainRetry) model.retryUnknown() else model.submit() },
@@ -165,6 +167,8 @@ fun AddTransactionScreen(model: AddTransactionViewModel, state: AddTransactionUi
                     }
                 }
             }
+            com.elect3.mobdev.personalfinance.ui.categories.InlineCategoryActions(state.type, state.selectedCategoryId, editable,
+                onSaved = model::inlineCategory)
             // Prominent currency field: the account currency by default; other supported currencies are converted by the server.
             if (state.currency != null) CurrencyFieldCard(state.currency, state.baseCurrency, selectable = state.currencySelectable,
                 enabled = editable, onClick = { focus.clearFocus(); currencyOpen = true })

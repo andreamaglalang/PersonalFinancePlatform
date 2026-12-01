@@ -114,6 +114,8 @@ fun AddTransactionFlow(
     LaunchedEffect(catalog, picker, sessionKeys) {
         if (!demo) sessionKeys.collect { if (it != sessionKey) { catalog.invalidate(); if (picker !== catalog) picker.invalidate(); onClose() } }
     }
+    val inlineRevision = com.elect3.mobdev.personalfinance.ui.categories.LocalInlineCategoryAccess.current?.revision ?: 0
+    LaunchedEffect(inlineRevision) { if (inlineRevision > 0) { catalog.refresh(); if (picker !== catalog) picker.refresh() } }
     val catalogState by catalog.state.collectAsStateWithLifecycle()
     var nextKey by remember { mutableIntStateOf(0) }
     val stack = remember {
@@ -195,6 +197,7 @@ private fun FormStep(
     }
     LaunchedEffect(model) { model.preselect(category) }
     val state by model.state.collectAsStateWithLifecycle()
+    val chosen = state.categories.firstOrNull { it.categoryId == state.selectedCategoryId } ?: category
     RateReviewDialog(state, model)
     var discardAsk by remember { mutableStateOf(false) }
     var finished by remember { mutableStateOf(false) }
@@ -209,7 +212,7 @@ private fun FormStep(
     }
     val currentLeave by rememberUpdatedState(leave)
     DisposableEffect(model) { registerBack { currentLeave() }; onDispose { registerBack(null) } }
-    fun receipt(replayed: Boolean, queued: Boolean = false) = TransactionReceipt(state.type, category.name,
+    fun receipt(replayed: Boolean, queued: Boolean = false) = TransactionReceipt(state.type, chosen.name,
         formatTransactionAmount(checkNotNull(com.elect3.mobdev.personalfinance.ui.plan.typedAmount(state.amount)), checkNotNull(state.currency)),
         formatTransactionDate(state.date), demo = workflow == FormWorkflow.MockDemo, replayed = replayed, queuedOffline = queued,
         converted = if (queued) null else state.savedTransaction, baseCurrency = state.baseCurrency,
@@ -218,7 +221,7 @@ private fun FormStep(
     LaunchedEffect(state.completed) {
         if (state.completed && !finished && workflow == FormWorkflow.MockDemo && isCurrent()) {
             finished = true
-            demoLedger?.add(state.type, category, checkNotNull(com.elect3.mobdev.personalfinance.ui.plan.typedAmount(state.amount)), state.date,
+            demoLedger?.add(state.type, chosen, checkNotNull(com.elect3.mobdev.personalfinance.ui.plan.typedAmount(state.amount)), state.date,
                 state.description.trim().takeIf { it.isNotEmpty() })
             onCompleted(receipt(false))
         }
@@ -231,7 +234,7 @@ private fun FormStep(
         if ((succeeded != null || queued) && model.consumeSaveCompletion()) { finished = true; onCompleted(receipt(succeeded?.replayed ?: false, queued)) }
         else if (state.invalidated) onClose()
     }
-    AddTransactionScreen(model, state, FixedCategory(category, iconKey, onChange = leave, onBack = leave))
+    AddTransactionScreen(model, state, FixedCategory(chosen, if (chosen == category) iconKey else com.elect3.mobdev.personalfinance.ui.categories.CategoryVisuals.defaultIconKey(chosen.name, chosen.type), onChange = leave, onBack = leave))
     if (discardAsk) AlertDialog(onDismissRequest = { discardAsk = false },
         title = { Text(stringResource(R.string.tx_discard_title)) },
         text = { Text(stringResource(R.string.tx_discard_message)) },

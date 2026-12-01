@@ -308,6 +308,15 @@ fun OwliFinanceContent(
     val openNotifications: (() -> Unit)? = remember(authenticatedContentKey, authenticatedNotifications) {
         if (authenticatedContentKey != null && authenticatedNotifications != null) ({ notificationModel?.refresh(); notificationsOpen = true }) else null
     }
+    val inlineAccess = remember(authenticatedContentKey, authenticatedCategories, authenticatedCategoryWrites) {
+        val key = authenticatedContentKey
+        val reads = if (key == null) demo.categories else authenticatedCategories
+        val writes = if (key == null) demo.categories else authenticatedCategoryWrites
+        if (reads == null || writes == null) null else com.elect3.mobdev.personalfinance.ui.categories.InlineCategoryAccess(reads, writes,
+            { key == null || isSessionCurrent(key) }, { if (key != null && isSessionCurrent(key)) onSessionExpired(key) },
+            onCatalogConfirmed = { rows -> if (key != null && accountId != null && isSessionCurrent(key)) offlineCategoryCache?.merge(accountId, rows); Unit })
+    }
+    androidx.compose.runtime.CompositionLocalProvider(com.elect3.mobdev.personalfinance.ui.categories.LocalInlineCategoryAccess provides inlineAccess) {
     OwliApp(
         // Demo (no account scope) always uses the owner's sample Dashboard; it never reads account data.
         dashboardContent = if (account != null && accountDashboard != null) ({ accountDashboard(account.dashboardModel()) })
@@ -426,5 +435,6 @@ fun OwliFinanceContent(
             reviewRateBeforeSave = key != null && currencyPreferences.reviewRateBeforeSave,
             historicalQuotes = if (key == null) null else authenticatedQuotes as? com.elect3.mobdev.personalfinance.domain.currency.HistoricalExchangeRateQuoteRepository,
         )
+    }
     }
 }

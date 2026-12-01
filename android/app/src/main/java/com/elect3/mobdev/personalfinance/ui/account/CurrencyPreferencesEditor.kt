@@ -1,5 +1,7 @@
 package com.elect3.mobdev.personalfinance.ui.account
 
+import com.elect3.mobdev.personalfinance.ui.components.*
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -90,11 +92,8 @@ internal fun CurrencyPreferencesEditor(store: AccountCurrencyPreferences,baseCur
             if(saving) LinearProgressIndicator(Modifier.fillMaxWidth())
         }},confirmButton={
             Column(horizontalAlignment=Alignment.End,verticalArrangement=Arrangement.spacedBy(4.dp)) {
-                if(failed) Text(stringResource(R.string.prefs_currency_save_error),color=scheme.error,
-                    modifier=Modifier.semantics { liveRegion=LiveRegionMode.Polite })
-                if(saved) Text(stringResource(R.string.prefs_currency_saved),color=scheme.onSurface,
-                    style=MaterialTheme.typography.bodyMedium,
-                    modifier=Modifier.semantics { liveRegion=LiveRegionMode.Polite })
+                if(failed) FeedbackMessage(stringResource(R.string.prefs_currency_save_error), FeedbackKind.Error)
+                if(saved) FeedbackMessage(stringResource(R.string.prefs_currency_saved), FeedbackKind.Success)
                 TextButton(enabled=!saving,onClick=onClose){Text(stringResource(R.string.account_close))}
             }
         })
