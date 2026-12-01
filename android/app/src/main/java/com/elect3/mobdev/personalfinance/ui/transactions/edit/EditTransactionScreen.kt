@@ -194,6 +194,8 @@ fun EditTransactionScreen(model: EditTransactionViewModel, state: EditTransactio
             }
             Surface(shape = shapes.group, color = MaterialTheme.colorScheme.surface, border = BorderStroke(1.dp, colors.hairline)) {
                 Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    com.elect3.mobdev.personalfinance.ui.categories.InlineCategoryActions(state.original.type, state.categoryId, state.editable,
+                        onSaved = model::inlineCategory)
                     OutlinedButton(onClick = { focus.clearFocus(); categoryOpen = true }, enabled = state.editable && state.categories.isNotEmpty(),
                         shape = shapes.field, border = BorderStroke(1.dp, colors.hairline),
                         colors = ButtonDefaults.outlinedButtonColors(containerColor = colors.field, contentColor = MaterialTheme.colorScheme.onSurface),

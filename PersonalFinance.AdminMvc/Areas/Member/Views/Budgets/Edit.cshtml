@@ -21,6 +21,7 @@
                 @budget.PeriodMonth.ToString("yyyy-MM", System.Globalization.CultureInfo.InvariantCulture).</p>
         }
         <form class="member-form" method="post" asp-action="Edit" asp-route-id="@(budget?.BudgetId)" data-busy>
+            <partial name="_InlineCategoryActions" model='@(new PersonalFinance.AdminMvc.ViewModels.InlineCategoryField("CategoryId", "Expense", false, budget?.CategoryId))' />
             <div asp-validation-summary="ModelOnly" class="notice login-notice" role="alert"></div>
 
             <div class="member-field">

@@ -220,4 +220,30 @@ class EditTransactionViewModelTest {
         val f = Fixture(usd(billId = 3))
         try { assertFalse(f.state.canDelete); f.model.delete(); runCurrent(); assertTrue(f.deletes.isEmpty()) } finally { f.close() }
     }
+
+    @Test fun inlineCategoryPreservesUnsavedEditAndOriginalVersion() = runTest(main.dispatcher) {
+        val f = Fixture(); runCurrent()
+        f.model.amount("29.75"); f.model.description("Keep draft"); f.model.date(day.minusDays(2))
+        val before = f.state
+        val saved = Category(12, "Metro", TransactionType.Expense, null, true, false)
+        f.model.inlineCategory(saved, listOf(saved))
+        assertEquals(12, f.state.categoryId); assertEquals("Metro", f.state.categoryName)
+        assertEquals(before.amount, f.state.amount); assertEquals(before.description, f.state.description)
+        assertEquals(before.date, f.state.date); assertEquals(before.currency, f.state.currency)
+        assertEquals(before.original, f.state.original); assertEquals(v1, f.state.original.version)
+        assertTrue(f.calls.isEmpty()); f.close()
+    }
+
+    @Test fun lateCategoryReadCannotRemoveConfirmedInlineSelection() = runTest(main.dispatcher) {
+        val f = Fixture(); val deferred = kotlinx.coroutines.CompletableDeferred<FinanceResult<CategoryPage>>()
+        val reads = object : CategoryRepository { override suspend fun list(query: CategoryQuery) = deferred.await() }
+        val model = EditTransactionViewModel(usd(), "PHP", f.updates, reads)
+        val store = ViewModelStore().apply { put("late", model) }; runCurrent()
+        val saved = Category(15, "New category", TransactionType.Expense, null, true, false)
+        model.inlineCategory(saved, listOf(saved))
+        deferred.complete(FinanceResult.Success(CategoryPage(emptyList(), 1, 50, 0))); runCurrent()
+        assertEquals(15, model.state.value.categoryId)
+        assertEquals(listOf(saved), model.state.value.categories)
+        assertFalse(model.state.value.categoriesLoading); store.clear(); f.close()
+    }
 }

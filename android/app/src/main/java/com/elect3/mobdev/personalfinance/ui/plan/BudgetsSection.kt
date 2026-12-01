@@ -269,6 +269,8 @@ private fun BudgetDetailSheet(b: Budget, state: BudgetsState, vm: BudgetsViewMod
                 stringResource(if (b.remainingAmount.signum() < 0) R.string.budget_row_over else R.string.budget_row_left) to money(b.remainingAmount.abs(), b.baseCurrency),
                 stringResource(R.string.budget_row_alert) to stringResource(R.string.budget_alert_value, b.alertThresholdPct)))
             Text(statusText(b) + ". " + stringResource(R.string.budget_alert_note), style = typography.caption, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            com.elect3.mobdev.personalfinance.ui.categories.InlineCategoryActions(com.elect3.mobdev.personalfinance.domain.model.TransactionType.Expense, b.categoryId, state.canWrite,
+                onSaved = { _, all -> vm.inlineCategories(all) }, allowAdd = false)
             LimitField(limit, { limit = it; vm.clearFormError() }, R.string.budget_change_limit, b.baseCurrency)
             AlertChoices(alert) { alert = it }
             FormError(state.formError)
@@ -315,6 +317,8 @@ private fun CreateBudgetSheet(state: BudgetsState, vm: BudgetsViewModel, onClose
                         .semantics { selected = on }.heightIn(min = 40.dp).padding(horizontal = 14.dp, vertical = 10.dp))
                 }
             }
+            com.elect3.mobdev.personalfinance.ui.categories.InlineCategoryActions(com.elect3.mobdev.personalfinance.domain.model.TransactionType.Expense, categoryId, state.canWrite,
+                onSaved = { saved, all -> vm.inlineCategories(all); categoryId = saved.categoryId })
             LimitField(limit, { limit = it; vm.clearFormError() }, R.string.budget_limit, state.formCurrency)
             AlertChoices(alert) { alert = it }
             FormError(state.formError)

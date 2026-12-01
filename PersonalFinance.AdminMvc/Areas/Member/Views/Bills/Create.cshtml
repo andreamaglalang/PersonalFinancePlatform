@@ -38,6 +38,7 @@
                         <option value="@category.CategoryId" selected="@(Model.CategoryId == category.CategoryId)">@category.Name@(category.IsActive ? "" : " · Inactive")</option>
                     }
                 </select>
+                <partial name="_InlineCategoryActions" model='@(new PersonalFinance.AdminMvc.ViewModels.InlineCategoryField("CategoryId", "Expense", false))' />
                 <span asp-validation-for="CategoryId" class="member-field-error"></span>
             </div>
             <div class="member-field">

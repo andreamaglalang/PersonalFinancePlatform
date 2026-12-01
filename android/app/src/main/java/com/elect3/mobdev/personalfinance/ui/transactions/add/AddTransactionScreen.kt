@@ -167,6 +167,8 @@ fun AddTransactionScreen(model: AddTransactionViewModel, state: AddTransactionUi
                     }
                 }
             }
+            com.elect3.mobdev.personalfinance.ui.categories.InlineCategoryActions(state.type, state.selectedCategoryId, editable,
+                onSaved = model::inlineCategory)
             // Prominent currency field: the account currency by default; other supported currencies are converted by the server.
             if (state.currency != null) CurrencyFieldCard(state.currency, state.baseCurrency, selectable = state.currencySelectable,
                 enabled = editable, onClick = { focus.clearFocus(); currencyOpen = true })

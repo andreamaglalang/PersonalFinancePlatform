@@ -1,0 +1,13 @@
+@model PersonalFinance.AdminMvc.ViewModels.InlineCategoryField
+<div class="inline-category-actions" data-inline-category data-select="@Model.SelectId" data-type="@Model.Type"
+     data-admin="@Model.Admin.ToString().ToLowerInvariant()" data-fixed-id="@Model.FixedId"
+     data-options-url="@Url.Action("Options", "InlineCategories", new { area = "" })"
+     data-icon-url="@Url.Action("Icon", "InlineCategories", new { area = "" })"
+     data-save-url="@Url.Action("Save", "InlineCategories", new { area = "" })">
+    @if (!Model.FixedId.HasValue)
+    {
+        <button type="button" class="member-btn member-btn-secondary secondary" data-inline-add>Add category</button>
+    }
+    <button type="button" class="member-btn member-btn-secondary secondary" data-inline-edit>Edit category</button>
+    <span class="owli-caption" data-inline-result role="status"></span>
+</div>

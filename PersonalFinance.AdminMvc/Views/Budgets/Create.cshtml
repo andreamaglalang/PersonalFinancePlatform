@@ -14,7 +14,8 @@
                 <option value="@category.CategoryId">@category.Name (#@category.CategoryId)</option>
             }
         </select>
-        <span asp-validation-for="CategoryId"></span>
+        <partial name="_InlineCategoryActions" model='@(new PersonalFinance.AdminMvc.ViewModels.InlineCategoryField("CategoryId", "Expense", true))' />
+                <span asp-validation-for="CategoryId"></span>
         @if (Model.Categories.Count == 0)
         {
             <p>No active expense categories are available for selection.</p>

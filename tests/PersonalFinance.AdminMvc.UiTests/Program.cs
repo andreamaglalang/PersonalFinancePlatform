@@ -15,8 +15,11 @@ static void Check(bool condition, string description)
 
 if (args.Contains("--feedback-only")) { await FeedbackSemanticChecks.RunAsync(); return; }
 
+if (args.Contains("--inline-only")) { await InlineCategoryChecks.RunAsync(); return; }
+
 try
 {
+await InlineCategoryChecks.RunAsync();
 await FeedbackSemanticChecks.RunAsync();
 await AuthorizationChecks.Run();
 AuthenticationPreservationChecks.Run();

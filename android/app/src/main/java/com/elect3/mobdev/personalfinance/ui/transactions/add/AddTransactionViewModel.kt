@@ -226,6 +226,14 @@ class AddTransactionViewModel(
      * Category-first flow: the category was chosen on the picker screen. Applies its type and selects it.
      * Only active categories are accepted (the API rejects inactive ones for new transactions).
      */
+    fun inlineCategory(saved: Category, all: List<Category>) {
+        if (!editable() || saved.type != mutable.value.type || !saved.isActive) return
+        generation++; request?.cancel()
+        val visible = all.filter { it.type == mutable.value.type && it.isActive }
+        mutable.value = mutable.value.copy(categories = visible, selectedCategoryId = saved.categoryId,
+            loading = false, categoryError = null, page = 1, total = visible.size.toLong())
+    }
+
     fun preselect(category: Category) {
         if (!editable() || !category.isActive) return
         if (mutable.value.type != category.type) type(category.type)

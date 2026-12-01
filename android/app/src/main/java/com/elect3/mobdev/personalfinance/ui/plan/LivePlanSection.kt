@@ -279,6 +279,7 @@ private fun LivePlanEditor(live: LiveAccountPlanRepository, bills: Boolean, reco
     var reminder by remember { mutableStateOf(bill?.reminderDaysBefore?.toString() ?: "3") }
     var active by remember { mutableStateOf(bill?.isActive ?: true) }
     var options by remember { mutableStateOf<List<Category>>(emptyList()) }
+    var inlineCategory by remember { mutableStateOf<Category?>(null) }
     var categoryPage by remember { mutableIntStateOf(1) }
     var categoryTotal by remember { mutableLongStateOf(0) }
     var categoryId by remember { mutableStateOf(bill?.categoryId) }
@@ -291,7 +292,7 @@ private fun LivePlanEditor(live: LiveAccountPlanRepository, bills: Boolean, reco
         if (bills && categories != null) {
             busy = true
             val result = categories.list(CategoryQuery(type = TransactionType.Expense, page = categoryPage, pageSize = 100))
-            if (result is FinanceResult.Success) { options = result.value.items; categoryTotal = result.value.totalCount }
+            if (result is FinanceResult.Success) { options = (result.value.items + listOfNotNull(inlineCategory)).distinctBy { it.categoryId }; categoryTotal = result.value.totalCount }
             else error = R.string.bill_categories_failed
             busy = false
         }
@@ -308,6 +309,8 @@ private fun LivePlanEditor(live: LiveAccountPlanRepository, bills: Boolean, reco
             if (bills) {
                 OutlinedTextField(currency, { currency = it.uppercase().take(3) }, enabled = editable, label = { Text(stringResource(R.string.bill_field_currency)) })
                 Text(stringResource(R.string.bill_field_category))
+                com.elect3.mobdev.personalfinance.ui.categories.InlineCategoryActions(TransactionType.Expense, categoryId, editable,
+                    onSaved = { saved, all -> inlineCategory = saved; options = all.filter { it.type == TransactionType.Expense && it.isActive }; categoryId = saved.categoryId; categoryTotal = options.size.toLong(); categoryPage = 1 })
                 options.forEach { category -> SelectableOption(category.name, categoryId == category.categoryId, editable) { categoryId = category.categoryId } }
                 if (categoryPage > 1 || categoryPage * 100L < categoryTotal) FlowRow {
                     TextButton(enabled = editable && categoryPage > 1, onClick = { categoryPage-- }) { Text(stringResource(R.string.bill_categories_previous)) }

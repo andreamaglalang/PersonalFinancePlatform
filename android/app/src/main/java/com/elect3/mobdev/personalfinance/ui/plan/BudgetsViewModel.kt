@@ -141,6 +141,13 @@ class BudgetsViewModel(
         refresh()
     }
 
+    fun inlineCategories(all: List<Category>) {
+        if (!isSessionCurrent() || mutable.value.invalidated || mutable.value.saving) return
+        load?.cancel()
+        mutable.value = mutable.value.copy(loading = false, categories = all.filter { it.type == TransactionType.Expense && it.isActive }, categoriesFailed = false,
+            budgets = mutable.value.budgets.map { b -> all.firstOrNull { it.categoryId == b.categoryId }?.let { b.copy(categoryName = it.name) } ?: b })
+    }
+
     fun refresh() {
         if (mutable.value.invalidated) return
         load?.cancel()

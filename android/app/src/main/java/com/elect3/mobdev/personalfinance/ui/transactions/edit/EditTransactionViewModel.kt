@@ -90,6 +90,7 @@ class EditTransactionViewModel(
         "", "", original.transactionDate, "", 0, "")))
     val state = mutable.asStateFlow()
     private var save: Job? = null
+    private var categoryGeneration = 0L
 
     /** The form showing [t] exactly as the server has it. */
     private fun form(t: Transaction, s: EditTransactionUiState) = s.copy(original = t, amount = t.amount.setScale(2).toPlainString(),
@@ -111,15 +112,23 @@ class EditTransactionViewModel(
         if (match != null) s.copy(categoryId = match.categoryId, categoryName = match.name) else s
     }
 
+    fun inlineCategory(saved: Category, all: List<Category>) = edit { s ->
+        if (saved.type != s.original.type || !saved.isActive) s else { categoryGeneration++; s.copy(
+            categories = all.filter { it.type == s.original.type && it.isActive },
+            categoryId = saved.categoryId, categoryName = saved.name, categoriesLoading = false, categoriesFailed = false) }
+    }
+
     fun loadCategories() {
         val repository = categories ?: return
         if (mutable.value.categoriesLoading || mutable.value.locked) return
+        val generation = ++categoryGeneration
         mutable.value = mutable.value.copy(categoriesLoading = true, categoriesFailed = false)
         viewModelScope.launch {
             val type = mutable.value.original.type
             val result = try { repository.list(CategoryQuery(type = type, page = 1, pageSize = 50)) }
                 catch (cancelled: CancellationException) { throw cancelled } catch (_: Exception) { FinanceResult.Failure(FinanceFailure.Unavailable) }
             ensureActive()
+            if (generation != categoryGeneration) return@launch
             if (!isSessionCurrent()) { invalidate(); return@launch }
             mutable.value = when (result) {
                 is FinanceResult.Success -> mutable.value.copy(categoriesLoading = false,
