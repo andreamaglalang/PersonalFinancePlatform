@@ -426,7 +426,7 @@
     <string name="cs_badge_default">DEFAULT</string>
     <string name="cs_note">Categories in use can be deactivated, not deleted. Past transactions keep their category.</string>
     <string name="cs_note_reorder">Use the arrows to change the order. The order is used in the category picker.</string>
-    <string name="cs_account_note">Icons and order stay on this device. Other changes save to your account.</string>
+    <string name="cs_account_note">Category icons and colors save to your account. Picker order stays on this device.</string>
     <string name="cs_demo_note">Demo categories. Changes last only until you leave the demo and are never sent to an account.</string>
     <string name="cs_edit">Edit %1$s</string>
     <string name="cs_remove">Remove %1$s</string>
@@ -468,7 +468,7 @@
     <string name="ce_color">Colour</string>
     <string name="ce_color_current">Current colour %1$s</string>
     <string name="ce_icon">Icon</string>
-    <string name="ce_icon_device_note">Icons are saved on this device only. Your account stores the name, type and colour.</string>
+    <string name="ce_icon_device_note">Icons and colors are shared with your account. Automatic icons follow the category name.</string>
     <string name="ce_icon_demo_note">Demo only. Changes last until you leave the demo.</string>
     <string name="ce_save_add">Save category</string>
     <string name="ce_save_edit">Save changes</string>
@@ -898,4 +898,20 @@
     <string name="bill_error_category">Choose an expense category.</string>
     <string name="bill_error_currency">Use a supported three-letter currency, for example PHP or USD.</string>
     <string name="bill_error_reminder">Reminder days must be a whole number from 0 to 30.</string>
+    <string name="category_preset_violet">Violet</string>
+    <string name="category_preset_indigo">Indigo</string>
+    <string name="category_preset_blue">Blue</string>
+    <string name="category_preset_cyan">Cyan</string>
+    <string name="category_preset_teal">Teal</string>
+    <string name="category_preset_green">Green</string>
+    <string name="category_preset_lime">Lime</string>
+    <string name="category_preset_yellow">Yellow</string>
+    <string name="category_preset_amber">Amber</string>
+    <string name="category_preset_orange">Orange</string>
+    <string name="category_preset_red">Red</string>
+    <string name="category_preset_pink">Pink</string>
+    <string name="category_preset_fuchsia">Fuchsia</string>
+    <string name="category_preset_purple">Purple</string>
+    <string name="category_preset_slate">Slate</string>
+    <string name="category_preset_stone">Stone</string>
 </resources>

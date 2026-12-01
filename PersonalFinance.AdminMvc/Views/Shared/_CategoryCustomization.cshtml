@@ -1,0 +1,23 @@
+@model PersonalFinance.AdminMvc.ViewModels.CategoryCustomizationInput
+@{
+    var initialColor = Model.GetType().GetProperty("ColorHEX")?.GetValue(Model) as string;
+    int.TryParse(Convert.ToString(ViewContext.RouteData.Values["id"], System.Globalization.CultureInfo.InvariantCulture), out var routeId);
+    var categoryId = ViewData["CategoryId"] is int id ? id : routeId;
+}
+<section class="category-customization" data-category-customization data-category-id="@categoryId">
+    <input type="hidden" name="IconMode" value="@Model.IconMode" />
+    <input type="hidden" name="IconKey" value="@Model.IconKey" />
+    <h3>Choose an icon</h3>
+    <button type="button" data-icon-auto>Automatic icon</button>
+    <div data-icon-grid class="category-icon-grid" role="group" aria-label="Category icons"></div>
+    <h3>Choose a color</h3>
+    <div data-color-grid class="category-color-grid" role="group" aria-label="Preset colors"></div>
+    <details data-custom-color><summary>Choose Custom Color</summary>
+        <label>Hue <input data-hsl="h" type="range" min="0" max="360" step="1" /></label>
+        <label>Saturation <input data-hsl="s" type="range" min="0" max="100" step="1" /></label>
+        <label>Lightness <input data-hsl="l" type="range" min="0" max="100" step="1" /></label>
+        <label>HEX <input data-category-hex name="ColorHEX" value="@initialColor" maxlength="7" pattern="#[0-9A-Fa-f]{6}" placeholder="#8B5CF6" aria-label="Six-digit HEX color" /></label>
+    </details>
+    <h3>Live category preview</h3>
+    <div data-category-preview class="category-live-preview"><svg viewBox="0 0 24 24" aria-hidden="true"><use /></svg><span></span></div>
+</section>

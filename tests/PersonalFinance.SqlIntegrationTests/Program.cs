@@ -49,7 +49,9 @@ await Check("Phase9: populated migration-five upgrade preserves records and repe
         Email = "upgrade@example.test", NormalizedEmail = "UPGRADE@EXAMPLE.TEST", FullName = "Synthetic upgrade", BaseCurrency = "PHP" };
     db.Users.Add(user); await db.SaveChangesAsync();
     var category = new PersonalFinance.Domain.Entities.Category { UserId = user.Id, Name = "Upgrade", Type = PersonalFinance.Domain.Enums.TransactionType.Expense, IsActive = true };
-    db.Categories.Add(category); await db.SaveChangesAsync();
+    // The current entity includes IconKey, absent before migration seven. Seed the old schema explicitly.
+    var categoryIds = await db.Database.SqlQuery<int>($"INSERT INTO Categories (UserId,Name,Type,ColorHEX,IsActive) OUTPUT INSERTED.CategoryId AS Value VALUES ({user.Id},N'Upgrade',N'Expense',NULL,1)").ToListAsync();
+    category.CategoryId = categoryIds.Single();
     var row = new PersonalFinance.Domain.Entities.Transaction { UserId = user.Id, CategoryId = category.CategoryId,
         ClientId = Guid.NewGuid(), Type = PersonalFinance.Domain.Enums.TransactionType.Expense, Amount = 12.34m,
         CurrencyCode = "PHP", FxRate = 1, AmountBase = 12.34m, FxRateDate = new(2026, 11, 3), TransactionDate = new(2026, 11, 3) };
@@ -59,7 +61,30 @@ await Check("Phase9: populated migration-five upgrade preserves records and repe
     var retained = await db.Transactions.SingleAsync();
     Assert(retained.TransactionId == id && retained.ClientId == client && retained.AmountBase == 12.34m
         && await db.Users.CountAsync() == 1 && await db.DeletedTransactions.CountAsync() == 0, "upgrade changed existing records");
-    Assert((await db.Database.GetAppliedMigrationsAsync()).Count() == 6, "sixth migration missing");
+    Assert((await db.Database.GetAppliedMigrationsAsync()).Count() == 7, "seventh migration missing");
+});
+
+await Check("Category customization: populated six-to-seven upgrade, strict icon guard and no-op preserve data", async () =>
+{
+    await using var upgrade = await DisposableSqlTarget.CreateAsync(server);
+    await using var db = new ApplicationDbContext(new DbContextOptionsBuilder<ApplicationDbContext>().UseSqlServer(upgrade.ConnectionString).Options);
+    var migrator = db.GetService<IMigrator>();
+    await migrator.MigrateAsync("20261128102603_RetainDeletedTransactionIdentities");
+    await db.Database.ExecuteSqlRawAsync("INSERT INTO Categories (UserId,Name,Type,ColorHEX,IsActive) VALUES (NULL,N'Preserved category',N'Expense','#123ABC',1)");
+    await migrator.MigrateAsync();
+    var row = await db.Categories.SingleAsync();
+    Assert(row.Name == "Preserved category" && row.ColorHEX == "#123ABC" && row.IconKey is null && row.IsActive, "migration changed existing category data");
+    var id = row.CategoryId;
+    row.IconKey = "pill"; await db.SaveChangesAsync();
+    foreach (var invalid in new[] { "Pill", "pill ", "unknown", "~auto " })
+    {
+        var rejected = false;
+        try { await db.Database.ExecuteSqlInterpolatedAsync($"UPDATE Categories SET IconKey={invalid} WHERE CategoryId={id}"); }
+        catch (Microsoft.Data.SqlClient.SqlException ex) when (ex.Number == 547) { rejected = true; }
+        Assert(rejected, "SQL accepted unsupported icon");
+    }
+    await migrator.MigrateAsync(); db.ChangeTracker.Clear(); row = await db.Categories.SingleAsync();
+    Assert(row.CategoryId == id && row.IconKey == "pill" && row.ColorHEX == "#123ABC" && (await db.Database.GetAppliedMigrationsAsync()).Count() == 7, "repeat migration changed saved values");
 });
 
 await using (var target = await DisposableSqlTarget.CreateAsync(server))
@@ -90,7 +115,7 @@ await using (var target = await DisposableSqlTarget.CreateAsync(server))
         await InScope(async sp => { await sp.GetRequiredService<ApplicationDbContext>().Database.MigrateAsync(); return 0; });
         var pending = await InScope(sp => sp.GetRequiredService<ApplicationDbContext>().Database.GetPendingMigrationsAsync());
         var applied = await InScope(sp => sp.GetRequiredService<ApplicationDbContext>().Database.GetAppliedMigrationsAsync());
-        Assert(!pending.Any() && applied.Count() == 6, "migrations incomplete");
+        Assert(!pending.Any() && applied.Count() == 7, "migrations incomplete");
     });
 
     int userA = 0, userB = 0;
@@ -112,6 +137,29 @@ await using (var target = await DisposableSqlTarget.CreateAsync(server))
         currentUser.Id = userB;
         var other = await InScope(sp => sp.GetRequiredService<ICategoryService>().GetAsync(expenseCategory, default));
         Assert(other.StatusCode == 404, "user B saw user A's category");
+    });
+
+    await Check("Concurrent legacy icon imports are fill-only, idempotent and respect explicit automatic/manual preferences", async () =>
+    {
+        currentUser.Id = userA;
+        var created = await InScope(sp => sp.GetRequiredService<ICategoryService>().CreateAsync(
+            new CategoryWriteRequest { Name = "Legacy customization", Type = "Expense", ColorHEX = "#123ABC" }, false, default));
+        Assert(created.Succeeded, created.Error ?? "create failed");
+        var id = created.Value!.CategoryId;
+        Task<FinanceResult<CategoryResponse>> Import(string icon) => InScope(sp => sp.GetRequiredService<ICategoryService>().UpdateAsync(id,
+            new CategoryWriteRequest { Name = "Stale name", Type = "Income", ColorHEX = "#FFFFFF", IsActive = false, IconKey = icon, ImportIconIfMissing = true }, false, default));
+        var imports = await Task.WhenAll(Import("pill"), Import("star"));
+        Assert(imports.All(result => result.Succeeded), "concurrent import failed");
+        var row = await InScope(sp => sp.GetRequiredService<ICategoryService>().GetAsync(id, default));
+        Assert(row.Value!.IconKey is "pill" or "star" && row.Value.Name == "Legacy customization" && row.Value.Type == "Expense" && row.Value.ColorHEX == "#123ABC" && row.Value.IsActive, "import changed unrelated fields");
+        var winner = row.Value.IconKey;
+        Assert((await Import("card")).Value!.IconKey == winner, "retry overwrote an existing preference");
+        foreach (var preference in new string?[] { null, "leaf" })
+        {
+            var updated = await InScope(sp => sp.GetRequiredService<ICategoryService>().UpdateAsync(id,
+                new CategoryWriteRequest { Name = "Legacy customization", Type = "Expense", ColorHEX = "#123ABC", IconKey = preference }, false, default));
+            Assert(updated.Succeeded && (await Import("card")).Value!.IconKey == preference, "import overwrote explicit automatic/manual mode");
+        }
     });
 
     await Check("Concurrent identical transaction creates store exactly one row", async () =>

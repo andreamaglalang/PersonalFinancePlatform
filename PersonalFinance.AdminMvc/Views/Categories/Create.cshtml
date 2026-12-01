@@ -14,8 +14,8 @@
         </fieldset>
         <span asp-validation-for="Type" id="type-error"></span>
         <details class="category-options" open="@(!string.IsNullOrEmpty(Model.ColorHEX) || !Model.IsActive || ViewData.ModelState["ColorHEX"]?.Errors.Count > 0)">
-            <summary>Color and initial status</summary>
-            <partial name="_ColorPicker" model='Model.ColorHEX ?? ""' />
+            <summary>Icon, color and initial status</summary>
+            <partial name="_CategoryCustomization" model="Model" />
             <label class="check-label"><input asp-for="IsActive" /> Active for all users</label>
         </details>
         <div class="form-actions"><button type="submit">Create category</button><a asp-action="Index" data-form-dialog-cancel>Cancel</a></div>

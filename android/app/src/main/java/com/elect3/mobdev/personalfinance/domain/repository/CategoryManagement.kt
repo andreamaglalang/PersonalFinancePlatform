@@ -6,14 +6,16 @@ import com.elect3.mobdev.personalfinance.domain.model.TransactionType
 const val CATEGORY_NAME_MAX = 50
 
 /**
- * Exactly the fields of the existing API CategoryWriteRequest: Name, Type, ColorHEX, IsActive.
- * The API has no icon or display-order fields, so neither is ever sent.
+ * Omitted iconKey preserves a server preference; an explicitly supplied null restores automatic mode.
  */
 data class CategoryDraft(
     val name: String,
     val type: TransactionType,
     val colorHex: String?,
     val isActive: Boolean = true,
+    val iconKey: String? = null,
+    val iconKeySpecified: Boolean = false,
+    val importIconIfMissing: Boolean = false,
 ) {
     init {
         val trimmed = name.trim()

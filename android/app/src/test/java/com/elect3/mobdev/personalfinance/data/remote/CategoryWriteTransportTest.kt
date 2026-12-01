@@ -44,7 +44,7 @@ class CategoryWriteTransportTest {
         assertEquals(setOf("name", "type", "colorHEX", "isActive"), json.keySet())
         assertEquals("Groceries", json["name"].asString); assertEquals("Expense", json["type"].asString)
         assertEquals("#2F8A5B", json["colorHEX"].asString); assertTrue(json["isActive"].asBoolean)
-        assertEquals(Category(77, "Groceries", TransactionType.Expense, "#2F8A5B", true, false), created)
+        assertEquals(Category(77, "Groceries", TransactionType.Expense, "#2F8A5B", true, false, iconCustomizationSupported = false), created)
         assertFalse(request.toString().contains("offline-access"))
         assertEquals(42, f.repos.accountId())
     }

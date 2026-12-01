@@ -20,9 +20,9 @@
  if(items.Length==0) { continue; }
  <section class="category-type-group"><h2>@(type=="Expense"?"Expenses":"Income") <small>@items.Length categories</small></h2><div class="category-settings-list" data-category-order-list="@type">
  @foreach(var item in items) {
- var color=item.ColorHEX is { Length:7 } && System.Text.RegularExpressions.Regex.IsMatch(item.ColorHEX,"^#[0-9A-Fa-f]{6}$")?item.ColorHEX:"#AE81F8";
+ var color=PersonalFinance.AdminMvc.Services.ActivityProjection.DisplayColor(item.CategoryId,item.ColorHEX);
  <article class="member-category-card" data-category-id="@item.CategoryId">
- <span class="member-category-chip" aria-hidden="true"><partial name="_ActivityCategoryIcon" model="PersonalFinance.AdminMvc.Services.ActivityProjection.IconKey(item.Name,item.Type)" /></span>
+ <span class="member-category-chip" style="color:@color" aria-hidden="true"><partial name="_ActivityCategoryIcon" model="PersonalFinance.AdminMvc.Services.ActivityProjection.IconKey(item.Name,item.Type,item.IconKey)" /></span>
  <div class="member-category-info"><h3>@item.Name</h3><p><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="5" fill="@color" /></svg> @(item.IsSystemDefault?"OWLI shared":"Personal")</p></div>
  <span class="member-category-status @(item.IsActive?"is-active":"is-inactive")">@(item.IsActive?"Active":"Inactive")</span>
  <div class="category-reorder-actions" hidden><button type="button" data-category-move="-1" aria-label="Move @item.Name up"><partial name="_NavIcon" model='"up"' /></button><button type="button" data-category-move="1" aria-label="Move @item.Name down"><partial name="_NavIcon" model='"down"' /></button></div>

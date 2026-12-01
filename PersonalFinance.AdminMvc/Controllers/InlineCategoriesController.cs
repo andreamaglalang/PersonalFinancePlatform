@@ -17,7 +17,7 @@ public sealed class InlineCategoriesController(ICategoryApiClient categories, Ad
         if (status != 200) return StatusCode(status);
         var result = await categories.GetAsync(id, token!, ct);
         if (!result.Succeeded) return await Failure(result.Failure);
-        return PartialView("~/Areas/Member/Views/Shared/_ActivityCategoryIcon.cshtml", ActivityProjection.IconKey(result.Value!.Name, result.Value.Type));
+        return PartialView("~/Areas/Member/Views/Shared/_ActivityCategoryIcon.cshtml", ActivityProjection.IconKey(result.Value!.Name, result.Value.Type, result.Value.IconKey));
     }
     [HttpGet]
     public async Task<IActionResult> Options(bool admin, CancellationToken ct)
@@ -32,7 +32,7 @@ public sealed class InlineCategoriesController(ICategoryApiClient categories, Ad
             if (!result.Succeeded) return await Failure(result.Failure);
             all.AddRange(result.Value!.Items);
             if (all.Count >= result.Value.TotalCount)
-                return Json(all.Select(c => new { c.CategoryId, c.Name, c.Type, c.ColorHEX, c.IsActive,
+                return Json(all.Select(c => new { c.CategoryId, c.Name, c.Type, c.ColorHEX, c.IconKey, c.IsActive,
                     editable = admin ? c.IsSystemDefault : !c.IsSystemDefault }));
             if (result.Value.Items.Count == 0) break;
         }
@@ -55,12 +55,12 @@ public sealed class InlineCategoriesController(ICategoryApiClient categories, Ad
             var c = current.Value!;
             if (input.Admin != c.IsSystemDefault) return Forbid();
             // Type and activation cannot be changed by an inline editor. Detect an intervening edit.
-            if (input.Type != c.Type || input.OriginalName != c.Name || input.OriginalColor != c.ColorHEX)
+            if (input.Type != c.Type || input.OriginalName != c.Name || input.OriginalColor != c.ColorHEX || input.OriginalIcon != c.IconKey)
                 return Conflict();
             active = c.IsActive;
         }
-        var body = new CategoryWriteRequest { Name = input.Name.Trim(), Type = input.Type,
-            ColorHEX = input.ColorHEX, IsActive = active };
+        var body = input.Customize(new CategoryWriteRequest { Name = input.Name.Trim(), Type = input.Type,
+            ColorHEX = input.ColorHEX, IsActive = active });
         var result = input.Id == 0
             ? input.Admin ? await categories.CreateAsync(body, token!, ct) : await categories.CreateMemberAsync(body, token!, ct)
             : input.Admin ? await categories.UpdateAsync(input.Id, body, token!, ct) : await categories.UpdateMemberAsync(input.Id, body, token!, ct);
@@ -77,7 +77,7 @@ public sealed class InlineCategoriesController(ICategoryApiClient categories, Ad
     }
 }
 
-public sealed class InlineCategoryInput
+public sealed class InlineCategoryInput : PersonalFinance.AdminMvc.ViewModels.CategoryCustomizationInput
 {
     public int Id { get; set; }
     public bool Admin { get; set; }
@@ -89,4 +89,5 @@ public sealed class InlineCategoryInput
     public string? ColorHEX { get; set; }
     public string? OriginalName { get; set; }
     public string? OriginalColor { get; set; }
+    public string? OriginalIcon { get; set; }
 }

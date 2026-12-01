@@ -234,7 +234,7 @@ private fun FormStep(
         if ((succeeded != null || queued) && model.consumeSaveCompletion()) { finished = true; onCompleted(receipt(succeeded?.replayed ?: false, queued)) }
         else if (state.invalidated) onClose()
     }
-    AddTransactionScreen(model, state, FixedCategory(chosen, if (chosen == category) iconKey else com.elect3.mobdev.personalfinance.ui.categories.CategoryVisuals.defaultIconKey(chosen.name, chosen.type), onChange = leave, onBack = leave))
+    AddTransactionScreen(model, state, FixedCategory(chosen, if (chosen == category) iconKey else com.elect3.mobdev.personalfinance.ui.categories.CategoryVisuals.resolvedIcon(chosen), onChange = leave, onBack = leave))
     if (discardAsk) AlertDialog(onDismissRequest = { discardAsk = false },
         title = { Text(stringResource(R.string.tx_discard_title)) },
         text = { Text(stringResource(R.string.tx_discard_message)) },

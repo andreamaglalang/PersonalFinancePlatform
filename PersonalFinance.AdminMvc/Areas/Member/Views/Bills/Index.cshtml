@@ -35,7 +35,8 @@
                     <article class="member-bill-card">
                         <header><span class="member-bill-mark" aria-hidden="true"><partial name="_NavIcon" model='"calendar"' /></span><span class="member-pill @(bill.IsActive ? overdue ? "member-pill-expense" : "member-pill-income" : "member-pill-neutral")">@(bill.IsActive ? overdue ? "Overdue" : bill.NextDueDate == PersonalFinance.AdminMvc.Services.BudgetPlanSummary.PhilippineToday ? "Due today" : "Upcoming" : "Paused")</span></header>
                         <h3>@bill.Name</h3>
-                        <p class="owli-caption">@bill.CategoryName · @bill.Frequency</p>
+                        @{ var appearance = await PersonalFinance.AdminMvc.Services.CategoryAppearanceLookup.FindAsync(bill.CategoryId, Context); }
+                        <p class="owli-caption"><span style="color:@PersonalFinance.AdminMvc.Services.ActivityProjection.DisplayColor(bill.CategoryId, appearance?.ColorHEX)"><partial name="_ActivityCategoryIcon" model='@PersonalFinance.AdminMvc.Services.ActivityProjection.IconKey(bill.CategoryName, "Expense", appearance?.IconKey)' /></span> @bill.CategoryName · @bill.Frequency</p>
                         <strong class="member-bill-amount">@bill.Amount.ToString("N2", invariant) <small>@bill.CurrencyCode</small></strong>
                         <p class="member-bill-due">Next due <time datetime="@bill.NextDueDate.ToString("yyyy-MM-dd", invariant)">@bill.NextDueDate.ToString("MMMM d, yyyy", invariant)</time></p>
                         <footer class="member-bill-actions">

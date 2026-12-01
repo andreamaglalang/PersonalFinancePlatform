@@ -444,7 +444,8 @@ internal fun DashboardWhereItWent(summary: DashboardSummary, allTime: Boolean, s
     val periodLabel = if (allTime) stringResource(R.string.dashboard_where_period_all_time)
         else stringResource(R.string.dashboard_where_period_month, month)
     // Chart and list share one data source: the ranked totals and expense total of the selected period.
-    val slices = remember(ranked, periodExpenses) { whereSlices(ranked, periodExpenses) }
+    val categoryColors = com.elect3.mobdev.personalfinance.ui.categories.LocalCategoryAppearance.current.mapNotNull { (id, row) -> row.colorHex?.let { id to it } }.toMap()
+    val slices = remember(ranked, periodExpenses, categoryColors) { whereSlices(ranked, periodExpenses, categoryColors) }
     // Local selection; cleared when the period or the figures change (e.g. after a refresh or a new demo expense).
     var selected by rememberSaveable(allTime, ranked.hashCode(), periodExpenses.toPlainString()) { mutableStateOf<Int?>(null) }
     val select: (Int?) -> Unit = { selected = it?.takeIf { i -> i in slices.indices } }

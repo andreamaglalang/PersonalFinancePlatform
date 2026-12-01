@@ -177,7 +177,11 @@ fun LivePlanSection(live: LiveAccountPlanRepository, bills: Boolean, categories:
                         Text(money(record.amount, record.currencyCode), style = typography.body)
                         Text(stringResource(R.string.bill_schedule, stringResource(record.frequency.label), displayDate(record.nextDueDate), stringResource(row.status.label)),
                             style = typography.caption, color = if (row.status == BillStatus.Overdue) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
-                        Text(record.categoryName, style = typography.caption)
+                        val appearance = com.elect3.mobdev.personalfinance.ui.categories.categoryAppearance(record.categoryId, record.categoryName, TransactionType.Expense)
+                        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            com.elect3.mobdev.personalfinance.ui.categories.CategoryDisc(com.elect3.mobdev.personalfinance.ui.categories.CategoryVisuals.resolvedIcon(appearance), com.elect3.mobdev.personalfinance.ui.categories.CategoryVisuals.displayHex(appearance), size = 28.dp, iconSize = 16.dp)
+                            Text(record.categoryName, style = typography.caption)
+                        }
                         Text(if (record.reminderDaysBefore == 0) stringResource(R.string.bill_reminder_due_date)
                             else pluralStringResource(R.plurals.bill_reminder_days, record.reminderDaysBefore, record.reminderDaysBefore), style = typography.caption)
                         if (row.paymentPending) PlanMessage(stringResource(R.string.bill_payment_pending), kind = FeedbackKind.Information)

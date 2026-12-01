@@ -89,7 +89,7 @@ class DemoCategoryStore(private val ledger: DemoLedger) : CategoryRepository, Ca
 
     override suspend fun create(draft: CategoryDraft): FinanceResult<Category> = synchronized(lock) {
         if (duplicate(draft, null)) return FinanceResult.Failure(FinanceFailure.Conflict)
-        val row = Category(nextId++, draft.trimmedName, draft.type, draft.colorHex?.uppercase(), draft.isActive, false)
+        val row = Category(nextId++, draft.trimmedName, draft.type, draft.colorHex?.uppercase(), draft.isActive, false, draft.iconKey)
         rows += row
         FinanceResult.Success(row)
     }
@@ -101,7 +101,8 @@ class DemoCategoryStore(private val ledger: DemoLedger) : CategoryRepository, Ca
         if (current.isSystemDefault) return FinanceResult.Failure(FinanceFailure.AccessDenied)
         if (current.type != draft.type && ledger.uses(categoryId)) return FinanceResult.Failure(FinanceFailure.Conflict)
         if (duplicate(draft, categoryId)) return FinanceResult.Failure(FinanceFailure.Conflict)
-        val row = current.copy(name = draft.trimmedName, type = draft.type, colorHex = draft.colorHex?.uppercase(), isActive = draft.isActive)
+        val row = current.copy(name = draft.trimmedName, type = draft.type, colorHex = draft.colorHex?.uppercase(), isActive = draft.isActive,
+            iconKey = if (draft.iconKeySpecified) draft.iconKey else current.iconKey)
         rows[index] = row
         FinanceResult.Success(row)
     }

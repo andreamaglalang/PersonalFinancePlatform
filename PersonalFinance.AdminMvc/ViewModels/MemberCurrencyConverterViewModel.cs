@@ -25,7 +25,7 @@ public sealed class MemberCategoryIndexViewModel
     public int TotalPages => Math.Max(1, (int)Math.Ceiling(TotalCount / (double)PageSize));
 }
 
-public sealed class MemberCategoryFormViewModel : System.ComponentModel.DataAnnotations.IValidatableObject
+public sealed class MemberCategoryFormViewModel : CategoryCustomizationInput
 {
     [System.ComponentModel.DataAnnotations.Required(ErrorMessage = "Enter a category name."), System.ComponentModel.DataAnnotations.StringLength(50, ErrorMessage = "Category names can be up to 50 characters."), SingleLineText(ErrorMessage = "Category names can't contain line breaks or control characters.")]
     public string Name { get; set; } = string.Empty;
@@ -37,8 +37,9 @@ public sealed class MemberCategoryFormViewModel : System.ComponentModel.DataAnno
     [Microsoft.AspNetCore.Mvc.ModelBinding.BindNever] public bool IsEdit { get; set; }
     [Microsoft.AspNetCore.Mvc.ModelBinding.BindNever] public string? Error { get; set; }
 
-    public IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> Validate(System.ComponentModel.DataAnnotations.ValidationContext validationContext)
+    public override IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> Validate(System.ComponentModel.DataAnnotations.ValidationContext validationContext)
     {
+        foreach (var problem in base.Validate(validationContext)) yield return problem;
         if (!string.IsNullOrEmpty(ColorHEX) && !System.Text.RegularExpressions.Regex.IsMatch(ColorHEX, "^#[0-9A-Fa-f]{6}$"))
             yield return new("Choose a valid six-digit color.", [nameof(ColorHEX)]);
     }

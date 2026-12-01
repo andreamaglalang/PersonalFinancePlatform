@@ -258,7 +258,7 @@
                     {
                         var category = Model.Categories.FirstOrDefault(row => row.CategoryId == item.CategoryId);
                         var color = ActivityProjection.DisplayColor(item.CategoryId, category?.ColorHEX);
-                        var icon = ActivityProjection.IconKey(item.CategoryName, item.Type);
+                        var icon = ActivityProjection.IconKey(item.CategoryName, item.Type, category?.IconKey);
                         var isProtected = item.BillId is not null || item.BillDueDate is not null;
                         @if (Model.AmountOrder is null && priorDate != item.TransactionDate)
                         {

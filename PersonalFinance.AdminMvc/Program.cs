@@ -50,6 +50,7 @@ builder.Services.AddHttpClient<ICategoryApiClient, CategoryApiClient>((provider,
     AllowAutoRedirect = false, UseCookies = false, PooledConnectionLifetime = TimeSpan.FromMinutes(5)
 }).RemoveAllLoggers();
 builder.Services.AddScoped<ICategoryManagementService, CategoryManagementService>();
+builder.Services.AddScoped<CategoryAppearanceLookup>();
 builder.Services.AddHttpClient<BudgetApiClient>((provider, http) =>
 {
     http.BaseAddress = new Uri(provider.GetRequiredService<IOptions<BackendApiOptions>>().Value.BaseUrl);

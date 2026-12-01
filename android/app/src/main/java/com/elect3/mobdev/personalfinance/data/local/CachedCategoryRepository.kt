@@ -23,10 +23,10 @@ interface LocalCategoryCache {
 }
 
 private fun Category.toEntity(accountId: Int, now: Long) = LocalCategoryEntity(accountId, categoryId, type.wireValue, name,
-    colorHex, isActive, isSystemDefault, now)
+    colorHex, isActive, isSystemDefault, now, iconKey)
 
 private fun LocalCategoryEntity.toCategory() = Category(categoryId, name, TransactionType.fromWireValue(type), colorHex,
-    isActive, isSystemDefault)
+    isActive, isSystemDefault, iconKey)
 
 /** Room-backed cache (app-private database, this device only). */
 class RoomCategoryCache(private val dao: LocalCategoryDao, private val now: () -> Long = System::currentTimeMillis) : LocalCategoryCache {

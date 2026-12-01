@@ -98,10 +98,14 @@ internal object FinanceJson {
     fun category(body: String, draft: CategoryDraft, expectedId: Int? = null): Category {
         val row = root(body)
         return Category(row.int("categoryId"), row.text("name"), TransactionType.fromWireValue(row.text("type")),
-            row.nullableText("colorHEX"), row.bool("isActive"), row.bool("isSystemDefault")).also {
+            row.nullableText("colorHEX"), row.bool("isActive"), row.bool("isSystemDefault"),
+                if (row.has("iconKey")) row.nullableText("iconKey") else null, row.has("iconKey")).also {
             require(it.categoryId > 0 && (expectedId == null || it.categoryId == expectedId))
-            require(it.name == draft.trimmedName && it.type == draft.type && !it.isSystemDefault && it.isActive == draft.isActive)
-            require(it.colorHex.equals(draft.colorHex, ignoreCase = true))
+            require(!it.isSystemDefault && it.name.isNotBlank() && it.name.length <= 50)
+            require(it.colorHex == null || it.colorHex.matches(Regex("#[0-9A-Fa-f]{6}")))
+            if (!draft.importIconIfMissing) require(it.name == draft.trimmedName && it.type == draft.type && it.isActive == draft.isActive)
+            if (!draft.importIconIfMissing) require(it.colorHex.equals(draft.colorHex, ignoreCase = true))
+            if (draft.iconKeySpecified && !draft.importIconIfMissing) require(row.has("iconKey") && it.iconKey == draft.iconKey)
         }
     }
     /** One page of api/budgets for [month]; every row must belong to that month. */
@@ -133,7 +137,8 @@ internal object FinanceJson {
         val items = e.rows.map { item ->
             val row = item.asJsonObject
             Category(row.int("categoryId"), row.text("name"), TransactionType.fromWireValue(row.text("type")),
-                row.nullableText("colorHEX"), row.bool("isActive"), row.bool("isSystemDefault")).also {
+                row.nullableText("colorHEX"), row.bool("isActive"), row.bool("isSystemDefault"),
+                if (row.has("iconKey")) row.nullableText("iconKey") else null, row.has("iconKey")).also {
                 require(it.categoryId > 0 && it.name.isNotBlank() && it.name.length <= 50)
                 require(it.colorHex == null || it.colorHex.matches(Regex("#[0-9A-Fa-f]{6}")))
                 require(query.includeInactive || it.isActive)

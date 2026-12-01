@@ -20,7 +20,9 @@ data class InlineCategoryState(
     val existing: Category? = null,
     val categories: List<Category> = emptyList(),
     val name: String = "",
-    val color: String? = "#7C3AED",
+    val color: String? = "#8B5CF6",
+    val iconKey: String? = null,
+    val iconChanged: Boolean = false,
     val message: String? = null,
     val kind: FeedbackKind = FeedbackKind.Information,
     val saved: Category? = null,
@@ -47,7 +49,7 @@ class InlineCategoryViewModel(
                     if (!current()) return@launch
                     val existing = result.value.firstOrNull { it.categoryId == id }
                     mutable.value = mutable.value.copy(loading = false, categories = result.value, existing = existing,
-                        name = existing?.name.orEmpty(), color = existing?.colorHex ?: if (id == null) "#7C3AED" else null,
+                        name = existing?.name.orEmpty(), iconKey = existing?.iconKey, color = existing?.colorHex ?: if (id == null) "#8B5CF6" else null,
                         blocked = id != null && (existing == null || existing.isSystemDefault || existing.type != type),
                         message = if (id != null && (existing == null || existing.isSystemDefault || existing.type != type))
                             "This category is protected or unavailable. Use Manage Categories for administrator changes." else null)
@@ -62,7 +64,8 @@ class InlineCategoryViewModel(
     }
 
     fun name(value: String) { if (editable() && value.length <= 60) mutable.value = mutable.value.copy(name = value, message = null) }
-    fun color(value: String) { if (editable() && value.matches(Regex("#[0-9A-Fa-f]{6}"))) mutable.value = mutable.value.copy(color = value) }
+    fun color(value: String) { if (editable()) mutable.value = mutable.value.copy(color = value) }
+    fun icon(value: String?) { if (editable() && (value == null || CategoryVisuals.isKnown(value))) mutable.value = mutable.value.copy(iconKey = value, iconChanged = true) }
     fun cancel() { if (!mutable.value.saving) { job?.cancel(); mutable.value = InlineCategoryState() } }
     private fun editable() = mutable.value.open && !mutable.value.loading && !mutable.value.saving && !mutable.value.blocked && mutable.value.saved == null && isCurrent()
     private fun current(): Boolean { if (isCurrent()) return true; mutable.value = InlineCategoryState(); return false }
@@ -79,6 +82,7 @@ class InlineCategoryViewModel(
         val s = mutable.value
         val name = s.name.trim()
         val problem = when {
+            s.color != null && !CategoryColorMath.valid(s.color) -> "Enter a six-digit HEX color."
             name.isEmpty() || name.length > CATEGORY_NAME_MAX || name.any(Char::isISOControl) -> "Use a category name of 1 to 50 characters."
             s.categories.any { it.categoryId != s.existing?.categoryId && it.type == s.type && categoryNamesMatch(it.name, name) } -> "A category of this type already has that name."
             else -> null
@@ -86,7 +90,7 @@ class InlineCategoryViewModel(
         if (problem != null) { mutable.value = s.copy(message = problem, kind = FeedbackKind.Error); return }
         mutable.value = s.copy(saving = true, message = null)
         job = viewModelScope.launch {
-            val draft = CategoryDraft(name, s.type, s.color, s.existing?.isActive ?: true)
+            val draft = CategoryDraft(name, s.type, s.color, s.existing?.isActive ?: true, s.iconKey, s.existing == null || s.iconChanged)
             val result = try { s.existing?.let { writes.update(it.categoryId, draft) } ?: writes.create(draft) }
                 catch (cancelled: CancellationException) { throw cancelled }
                 catch (_: Exception) { FinanceResult.Failure(FinanceFailure.Unavailable) }

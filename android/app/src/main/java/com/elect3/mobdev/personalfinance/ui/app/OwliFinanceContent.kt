@@ -316,7 +316,25 @@ fun OwliFinanceContent(
             { key == null || isSessionCurrent(key) }, { if (key != null && isSessionCurrent(key)) onSessionExpired(key) },
             onCatalogConfirmed = { rows -> if (key != null && accountId != null && isSessionCurrent(key)) offlineCategoryCache?.merge(accountId, rows); Unit })
     }
-    androidx.compose.runtime.CompositionLocalProvider(com.elect3.mobdev.personalfinance.ui.categories.LocalInlineCategoryAccess provides inlineAccess) {
+    var appearanceRows by remember(authenticatedContentKey) { mutableStateOf<Map<Int, com.elect3.mobdev.personalfinance.domain.repository.Category>>(emptyMap()) }
+    var appearanceResumeRevision by remember(authenticatedContentKey) { mutableIntStateOf(0) }
+    val appearancePreferenceRevision by (accountPresentation?.version ?: kotlinx.coroutines.flow.MutableStateFlow(0)).collectAsStateWithLifecycle()
+    DisposableEffect(notificationLifecycle, authenticatedContentKey) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) appearanceResumeRevision++
+        }
+        notificationLifecycle.addObserver(observer)
+        onDispose { notificationLifecycle.removeObserver(observer) }
+    }
+    LaunchedEffect(inlineAccess, inlineAccess?.revision, appearanceResumeRevision, appearancePreferenceRevision) {
+        val access = inlineAccess
+        if (access != null) when (val result = com.elect3.mobdev.personalfinance.ui.categories.readAllCategories(categorySelection ?: access.reads)) {
+            is com.elect3.mobdev.personalfinance.domain.repository.FinanceResult.Success -> if (access.isCurrent()) appearanceRows = result.value.associateBy { it.categoryId }
+            else -> Unit
+        }
+    }
+    androidx.compose.runtime.CompositionLocalProvider(com.elect3.mobdev.personalfinance.ui.categories.LocalInlineCategoryAccess provides inlineAccess,
+        com.elect3.mobdev.personalfinance.ui.categories.LocalCategoryAppearance provides appearanceRows) {
     OwliApp(
         // Demo (no account scope) always uses the owner's sample Dashboard; it never reads account data.
         dashboardContent = if (account != null && accountDashboard != null) ({ accountDashboard(account.dashboardModel()) })

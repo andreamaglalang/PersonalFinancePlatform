@@ -26,7 +26,7 @@ import kotlinx.coroutines.withContext
 
 internal enum class WriteMethod { POST, PUT, DELETE }
 
-internal class FinanceWriteRequest(val method: WriteMethod, val url: URL, private val bearer: String, val body: String?, val ifMatch: String? = null) {
+internal class FinanceWriteRequest(val method: WriteMethod, val url: URL, private val bearer: String, val body: String?, val ifMatch: String? = null, val importIconIfMissing: Boolean = false) {
     fun authorization() = bearer
     override fun toString() = "FinanceWriteRequest(${method.name}, [redacted])"
 }
@@ -37,7 +37,7 @@ internal fun interface FinanceWriteEngine { suspend fun send(request: FinanceWri
 internal const val MAX_CATEGORY_REQUEST_BYTES = 4 * 1024
 
 internal object CategoryWriteJson {
-    /** Exactly the existing CategoryWriteRequest fields; no icon or order is ever sent. */
+    /** Preserve the distinction between an omitted preference and explicit automatic mode. */
     fun encode(draft: CategoryDraft): String {
         val output = StringWriter()
         JsonWriter(output).use { json ->
@@ -47,6 +47,7 @@ internal object CategoryWriteJson {
             json.name("type").value(draft.type.wireValue)
             json.name("colorHEX").value(draft.colorHex?.uppercase())
             json.name("isActive").value(draft.isActive)
+            if (draft.iconKeySpecified) json.name("iconKey").value(draft.iconKey)
             json.endObject()
         }
         return output.toString().also { require(it.toByteArray(Charsets.UTF_8).size <= MAX_CATEGORY_REQUEST_BYTES) }
@@ -74,6 +75,7 @@ internal class PlatformFinanceWriteEngine(
                 connection.setRequestProperty("Authorization", request.authorization())
                 connection.setRequestProperty("Accept", "application/json, application/problem+json")
                 request.ifMatch?.let { connection.setRequestProperty("If-Match", it) }
+                if (request.importIconIfMissing) connection.setRequestProperty("X-OWLI-Icon-Import", "if-empty")
                 if (bytes != null) {
                     connection.doOutput = true
                     connection.setRequestProperty("Content-Type", "application/json; charset=utf-8")
@@ -137,7 +139,7 @@ internal class RemoteCategoryWriteRepository(
     private suspend fun <T> send(method: WriteMethod, id: Int?, draft: CategoryDraft?, ok: Set<Int>, decode: (String) -> T): FinanceResult<T> {
         if (id != null && id <= 0) return FinanceResult.Failure(FinanceFailure.InvalidInput)
         val body = try { draft?.let { CategoryWriteJson.encode(it) } } catch (_: Exception) { return FinanceResult.Failure(FinanceFailure.InvalidInput) }
-        return writer.send(method, configuration.categoryWriteUrl(id), body, ok, decode)
+        return writer.sendCategory(method, configuration.categoryWriteUrl(id), body, ok, draft?.importIconIfMissing == true, decode)
     }
 }
 
@@ -151,6 +153,13 @@ internal class FinanceWriter(private val auth: InMemoryAuthRepository, private v
     }
 
     suspend fun <T> sendVersioned(method: WriteMethod, url: URL?, body: String?, ok: Set<Int>, ifMatch: String?, decode: (String) -> T): FinanceResult<T> {
+        return sendCore(method, url, body, ok, ifMatch, false, decode)
+    }
+
+    suspend fun <T> sendCategory(method: WriteMethod, url: URL?, body: String?, ok: Set<Int>, import: Boolean, decode: (String) -> T): FinanceResult<T> =
+        sendCore(method, url, body, ok, null, import, decode)
+
+    private suspend fun <T> sendCore(method: WriteMethod, url: URL?, body: String?, ok: Set<Int>, ifMatch: String?, import: Boolean, decode: (String) -> T): FinanceResult<T> {
         require(ifMatch == null || ifMatch.matches(Regex("\"[A-Za-z0-9+/]{11}=\"")))
         if (url == null) return FinanceResult.Failure(FinanceFailure.NotConfigured)
         val lease = when (val access = auth.readyFinanceSession()) {
@@ -161,7 +170,7 @@ internal class FinanceWriter(private val auth: InMemoryAuthRepository, private v
             coroutineScope {
                 val work = async(start = CoroutineStart.LAZY) {
                     if (!lease.isCurrent()) return@async FinanceResult.Failure(FinanceFailure.SessionExpired)
-                    val response = engine.send(FinanceWriteRequest(method, url, lease.authorization(), body, ifMatch))
+                    val response = engine.send(FinanceWriteRequest(method, url, lease.authorization(), body, ifMatch, import))
                     ensureActive()
                     if (!lease.isCurrent()) return@async FinanceResult.Failure(FinanceFailure.SessionExpired)
                     val result: FinanceResult<T> = if (response.status in ok) {

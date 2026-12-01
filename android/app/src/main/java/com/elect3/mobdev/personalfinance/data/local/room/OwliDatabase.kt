@@ -88,6 +88,7 @@ data class LocalCategoryEntity(
     val isActive: Boolean,
     val isSystemDefault: Boolean,
     val updatedAtEpochMs: Long,
+    val iconKey: String? = null,
 )
 
 @Dao
@@ -158,7 +159,13 @@ val MIGRATION_2_3: Migration = object : Migration(2, 3) {
     override fun migrate(db: SupportSQLiteDatabase) { MIGRATION_2_3_SQL.forEach(db::execSQL) }
 }
 
-@Database(entities = [LocalTransactionEntity::class, LocalCategoryEntity::class, PendingRequestEntity::class], version = 3, exportSchema = true)
+/** Additive only: transaction history and pending requests are untouched. */
+val MIGRATION_3_4_SQL: List<String> = listOf("ALTER TABLE `local_categories` ADD COLUMN `iconKey` TEXT")
+val MIGRATION_3_4: Migration = object : Migration(3, 4) {
+    override fun migrate(db: SupportSQLiteDatabase) { MIGRATION_3_4_SQL.forEach(db::execSQL) }
+}
+
+@Database(entities = [LocalTransactionEntity::class, LocalCategoryEntity::class, PendingRequestEntity::class], version = 4, exportSchema = true)
 abstract class OwliDatabase : RoomDatabase() {
     abstract fun transactions(): LocalTransactionDao
     abstract fun categories(): LocalCategoryDao
@@ -169,7 +176,7 @@ abstract class OwliDatabase : RoomDatabase() {
         // Explicit migrations only: never fall back to a destructive rebuild that would drop pending expenses.
         fun get(context: Context): OwliDatabase = instance ?: synchronized(this) {
             instance ?: Room.databaseBuilder(context.applicationContext, OwliDatabase::class.java, "owli-local.db")
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3).build().also { instance = it }
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4).build().also { instance = it }
         }
     }
 }

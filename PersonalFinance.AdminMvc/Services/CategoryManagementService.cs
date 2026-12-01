@@ -12,7 +12,7 @@ namespace PersonalFinance.AdminMvc.Services;
 public sealed class CategoryManagementService(ICategoryApiClient api, AdminSessionStore store,
     IHttpContextAccessor accessor, IDataProtectionProvider protection) : ICategoryManagementService
 {
-    private sealed record EditSnapshot(int Id, string Name, string Type, string? Color, bool Active, DateTimeOffset IssuedUtc);
+    private sealed record EditSnapshot(int Id, string Name, string Type, string? Color, bool Active, DateTimeOffset IssuedUtc, string? Icon = null);
 
     public Task<CategoryResult<CategoryIndexViewModel>> ListAsync(CategoryIndexViewModel query, CancellationToken ct) =>
         InSessionAsync(async session =>
@@ -32,7 +32,7 @@ public sealed class CategoryManagementService(ICategoryApiClient api, AdminSessi
     public Task<CategoryResult<CategoryResponse>> CreateAsync(CategoryCreateViewModel model, CancellationToken ct) =>
         InSessionAsync(async session =>
         {
-            var result = await api.CreateAsync(new() { Name = model.Name, Type = model.Type, ColorHEX = model.ColorHEX, IsActive = model.IsActive }, session.Tokens.AccessToken, ct);
+            var result = await api.CreateAsync(model.Customize(new() { Name = model.Name, Type = model.Type, ColorHEX = model.ColorHEX, IsActive = model.IsActive }), session.Tokens.AccessToken, ct);
             return RequireDefault(result);
         }, ct);
 
@@ -42,10 +42,10 @@ public sealed class CategoryManagementService(ICategoryApiClient api, AdminSessi
             var result = RequireDefault(await api.GetAsync(id, session.Tokens.AccessToken, ct), id);
             if (!result.Succeeded) return CategoryResult<CategoryEditViewModel>.Fail(result.Failure);
             var category = result.Value!;
-            var snapshot = new EditSnapshot(id, category.Name, category.Type, category.ColorHEX, category.IsActive, DateTimeOffset.UtcNow);
+            var snapshot = new EditSnapshot(id, category.Name, category.Type, category.ColorHEX, category.IsActive, DateTimeOffset.UtcNow, category.IconKey);
             return CategoryResult<CategoryEditViewModel>.Success(new()
             {
-                Name = category.Name, CurrentType = category.Type, ColorHEX = category.ColorHEX,
+                Name = category.Name, CurrentType = category.Type, ColorHEX = category.ColorHEX, IconKey = category.IconKey,
                 IsActive = category.IsActive, CurrentIsActive = category.IsActive,
                 OriginalState = Protector(session).Protect(JsonSerializer.Serialize(snapshot))
             });
@@ -64,16 +64,16 @@ public sealed class CategoryManagementService(ICategoryApiClient api, AdminSessi
             var currentResult = RequireDefault(await api.GetAsync(id, session.Tokens.AccessToken, ct), id);
             if (!currentResult.Succeeded) return currentResult;
             var current = currentResult.Value!;
-            if (current.Name != original.Name || current.Type != original.Type || current.ColorHEX != original.Color || current.IsActive != original.Active)
+            if (current.Name != original.Name || current.Type != original.Type || current.ColorHEX != original.Color || current.IsActive != original.Active || current.IconKey != original.Icon)
                 return CategoryResult<CategoryResponse>.Fail(CategoryFailure.Stale);
             if (current.IsActive && !model.IsActive && !model.ConfirmDeactivation)
                 return CategoryResult<CategoryResponse>.Fail(CategoryFailure.ConfirmationRequired);
             // Type/ownership never come from posted form values. Backend has no atomic ETag:
             // another administrator may still update between this GET and PUT.
-            return RequireDefault(await api.UpdateAsync(id, new()
+            return RequireDefault(await api.UpdateAsync(id, model.Customize(new()
             {
                 Name = model.Name, Type = current.Type, ColorHEX = model.ColorHEX, IsActive = model.IsActive
-            }, session.Tokens.AccessToken, ct), id);
+            }), session.Tokens.AccessToken, ct), id);
         }, ct);
 
     private IDataProtector Protector(AdminSession session) => protection.CreateProtector("OWLI.CategoryEdit.v1", session.Id);

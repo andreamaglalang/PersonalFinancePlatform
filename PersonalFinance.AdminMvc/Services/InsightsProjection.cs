@@ -8,7 +8,7 @@ namespace PersonalFinance.AdminMvc.Services;
 public static partial class InsightsProjection
 {
     public static readonly DateOnly EarliestMonth = new(2000, 6, 1); // API supports reports from January 2000.
-    private static readonly string[] Palette = ["#6747C7", "#7E62D8", "#A55AA9", "#C9577A", "#CC5F49", "#B8691F", "#93791A", "#667F2A", "#2F8A5B", "#1F8A82", "#2F7FB0", "#4468C9", "#5F6F9A", "#8F6D5C", "#74508F"];
+    private static readonly string[] Palette = PersonalFinance.Domain.Categories.CategoryCatalog.Presets;
     [GeneratedRegex("^#[0-9a-fA-F]{6}$")] private static partial Regex HexPattern();
     public static string CategoryColor(int id, string? configured = null) => configured is not null && HexPattern().IsMatch(configured)
         ? configured : Palette[(id % Palette.Length + Palette.Length) % Palette.Length];

@@ -6,11 +6,7 @@ namespace PersonalFinance.AdminMvc.Services;
 /// <summary>Projects a complete, owner-scoped API history into Activity totals and a server-paged result.</summary>
 public static class ActivityProjection
 {
-    private static readonly string[] CategoryPalette =
-    [
-        "#6747C7", "#7E62D8", "#A55AA9", "#C9577A", "#CC5F49", "#B8691F", "#93791A", "#667F2A",
-        "#2F8A5B", "#1F8A82", "#2F7FB0", "#4468C9", "#5F6F9A", "#8F6D5C", "#74508F"
-    ];
+    private static readonly string[] CategoryPalette = PersonalFinance.Domain.Categories.CategoryCatalog.Presets;
 
     public static string DisplayColor(int categoryId, string? storedColor) =>
         storedColor is { Length: 7 } && storedColor[0] == '#'
@@ -18,28 +14,8 @@ public static class ActivityProjection
             ? storedColor.ToUpperInvariant()
             : CategoryPalette[(int)((uint)categoryId % CategoryPalette.Length)];
 
-    public static string IconKey(string name, string type)
-    {
-        var n = name.ToLowerInvariant();
-        var rules = new (string[] Words, string Key)[]
-        {
-            (["health", "medic", "doctor", "pharm"], "heart"), (["fitness", "gym"], "dumbbell"),
-            (["grocer"], "apple"), (["coffee", "cafe"], "coffee"), (["drink", "bar"], "cocktail"),
-            (["food", "meal", "dining", "restaurant", "lunch"], "food"),
-            (["transport", "commute", "bus", "fare"], "bus"), (["car", "parking"], "car"),
-            (["fuel", "gas"], "fuel"), (["travel", "flight", "trip"], "plane"),
-            (["utilit", "electric", "power"], "bolt"), (["water"], "drop"), (["internet", "wifi"], "wifi"),
-            (["rent", "hous", "home"], "house"), (["furni"], "sofa"), (["shop"], "cart"),
-            (["cloth", "apparel"], "shirt"), (["gift"], "gift"), (["personal care", "salon", "groom"], "scissors"),
-            (["educat", "school", "tuition"], "cap"), (["book"], "book"), (["entertain", "game"], "gamepad"),
-            (["music"], "music"), (["movie", "film"], "film"), (["pet"], "paw"),
-            (["phone", "mobile"], "phone"), (["electronic", "gadget", "laptop"], "laptop"),
-            (["salary", "wage", "payroll"], "brief"), (["freelance"], "edit"), (["business"], "wallet"),
-            (["invest", "dividend", "interest"], "trend"), (["bonus"], "trophy"), (["allowance"], "coins")
-        };
-        return rules.FirstOrDefault(rule => rule.Words.Any(n.Contains)).Key
-            ?? (n.StartsWith("other", StringComparison.Ordinal) ? "dots" : type == "Income" ? "coins" : "tag");
-    }
+    public static string IconKey(string name, string type, string? iconKey = null) =>
+        PersonalFinance.Domain.Categories.CategoryCatalog.Resolve(iconKey, name, type);
 
     public static ActivityPageProjection Build(IEnumerable<TransactionResponse> source, string? type,
         int? categoryId, DateOnly? fromDate, DateOnly? toDate, string? search, DateOnly? day,

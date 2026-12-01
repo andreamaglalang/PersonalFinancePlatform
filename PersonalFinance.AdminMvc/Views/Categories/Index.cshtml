@@ -70,7 +70,7 @@
                 @foreach (var category in Model.Categories)
                 {
                     <article class="category-management-card" role="listitem">
-                        <div class="category-card-top"><span class="category-card-icon" aria-hidden="true"><partial name="_NavIcon" model='@(category.Type == "Income" ? "up" : "down")' /></span><span class="category-state @(category.IsActive ? "category-state-active" : "category-state-inactive")">@(category.IsActive ? "Active" : "Inactive")</span></div>
+                        <div class="category-card-top"><span class="category-card-icon" style="color:@PersonalFinance.AdminMvc.Services.ActivityProjection.DisplayColor(category.CategoryId, category.ColorHEX)" aria-hidden="true"><partial name="~/Areas/Member/Views/Shared/_ActivityCategoryIcon.cshtml" model='@PersonalFinance.AdminMvc.Services.ActivityProjection.IconKey(category.Name, category.Type, category.IconKey)' /></span><span class="category-state @(category.IsActive ? "category-state-active" : "category-state-inactive")">@(category.IsActive ? "Active" : "Inactive")</span></div>
                         <div class="category-card-copy"><h2>@category.Name</h2><p>@category.Type category</p>@if (category.ColorHEX is not null) { <span class="category-color-label">@category.ColorHEX</span> }</div>
                         <div class="category-card-actions">
                             <a asp-action="Edit" asp-route-id="@category.CategoryId" aria-label="Edit @category.Name" data-form-dialog="Edit category"><partial name="_NavIcon" model='"edit"' /><span>Edit</span></a>

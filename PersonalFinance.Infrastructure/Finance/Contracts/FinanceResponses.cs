@@ -26,7 +26,7 @@ public static class TransactionVersion
     }
 }
 
-public sealed record CategoryResponse(int CategoryId, string Name, string Type, string? ColorHEX, bool IsActive, bool IsSystemDefault);
+public sealed record CategoryResponse(int CategoryId, string Name, string Type, string? ColorHEX, bool IsActive, bool IsSystemDefault, string? IconKey = null);
 public sealed record PagedResponse<T>(IReadOnlyList<T> Items, int Page, int PageSize, long TotalCount);
 
 public sealed record FinanceResult<T>(T? Value, int StatusCode, string? Error)

@@ -1,0 +1,1413 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "key": "food_drinks",
+      "label": "Food & drinks",
+      "icons": [
+        {
+          "key": "food",
+          "label": "Food",
+          "androidResource": "ic_cat_food",
+          "labelResource": "cat_icon_food",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M17 21V3c-1.9 0-3 2.2-3 5.2 0 2.4 1 3.8 3 3.8"
+            }
+          ]
+        },
+        {
+          "key": "coffee",
+          "label": "Coffee",
+          "androidResource": "ic_cat_coffee",
+          "labelResource": "cat_icon_coffee",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M5 9h11v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3v2M12 3v2"
+            }
+          ]
+        },
+        {
+          "key": "cocktail",
+          "label": "Drinks",
+          "androidResource": "ic_cat_cocktail",
+          "labelResource": "cat_icon_cocktail",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M5 5h14l-7 8z"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M12 13v7M8.5 20h7"
+            }
+          ]
+        },
+        {
+          "key": "apple",
+          "label": "Groceries",
+          "androidResource": "ic_cat_apple",
+          "labelResource": "cat_icon_apple",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M12 8c-1.5-1.2-5-1-5 3 0 4 2.5 8 5 8s5-4 5-8c0-4-3.5-4.2-5-3z"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M12 8c0-2 1-3.5 3-4"
+            }
+          ]
+        }
+      ],
+      "resource": "cat_group_food_drinks"
+    },
+    {
+      "key": "shopping",
+      "label": "Shopping & lifestyle",
+      "icons": [
+        {
+          "key": "cart",
+          "label": "Shopping cart",
+          "androidResource": "ic_cat_cart",
+          "labelResource": "cat_icon_cart",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M3 4h2.5l2 11h10l2-8H7"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M7.8,19.5a1.2,1.2 0 1,0 2.4,0a1.2,1.2 0 1,0 -2.4,0Z"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M15.8,19.5a1.2,1.2 0 1,0 2.4,0a1.2,1.2 0 1,0 -2.4,0Z"
+            }
+          ]
+        },
+        {
+          "key": "bag",
+          "label": "Shopping bag",
+          "androidResource": "ic_cat_bag",
+          "labelResource": "cat_icon_bag",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M5 8h14l-1 12H6zM9 8V7a3 3 0 0 1 6 0v1"
+            }
+          ]
+        },
+        {
+          "key": "shirt",
+          "label": "Clothing",
+          "androidResource": "ic_cat_shirt",
+          "labelResource": "cat_icon_shirt",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M8 4 3.5 7 6 10.5l2-1V20h8V9.5l2 1L20.5 7 16 4a4 4 0 0 1-8 0z"
+            }
+          ]
+        },
+        {
+          "key": "gift",
+          "label": "Gift",
+          "androidResource": "ic_cat_gift",
+          "labelResource": "cat_icon_gift",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M4 10h16v10H4zM3 7h18v3H3zM12 7v13"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M12 7c-3 0-4.5-1-4.5-2.5S10 3 12 7zM12 7c3 0 4.5-1 4.5-2.5S14 3 12 7z"
+            }
+          ]
+        },
+        {
+          "key": "scissors",
+          "label": "Personal care",
+          "androidResource": "ic_cat_scissors",
+          "labelResource": "cat_icon_scissors",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M4.0,7.0a2.5,2.5 0 1,0 5.0,0a2.5,2.5 0 1,0 -5.0,0Z"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M4.0,17.0a2.5,2.5 0 1,0 5.0,0a2.5,2.5 0 1,0 -5.0,0Z"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M8.5 8.5 20 18M8.5 15.5 20 6"
+            }
+          ]
+        }
+      ],
+      "resource": "cat_group_shopping"
+    },
+    {
+      "key": "transport",
+      "label": "Transportation",
+      "icons": [
+        {
+          "key": "bus",
+          "label": "Bus",
+          "androidResource": "ic_cat_bus",
+          "labelResource": "cat_icon_bus",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M6 3h12a2 2 0 0 1 2 2v12H4V5a2 2 0 0 1 2-2zM4 11h16M7 17v3M17 17v3"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M7.5 14h.01M16.5 14h.01"
+            }
+          ]
+        },
+        {
+          "key": "car",
+          "label": "Car",
+          "androidResource": "ic_cat_car",
+          "labelResource": "cat_icon_car",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M4 17v-5l2-5h12l2 5v5z"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M4 12h16M7.5 14.5h.01M16.5 14.5h.01M6 17v2M18 17v2"
+            }
+          ]
+        },
+        {
+          "key": "plane",
+          "label": "Plane",
+          "androidResource": "ic_cat_plane",
+          "labelResource": "cat_icon_plane",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M21 15.5v-1.8l-8-5V4a1 1 0 0 0-2 0v4.7l-8 5v1.8l8-2.4V19l-2 1.5V22l3-.8 3 .8v-1.5L13 19v-5.9z"
+            }
+          ]
+        },
+        {
+          "key": "fuel",
+          "label": "Fuel",
+          "androidResource": "ic_cat_fuel",
+          "labelResource": "cat_icon_fuel",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15zM3.5 20h12M7.5 8h4"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M14 9h2.5a1.5 1.5 0 0 1 1.5 1.5V16a1.5 1.5 0 0 0 3 0V9l-2.5-2.5"
+            }
+          ]
+        }
+      ],
+      "resource": "cat_group_transport"
+    },
+    {
+      "key": "home",
+      "label": "Home",
+      "icons": [
+        {
+          "key": "house",
+          "label": "House",
+          "androidResource": "ic_cat_house",
+          "labelResource": "cat_icon_house",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M3.5 11 12 4l8.5 7"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M5.5 10v10h13V10M10 20v-5h4v5"
+            }
+          ]
+        },
+        {
+          "key": "sofa",
+          "label": "Furniture",
+          "androidResource": "ic_cat_sofa",
+          "labelResource": "cat_icon_sofa",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M3 12a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM5 17v2M19 17v2"
+            }
+          ]
+        },
+        {
+          "key": "bolt",
+          "label": "Electricity",
+          "androidResource": "ic_cat_bolt",
+          "labelResource": "cat_icon_bolt",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M13 3 5 14h6l-1 7 8-11h-6z"
+            }
+          ]
+        },
+        {
+          "key": "drop",
+          "label": "Water",
+          "androidResource": "ic_cat_drop",
+          "labelResource": "cat_icon_drop",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M12 3.5C9 8 6.5 10.5 6.5 14a5.5 5.5 0 0 0 11 0c0-3.5-2.5-6-5.5-10.5z"
+            }
+          ]
+        },
+        {
+          "key": "wifi",
+          "label": "Internet",
+          "androidResource": "ic_cat_wifi",
+          "labelResource": "cat_icon_wifi",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M3 9a14 14 0 0 1 18 0M6 12.5a9.5 9.5 0 0 1 12 0M9 16a5 5 0 0 1 6 0M12 19.5h.01"
+            }
+          ]
+        }
+      ],
+      "resource": "cat_group_home"
+    },
+    {
+      "key": "work",
+      "label": "Work & finance",
+      "icons": [
+        {
+          "key": "brief",
+          "label": "Briefcase",
+          "androidResource": "ic_cat_brief",
+          "labelResource": "cat_icon_brief",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M4 8h16v11H4zM9 8V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M4 13h16"
+            }
+          ]
+        },
+        {
+          "key": "trend",
+          "label": "Investments",
+          "androidResource": "ic_cat_trend",
+          "labelResource": "cat_icon_trend",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M4 4v16h16"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "m7.5 15 3.5-4 3 2.5 4.5-6"
+            }
+          ]
+        },
+        {
+          "key": "wallet",
+          "label": "Wallet",
+          "androidResource": "ic_cat_wallet",
+          "labelResource": "cat_icon_wallet",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M4 7.5V18a1.5 1.5 0 0 0 1.5 1.5H20V8H6.5A2.5 2.5 0 0 1 4 7.5z"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M15.0,13.5a1.0,1.0 0 1,0 2.0,0a1.0,1.0 0 1,0 -2.0,0Z"
+            }
+          ]
+        },
+        {
+          "key": "card",
+          "label": "Card",
+          "androidResource": "ic_cat_card",
+          "labelResource": "cat_icon_card",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M5.5,6.0h13.0a2.0,2.0 0 0 1 2.0,2.0v8.0a2.0,2.0 0 0 1 -2.0,2.0h-13.0a2.0,2.0 0 0 1 -2.0,-2.0v-8.0a2.0,2.0 0 0 1 2.0,-2.0Z"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M3.5 10.5h17M7 15h3"
+            }
+          ]
+        },
+        {
+          "key": "coins",
+          "label": "Coins",
+          "androidResource": "ic_cat_coins",
+          "labelResource": "cat_icon_coins",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M5.0,7.0a7.0,3.0 0 1,0 14.0,0a7.0,3.0 0 1,0 -14.0,0Z"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"
+            }
+          ]
+        },
+        {
+          "key": "trophy",
+          "label": "Trophy",
+          "androidResource": "ic_cat_trophy",
+          "labelResource": "cat_icon_trophy",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5v1.5A3.5 3.5 0 0 0 8 11M16 6h3.5v1.5A3.5 3.5 0 0 1 16 11M12 13v4M8.5 20h7M9.5 17h5"
+            }
+          ]
+        }
+      ],
+      "resource": "cat_group_work"
+    },
+    {
+      "key": "education",
+      "label": "Education",
+      "icons": [
+        {
+          "key": "cap",
+          "label": "Graduation cap",
+          "androidResource": "ic_cat_cap",
+          "labelResource": "cat_icon_cap",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M2.5 9 12 4.5 21.5 9 12 13.5z"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M6 11v5c1.5 1.7 3.5 2.5 6 2.5s4.5-.8 6-2.5v-5M21.5 9v5"
+            }
+          ]
+        },
+        {
+          "key": "book",
+          "label": "Book",
+          "androidResource": "ic_cat_book",
+          "labelResource": "cat_icon_book",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M4 5.5A1.5 1.5 0 0 1 5.5 4H12v16H5.5A1.5 1.5 0 0 1 4 18.5zM12 4h6.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H12"
+            }
+          ]
+        },
+        {
+          "key": "edit",
+          "label": "Pencil",
+          "androidResource": "ic_cat_edit",
+          "labelResource": "cat_icon_edit",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M4 20h4L19 9l-4-4L4 16z"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "m13.5 6.5 4 4"
+            }
+          ]
+        }
+      ],
+      "resource": "cat_group_education"
+    },
+    {
+      "key": "health",
+      "label": "Health",
+      "icons": [
+        {
+          "key": "heart",
+          "label": "Heart",
+          "androidResource": "ic_cat_heart",
+          "labelResource": "cat_icon_heart",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.2 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"
+            }
+          ]
+        },
+        {
+          "key": "pulse",
+          "label": "Pulse",
+          "androidResource": "ic_cat_pulse",
+          "labelResource": "cat_icon_pulse",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M3 12h4l2-5 4 10 2-5h6"
+            }
+          ]
+        },
+        {
+          "key": "pill",
+          "label": "Medicine",
+          "androidResource": "ic_cat_pill",
+          "labelResource": "cat_icon_pill",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M6.5,9.0h11.0a3.0,3.0 0 0 1 3.0,3.0v0.0a3.0,3.0 0 0 1 -3.0,3.0h-11.0a3.0,3.0 0 0 1 -3.0,-3.0v-0.0a3.0,3.0 0 0 1 3.0,-3.0Z",
+              "groupTransforms": [
+                {
+                  "rotation": "-45",
+                  "pivotX": "12",
+                  "pivotY": "12"
+                }
+              ]
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "m9.2 9.2 5.6 5.6"
+            }
+          ]
+        },
+        {
+          "key": "dumbbell",
+          "label": "Fitness",
+          "androidResource": "ic_cat_dumbbell",
+          "labelResource": "cat_icon_dumbbell",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"
+            }
+          ]
+        }
+      ],
+      "resource": "cat_group_health"
+    },
+    {
+      "key": "entertainment",
+      "label": "Entertainment",
+      "icons": [
+        {
+          "key": "gamepad",
+          "label": "Games",
+          "androidResource": "ic_cat_gamepad",
+          "labelResource": "cat_icon_gamepad",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M7 8h10a4 4 0 0 1 4 4.5l-.7 3.2a2.4 2.4 0 0 1-4.2.8L15 15H9l-1.1 1.5a2.4 2.4 0 0 1-4.2-.8L3 12.5A4 4 0 0 1 7 8z"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01"
+            }
+          ]
+        },
+        {
+          "key": "music",
+          "label": "Music",
+          "androidResource": "ic_cat_music",
+          "labelResource": "cat_icon_music",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M9 18V6l11-2v12"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M4.0,18.0a2.5,2.5 0 1,0 5.0,0a2.5,2.5 0 1,0 -5.0,0Z"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M15.0,16.0a2.5,2.5 0 1,0 5.0,0a2.5,2.5 0 1,0 -5.0,0Z"
+            }
+          ]
+        },
+        {
+          "key": "film",
+          "label": "Movies",
+          "androidResource": "ic_cat_film",
+          "labelResource": "cat_icon_film",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M5.5,5.0h13.0a2.0,2.0 0 0 1 2.0,2.0v10.0a2.0,2.0 0 0 1 -2.0,2.0h-13.0a2.0,2.0 0 0 1 -2.0,-2.0v-10.0a2.0,2.0 0 0 1 2.0,-2.0Z"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M7.5 5v14M16.5 5v14M3.5 9h4M3.5 15h4M16.5 9h4M16.5 15h4"
+            }
+          ]
+        },
+        {
+          "key": "headphones",
+          "label": "Headphones",
+          "androidResource": "ic_cat_headphones",
+          "labelResource": "cat_icon_headphones",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M4 15v-3a8 8 0 0 1 16 0v3"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M5.0,14.0h1.0a1.5,1.5 0 0 1 1.5,1.5v3.0a1.5,1.5 0 0 1 -1.5,1.5h-1.0a1.5,1.5 0 0 1 -1.5,-1.5v-3.0a1.5,1.5 0 0 1 1.5,-1.5Z"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M18.0,14.0h1.0a1.5,1.5 0 0 1 1.5,1.5v3.0a1.5,1.5 0 0 1 -1.5,1.5h-1.0a1.5,1.5 0 0 1 -1.5,-1.5v-3.0a1.5,1.5 0 0 1 1.5,-1.5Z"
+            }
+          ]
+        }
+      ],
+      "resource": "cat_group_entertainment"
+    },
+    {
+      "key": "nature",
+      "label": "Nature & pets",
+      "icons": [
+        {
+          "key": "paw",
+          "label": "Pets",
+          "androidResource": "ic_cat_paw",
+          "labelResource": "cat_icon_paw",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M5.4,10.0a1.6,1.6 0 1,0 3.2,0a1.6,1.6 0 1,0 -3.2,0Z"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M9.4,6.5a1.6,1.6 0 1,0 3.2,0a1.6,1.6 0 1,0 -3.2,0Z"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M13.9,7.0a1.6,1.6 0 1,0 3.2,0a1.6,1.6 0 1,0 -3.2,0Z"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M16.9,11.0a1.6,1.6 0 1,0 3.2,0a1.6,1.6 0 1,0 -3.2,0Z"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M12.5 12.5c-3 0-5.5 3-5 5.3.4 1.8 2.3 2 4 1.2 1-.5 2-.5 3 0 1.700.8 3.600.6 4-1.200.5-2.300-2-5.300-6-5.300z"
+            }
+          ]
+        },
+        {
+          "key": "leaf",
+          "label": "Leaf",
+          "androidResource": "ic_cat_leaf",
+          "labelResource": "cat_icon_leaf",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M5 19c0-8 4-13 14-14 0 9-4.5 14-12 14z"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M5 19c2-4 5-7 9-9"
+            }
+          ]
+        },
+        {
+          "key": "sun",
+          "label": "Sun",
+          "androidResource": "ic_cat_sun",
+          "labelResource": "cat_icon_sun",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M8.0,12.0a4.0,4.0 0 1,0 8.0,0a4.0,4.0 0 1,0 -8.0,0Z"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"
+            }
+          ]
+        }
+      ],
+      "resource": "cat_group_nature"
+    },
+    {
+      "key": "general",
+      "label": "General",
+      "icons": [
+        {
+          "key": "star",
+          "label": "Star",
+          "androidResource": "ic_cat_star",
+          "labelResource": "cat_icon_star",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "m12 4 2.4 5 5.4.7-4 3.8 1 5.4L12 16.3 7.2 19l1-5.4-4-3.8 5.4-.7z"
+            }
+          ]
+        },
+        {
+          "key": "users",
+          "label": "People",
+          "androidResource": "ic_cat_users",
+          "labelResource": "cat_icon_users",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M6.0,8.5a3.0,3.0 0 1,0 6.0,0a3.0,3.0 0 1,0 -6.0,0Z"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M3.5 19c.5-3 2.7-4.500 5.500-4.500s5 1.500 5.500 4.500M16 6a3 3 0 0 1 0 5.800M17.500 14.700c2 .4 3.300 1.800 3.700 4.300"
+            }
+          ]
+        },
+        {
+          "key": "phone",
+          "label": "Phone",
+          "androidResource": "ic_cat_phone",
+          "labelResource": "cat_icon_phone",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M9.0,3.0h6.0a2.0,2.0 0 0 1 2.0,2.0v14.0a2.0,2.0 0 0 1 -2.0,2.0h-6.0a2.0,2.0 0 0 1 -2.0,-2.0v-14.0a2.0,2.0 0 0 1 2.0,-2.0Z"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M11 18h2"
+            }
+          ]
+        },
+        {
+          "key": "laptop",
+          "label": "Laptop",
+          "androidResource": "ic_cat_laptop",
+          "labelResource": "cat_icon_laptop",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M6.5,5.0h11.0a1.5,1.5 0 0 1 1.5,1.5v7.0a1.5,1.5 0 0 1 -1.5,1.5h-11.0a1.5,1.5 0 0 1 -1.5,-1.5v-7.0a1.5,1.5 0 0 1 1.5,-1.5Z"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M3 19h18"
+            }
+          ]
+        },
+        {
+          "key": "tag",
+          "label": "Tag",
+          "androidResource": "ic_cat_tag",
+          "labelResource": "cat_icon_tag",
+          "paths": [
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8-9 9z"
+            },
+            {
+              "fillColor": "#00000000",
+              "strokeColor": "#FF000000",
+              "strokeWidth": "1.8",
+              "strokeLineCap": "round",
+              "strokeLineJoin": "round",
+              "pathData": "M8 8h.01"
+            }
+          ]
+        },
+        {
+          "key": "dots",
+          "label": "More",
+          "androidResource": "ic_cat_dots",
+          "labelResource": "cat_icon_dots",
+          "paths": [
+            {
+              "fillColor": "#FF000000",
+              "pathData": "M4.6,12.0a1.4,1.4 0 1,0 2.8,0a1.4,1.4 0 1,0 -2.8,0Z"
+            },
+            {
+              "fillColor": "#FF000000",
+              "pathData": "M10.6,12.0a1.4,1.4 0 1,0 2.8,0a1.4,1.4 0 1,0 -2.8,0Z"
+            },
+            {
+              "fillColor": "#FF000000",
+              "pathData": "M16.6,12.0a1.4,1.4 0 1,0 2.8,0a1.4,1.4 0 1,0 -2.8,0Z"
+            }
+          ]
+        }
+      ],
+      "resource": "cat_group_general"
+    }
+  ],
+  "presets": [
+    {
+      "label": "Violet",
+      "hex": "#8B5CF6"
+    },
+    {
+      "label": "Indigo",
+      "hex": "#6366F1"
+    },
+    {
+      "label": "Blue",
+      "hex": "#3B82F6"
+    },
+    {
+      "label": "Cyan",
+      "hex": "#06B6D4"
+    },
+    {
+      "label": "Teal",
+      "hex": "#14B8A6"
+    },
+    {
+      "label": "Green",
+      "hex": "#22C55E"
+    },
+    {
+      "label": "Lime",
+      "hex": "#84CC16"
+    },
+    {
+      "label": "Yellow",
+      "hex": "#EAB308"
+    },
+    {
+      "label": "Amber",
+      "hex": "#F59E0B"
+    },
+    {
+      "label": "Orange",
+      "hex": "#F97316"
+    },
+    {
+      "label": "Red",
+      "hex": "#EF4444"
+    },
+    {
+      "label": "Pink",
+      "hex": "#EC4899"
+    },
+    {
+      "label": "Fuchsia",
+      "hex": "#D946EF"
+    },
+    {
+      "label": "Purple",
+      "hex": "#A855F7"
+    },
+    {
+      "label": "Slate",
+      "hex": "#64748B"
+    },
+    {
+      "label": "Stone",
+      "hex": "#78716C"
+    }
+  ],
+  "rules": [
+    {
+      "terms": [
+        "personal care",
+        "skin care",
+        "skincare",
+        "salon",
+        "groom"
+      ],
+      "key": "scissors"
+    },
+    {
+      "terms": [
+        "business"
+      ],
+      "key": "wallet"
+    },
+    {
+      "terms": [
+        "credit card",
+        "debit card",
+        "bank card",
+        "card"
+      ],
+      "key": "card"
+    },
+    {
+      "terms": [
+        "health",
+        "medic",
+        "doctor",
+        "pharm"
+      ],
+      "key": "heart"
+    },
+    {
+      "terms": [
+        "fitness",
+        "gym"
+      ],
+      "key": "dumbbell"
+    },
+    {
+      "terms": [
+        "grocer"
+      ],
+      "key": "apple"
+    },
+    {
+      "terms": [
+        "coffee",
+        "cafe"
+      ],
+      "key": "coffee"
+    },
+    {
+      "terms": [
+        "drink",
+        "bar"
+      ],
+      "key": "cocktail"
+    },
+    {
+      "terms": [
+        "food",
+        "meal",
+        "dining",
+        "restaurant",
+        "lunch"
+      ],
+      "key": "food"
+    },
+    {
+      "terms": [
+        "transport",
+        "commute",
+        "bus",
+        "fare",
+        "transpo"
+      ],
+      "key": "bus"
+    },
+    {
+      "terms": [
+        "car",
+        "parking"
+      ],
+      "key": "car"
+    },
+    {
+      "terms": [
+        "fuel",
+        "gas"
+      ],
+      "key": "fuel"
+    },
+    {
+      "terms": [
+        "travel",
+        "flight",
+        "trip"
+      ],
+      "key": "plane"
+    },
+    {
+      "terms": [
+        "utilit",
+        "electric",
+        "power"
+      ],
+      "key": "bolt"
+    },
+    {
+      "terms": [
+        "water"
+      ],
+      "key": "drop"
+    },
+    {
+      "terms": [
+        "internet",
+        "wifi"
+      ],
+      "key": "wifi"
+    },
+    {
+      "terms": [
+        "rent",
+        "hous",
+        "home"
+      ],
+      "key": "house"
+    },
+    {
+      "terms": [
+        "furni"
+      ],
+      "key": "sofa"
+    },
+    {
+      "terms": [
+        "shop"
+      ],
+      "key": "cart"
+    },
+    {
+      "terms": [
+        "cloth",
+        "apparel"
+      ],
+      "key": "shirt"
+    },
+    {
+      "terms": [
+        "gift"
+      ],
+      "key": "gift"
+    },
+    {
+      "terms": [
+        "educat",
+        "school",
+        "tuition"
+      ],
+      "key": "cap"
+    },
+    {
+      "terms": [
+        "book"
+      ],
+      "key": "book"
+    },
+    {
+      "terms": [
+        "entertain",
+        "game"
+      ],
+      "key": "gamepad"
+    },
+    {
+      "terms": [
+        "music"
+      ],
+      "key": "music"
+    },
+    {
+      "terms": [
+        "movie",
+        "film"
+      ],
+      "key": "film"
+    },
+    {
+      "terms": [
+        "pet"
+      ],
+      "key": "paw"
+    },
+    {
+      "terms": [
+        "phone",
+        "mobile"
+      ],
+      "key": "phone"
+    },
+    {
+      "terms": [
+        "electronic",
+        "gadget",
+        "laptop"
+      ],
+      "key": "laptop"
+    },
+    {
+      "terms": [
+        "salary",
+        "wage",
+        "payroll"
+      ],
+      "key": "brief"
+    },
+    {
+      "terms": [
+        "freelance"
+      ],
+      "key": "edit"
+    },
+    {
+      "terms": [
+        "invest",
+        "dividend",
+        "interest"
+      ],
+      "key": "trend"
+    },
+    {
+      "terms": [
+        "bonus"
+      ],
+      "key": "trophy"
+    },
+    {
+      "terms": [
+        "allowance"
+      ],
+      "key": "coins"
+    }
+  ],
+  "fallback": {
+    "other": "dots",
+    "Income": "coins",
+    "Expense": "tag"
+  }
+}

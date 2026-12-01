@@ -72,7 +72,7 @@ data class WhereSlice(
 )
 
 /** Pure: slices for the donut. Empty when there is nothing to show (same rule as the list). */
-internal fun whereSlices(ranked: List<DashboardCategoryTotal>, periodExpenses: BigDecimal): List<WhereSlice> {
+internal fun whereSlices(ranked: List<DashboardCategoryTotal>, periodExpenses: BigDecimal, colors: Map<Int, String> = emptyMap()): List<WhereSlice> {
     if (ranked.isEmpty() || periodExpenses.signum() <= 0) return emptyList()
     val shown = ranked.take(WHERE_IT_WENT_LIMIT)
     val rest = ranked.drop(WHERE_IT_WENT_LIMIT)
@@ -80,7 +80,7 @@ internal fun whereSlices(ranked: List<DashboardCategoryTotal>, periodExpenses: B
     fun fraction(v: BigDecimal) = v.divide(periodExpenses, 6, RoundingMode.HALF_UP).toFloat()
     val slices = shown.mapIndexed { i, c ->
         WhereSlice(c.categoryName, c.total, fraction(c.total), categoryShareLabel(c.total, periodExpenses), i + 1, 0,
-            distinctColor(c.categoryId, used))
+            colors[c.categoryId]?.takeIf { it.matches(Regex("#[0-9A-Fa-f]{6}")) } ?: distinctColor(c.categoryId, used))
     }
     if (rest.isEmpty()) return slices
     val restTotal = rest.fold(BigDecimal.ZERO) { acc, c -> acc.add(c.total) }

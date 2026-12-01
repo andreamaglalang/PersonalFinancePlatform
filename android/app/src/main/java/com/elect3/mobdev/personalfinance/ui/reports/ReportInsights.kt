@@ -41,12 +41,12 @@ internal const val REPORT_OTHER_HEX = "#8A84A3"
 const val REPORT_CHART_SLICES = 5
 
 /** Top categories individually, the rest as one slice; fractions use the month's full expense total. */
-fun reportSlices(categories: List<ReportCategoryTotal>, totalExpenses: BigDecimal): List<ReportSlice> {
+fun reportSlices(categories: List<ReportCategoryTotal>, totalExpenses: BigDecimal, colors: Map<Int, String> = emptyMap()): List<ReportSlice> {
     if (categories.isEmpty() || totalExpenses.signum() <= 0) return emptyList()
     val used = HashSet<String>()
     fun fraction(v: BigDecimal) = v.divide(totalExpenses, 6, RoundingMode.HALF_UP).toFloat()
     val shown = categories.take(REPORT_CHART_SLICES).mapIndexed { i, c ->
-        ReportSlice(c.categoryName, c.total, fraction(c.total), reportShareLabel(c.total, totalExpenses), i + 1, 0, distinctHex(c.categoryId, used))
+        ReportSlice(c.categoryName, c.total, fraction(c.total), reportShareLabel(c.total, totalExpenses), i + 1, 0, colors[c.categoryId]?.takeIf { it.matches(Regex("#[0-9A-Fa-f]{6}")) } ?: distinctHex(c.categoryId, used))
     }
     val rest = categories.drop(REPORT_CHART_SLICES)
     if (rest.isEmpty()) return shown
