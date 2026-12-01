@@ -376,10 +376,11 @@ Check("Deleted transaction identity has a permanent owner/client primary key and
     Throws<InvalidOperationException>(() => _ = migration.DownOperations);
 });
 
-Check("Exactly six approved compiled migrations exist; applied database state is not inspected", () =>
+Check("Exactly seven approved compiled migrations exist in order; applied database state is not inspected", () =>
 {
     Require(db.Database.GetMigrations().SequenceEqual(new[] {
-        initialMigrationId, categoryMigrationId, savingsMigrationId, billMigrationId, localPaymentDatesMigrationId, "20261128102603_RetainDeletedTransactionIdentities" }), "Compiled migration IDs/order.");
+        initialMigrationId, categoryMigrationId, savingsMigrationId, billMigrationId, localPaymentDatesMigrationId, "20261128102603_RetainDeletedTransactionIdentities",
+        "20261201144416_PersistCategoryIconCustomization" }), "Compiled migration IDs/order.");
 });
 Check("Current model and snapshot align with zero relational differences", () =>
 {
