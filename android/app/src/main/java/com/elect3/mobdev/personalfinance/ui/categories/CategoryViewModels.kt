@@ -101,8 +101,19 @@ class CategoryCatalogViewModel(
 
     fun active(type: TransactionType) = mutable.value.all.filter { it.isActive }.inDisplayOrder(presentation, type)
     fun everything(type: TransactionType) = mutable.value.all.inDisplayOrder(presentation, type)
-    fun iconKey(category: Category) = presentation.icon(category.categoryId)?.takeIf { CategoryVisuals.isKnown(it) }
-        ?: CategoryVisuals.defaultIconKey(category.name, category.type)
+    fun iconKey(category: Category) = CategoryVisuals.resolvedIcon(category)
+    val hasLegacyIcons get() = mutable.value.all.any { !it.isSystemDefault && presentation.icon(it.categoryId)?.let(CategoryVisuals::isKnown) == true && !presentation.iconReconciled(it.categoryId) }
+    fun reconcileLegacyIcons() {
+        val repository = writes ?: return
+        if (mutable.value.busyId != null || !isSessionCurrent()) return
+        mutable.value = mutable.value.copy(busyId = -1)
+        action = viewModelScope.launch {
+            val result = LegacyCategoryIconReconciler(repository, presentation, isSessionCurrent).reconcile(mutable.value.all)
+            if (!isSessionCurrent()) { expire(); return@launch }
+            mutable.value = mutable.value.copy(busyId = null, message = message(if (result is FinanceResult.Success) CatalogMessageKind.Updated else CatalogMessageKind.Failed, "Device icon choices"))
+            refresh()
+        }
+    }
 
     fun refresh() {
         if (mutable.value.invalidated) return
@@ -238,6 +249,8 @@ data class CategoryEditorState(
     /** Shown when editing a category whose stored colour is outside the curated palette. */
     val customHex: String?,
     val fallbackHex: String,
+    val automaticIcon: Boolean = true,
+    val iconChanged: Boolean = false,
     val nameTouched: Boolean = false,
     val saving: Boolean = false,
     val error: EditorError? = null,
@@ -248,7 +261,7 @@ data class CategoryEditorState(
 ) {
     val isEdit get() = editingId != null
     val displayHex get() = colorHex ?: fallbackHex
-    val dirty get() = listOf(name.trim(), type, iconKey, colorHex) != initial
+    val dirty get() = iconChanged || listOf(name.trim(), type, iconKey, colorHex) != initial
 }
 
 class CategoryEditorViewModel(
@@ -266,11 +279,11 @@ class CategoryEditorViewModel(
     private val mutable = MutableStateFlow(run {
         val type = existing?.type ?: initialType
         val name = existing?.name.orEmpty()
-        val icon = initialIcon ?: (if (existing != null) CategoryVisuals.defaultIconKey(existing.name, existing.type) else "tag")
+        val icon = existing?.iconKey?.takeIf(CategoryVisuals::isKnown) ?: initialIcon ?: (if (existing != null) CategoryVisuals.defaultIconKey(existing.name, existing.type) else "tag")
         val color = existing?.colorHex?.uppercase() ?: if (existing == null) CategoryVisuals.palette.first().hex else null
         val custom = color?.takeIf { hex -> CategoryVisuals.palette.none { it.hex == hex } }
         val fallback = existing?.let { CategoryVisuals.displayHex(it) } ?: CategoryVisuals.palette.first().hex
-        CategoryEditorState(existing?.categoryId, type, name, icon, color, custom, fallback, initial = listOf(name.trim(), type, icon, color))
+        CategoryEditorState(existing?.categoryId, type, name, icon, color, custom, fallback, automaticIcon = existing?.iconKey == null, initial = listOf(name.trim(), type, icon, color))
     })
     val state = mutable.asStateFlow()
     private var job: Job? = null
@@ -289,28 +302,23 @@ class CategoryEditorViewModel(
     private fun editable() = !mutable.value.saving && mutable.value.saved == null && !mutable.value.closeRequested
 
     fun name(value: String) {
-        if (editable() && value.length <= CATEGORY_NAME_MAX + 10) mutable.value = mutable.value.copy(name = value, nameTouched = true,
+        if (editable() && value.length <= CATEGORY_NAME_MAX + 10) mutable.value = mutable.value.copy(name = value, iconKey = if (mutable.value.automaticIcon) CategoryVisuals.defaultIconKey(value, mutable.value.type) else mutable.value.iconKey, nameTouched = true,
             error = mutable.value.error.takeUnless { it == EditorError.NameConflict })
     }
     /** Type is fixed after creation (the API also refuses type changes for categories in use). */
     fun type(value: TransactionType) { if (editable() && !mutable.value.isEdit) mutable.value = mutable.value.copy(type = value, error = null) }
-    fun icon(key: String) { if (editable() && CategoryVisuals.isKnown(key)) mutable.value = mutable.value.copy(iconKey = key) }
-    fun color(hex: String) {
-        if (editable() && (CategoryVisuals.palette.any { it.hex == hex } || hex == mutable.value.customHex)) mutable.value = mutable.value.copy(colorHex = hex)
-    }
+    fun icon(key: String) { if (editable() && CategoryVisuals.isKnown(key)) mutable.value = mutable.value.copy(iconKey = key, automaticIcon = false, iconChanged = true) }
+    fun automaticIcon() { if (editable()) mutable.value = mutable.value.copy(automaticIcon = true, iconChanged = true, iconKey = CategoryVisuals.defaultIconKey(mutable.value.name, mutable.value.type)) }
+    fun color(hex: String) { if (editable()) mutable.value = mutable.value.copy(colorHex = hex.uppercase()) }
 
     fun save() {
         if (!editable()) return
         val s = mutable.value.copy(nameTouched = true)
         mutable.value = s
         if (nameProblem(s) != null || !isSessionCurrent()) { if (!isSessionCurrent()) expire(); return }
-        // Icon-only change on an existing category: nothing the API stores has changed, so no request is sent.
-        if (existing != null && s.name.trim() == existing.name && s.colorHex == existing.colorHex?.uppercase()) {
-            presentation.setIcon(existing.categoryId, s.iconKey)
-            mutable.value = s.copy(saved = existing)
-            return
-        }
-        val draft = CategoryDraft(s.name, s.type, s.colorHex, isActive = existing?.isActive ?: true)
+        if (s.colorHex != null && !CategoryColorMath.valid(s.colorHex)) { mutable.value = s.copy(error = EditorError.Failed); return }
+        val draft = CategoryDraft(s.name, s.type, s.colorHex, isActive = existing?.isActive ?: true,
+            iconKey = if (s.automaticIcon) null else s.iconKey, iconKeySpecified = existing == null || s.iconChanged)
         mutable.value = s.copy(saving = true, error = null)
         job = viewModelScope.launch {
             val result = try { if (existing == null) writes.create(draft) else writes.update(existing.categoryId, draft) }
@@ -319,7 +327,8 @@ class CategoryEditorViewModel(
             if (!isSessionCurrent()) { expire(); return@launch }
             mutable.value = when (result) {
                 is FinanceResult.Success -> {
-                    presentation.setIcon(result.value.categoryId, mutable.value.iconKey)
+                    if (draft.iconKeySpecified && result.value.iconCustomizationSupported)
+                        presentation.acknowledgeIcon(result.value.categoryId)
                     mutable.value.copy(saving = false, saved = result.value)
                 }
                 is FinanceResult.Failure -> {

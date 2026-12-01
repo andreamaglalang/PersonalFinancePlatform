@@ -18,6 +18,8 @@ sealed interface FinanceResult<out T> {
 data class Category(
     val categoryId: Int, val name: String, val type: TransactionType,
     val colorHex: String?, val isActive: Boolean, val isSystemDefault: Boolean,
+    val iconKey: String? = null,
+    val iconCustomizationSupported: Boolean = true,
 )
 class CategoryPage(items: List<Category>, val page: Int, val pageSize: Int, val totalCount: Long) {
     val items: List<Category> = Collections.unmodifiableList(ArrayList(items))

@@ -107,7 +107,7 @@ public sealed class CategoriesController(ICategoryApiClient categories, AdminSes
         return View("Create", new MemberCategoryFormViewModel
         {
             IsEdit = true, Name = result.Value.Name, Type = result.Value.Type,
-            ColorHEX = result.Value.ColorHEX, IsActive = result.Value.IsActive
+            ColorHEX = result.Value.ColorHEX, IsActive = result.Value.IsActive, IconKey = result.Value.IconKey
         });
     }
 
@@ -192,10 +192,10 @@ public sealed class CategoriesController(ICategoryApiClient categories, AdminSes
         return RedirectToAction(nameof(Index));
     }
 
-    private static CategoryWriteRequest Write(MemberCategoryFormViewModel model) => new()
+    private static CategoryWriteRequest Write(MemberCategoryFormViewModel model) => model.Customize(new()
     {
         Name = model.Name.Trim(), Type = model.Type, ColorHEX = model.ColorHEX, IsActive = model.IsActive
-    };
+    });
 
     private IActionResult CategoryErrorRedirect(CategoryFailure failure)
     {

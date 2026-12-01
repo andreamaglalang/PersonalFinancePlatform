@@ -9,6 +9,7 @@ public sealed class Category
     public string Name { get; set; } = string.Empty;
     public TransactionType Type { get; set; }
     public string? ColorHEX { get; set; }
+    public string? IconKey { get; set; }
     public bool IsActive { get; set; } = true;
 }
 

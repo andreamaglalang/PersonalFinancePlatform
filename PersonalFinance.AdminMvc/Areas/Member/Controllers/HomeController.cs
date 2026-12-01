@@ -14,7 +14,6 @@ namespace PersonalFinance.AdminMvc.Areas.Member.Controllers;
 public sealed class HomeController(ReportsApiClient reports, TransactionApiClient transactions,
     ICategoryApiClient categories, AdminSessionStore sessions) : Controller
 {
-    private const string FallbackColour = "#6747c7";
 
     [HttpGet]
     public async Task<IActionResult> Index([FromQuery] string? month, [FromQuery] string? period, CancellationToken ct)
@@ -94,11 +93,17 @@ public sealed class HomeController(ReportsApiClient reports, TransactionApiClien
 
     private async Task<Dictionary<int, string>> LoadColoursAsync(string bearer, CancellationToken ct)
     {
-        var page = await categories.ListAsync(null, 1, 100, bearer, ct);
-        return page.Succeeded
-            ? page.Value!.Items.Where(item => item.IsActive && item.ColorHEX is not null)
-                .ToDictionary(item => item.CategoryId, item => item.ColorHEX!)
-            : [];
+        var colors = new Dictionary<int, string>();
+        for (var number = 1; number <= 50; number++)
+        {
+            var page = await categories.ListAsync(null, number, 100, bearer, ct);
+            if (!page.Succeeded) return [];
+            foreach (var item in page.Value!.Items)
+                colors[item.CategoryId] = ActivityProjection.DisplayColor(item.CategoryId, item.ColorHEX);
+            if ((long)number * 100 >= page.Value.TotalCount) return colors;
+            if (page.Value.Items.Count == 0) break;
+        }
+        return [];
     }
 
     private static List<MemberCategoryRow> Rows(IReadOnlyList<ReportCategoryTotal> rows, decimal total,
@@ -107,7 +112,7 @@ public sealed class HomeController(ReportsApiClient reports, TransactionApiClien
         var ordered = rows.OrderByDescending(row => row.Total).ToList();
         return ordered.Select(row => new MemberCategoryRow(row.CategoryId, row.CategoryName, row.Total,
             row.TransactionCount, total > 0 ? row.Total / total * 100 : 0,
-            colours.GetValueOrDefault(row.CategoryId) ?? FallbackColour)).ToList();
+            ActivityProjection.DisplayColor(row.CategoryId, colours.GetValueOrDefault(row.CategoryId)))).ToList();
     }
 
     internal static DateOnly? ParseMonth(string? month) =>

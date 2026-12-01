@@ -21,8 +21,15 @@ public sealed class CategoriesController(ICategoryService categories) : Controll
         RespondCreated(await categories.CreateAsync(request, false, ct));
 
     [HttpPut("{id:int}"), ProducesResponseType<CategoryResponse>(200)]
-    public async Task<IActionResult> Update(int id, [FromBody] CategoryWriteRequest request, CancellationToken ct) =>
-        Respond(await categories.UpdateAsync(id, request, false, ct));
+    public async Task<IActionResult> Update(int id, [FromBody] CategoryWriteRequest request, CancellationToken ct)
+    {
+        if (Request.Headers.TryGetValue("X-OWLI-Icon-Import", out var mode))
+        {
+            if (mode.Count != 1 || mode[0] != "if-empty") return BadRequest();
+            request.ImportIconIfMissing = true;
+        }
+        return Respond(await categories.UpdateAsync(id, request, false, ct));
+    }
 
     [HttpDelete("{id:int}"), ProducesResponseType(204)]
     public async Task<IActionResult> Delete(int id, CancellationToken ct) => Respond(await categories.DeleteAsync(id, false, ct));

@@ -55,7 +55,7 @@ import com.elect3.mobdev.personalfinance.ui.theme.LocalOwliTypography
 @Composable
 fun CategoryDisc(iconKey: String, hex: String, modifier: Modifier = Modifier, size: Dp = 44.dp, iconSize: Dp = 22.dp) {
     Box(modifier.size(size).clip(CircleShape).background(categoryColor(hex)), contentAlignment = Alignment.Center) {
-        Icon(painterResource(CategoryVisuals.icon(iconKey).drawable), contentDescription = null, tint = Color.White, modifier = Modifier.size(iconSize))
+        Icon(painterResource(CategoryVisuals.icon(iconKey).drawable), contentDescription = null, tint = CategoryColorMath.foreground(hex), modifier = Modifier.size(iconSize))
     }
 }
 

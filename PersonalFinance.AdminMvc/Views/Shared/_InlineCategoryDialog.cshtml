@@ -5,8 +5,8 @@
         <p data-inline-category-status class="feedback feedback-information" role="status" hidden></p>
         <label for="inline-category-name">Category name</label>
         <input id="inline-category-name" name="Name" required maxlength="50" autocomplete="off" />
-        <label for="inline-category-color">Color</label>
-        <input id="inline-category-color" name="ColorHEX" type="color" value="#7C3AED" />
+        <p data-inline-type></p>
+        <partial name="_CategoryCustomization" model="new PersonalFinance.AdminMvc.ViewModels.CategoryCustomizationInput()" />
         <p>Type stays the same. Deletion and deactivation remain in Manage Categories.</p>
         <div class="form-actions">
             <button type="submit" data-inline-save>Save category</button>

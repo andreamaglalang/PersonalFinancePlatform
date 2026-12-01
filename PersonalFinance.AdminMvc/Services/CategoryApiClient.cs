@@ -73,7 +73,15 @@ public sealed class CategoryApiClient(HttpClient http) : ICategoryApiClient
         {
             using var request = new HttpRequestMessage(method, route);
             request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", bearer);
-            if (body is not null) request.Content = JsonContent.Create(body);
+            if (body is not null)
+            {
+                var payload = new Dictionary<string, object?> {
+                    ["name"] = body.Name, ["type"] = body.Type,
+                    ["colorHEX"] = body.ColorHEX, ["isActive"] = body.IsActive
+                };
+                if (body.IconKeySpecified) payload["iconKey"] = body.IconKey;
+                request.Content = JsonContent.Create(payload);
+            }
             using var response = await http.SendAsync(request, HttpCompletionOption.ResponseContentRead, ct);
             if (!response.IsSuccessStatusCode)
             {

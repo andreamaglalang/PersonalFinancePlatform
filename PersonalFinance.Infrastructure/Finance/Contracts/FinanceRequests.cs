@@ -50,6 +50,12 @@ public sealed class TransactionQuery
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed class CategoryWriteRequest
 {
+    private string? iconKey;
+    // A legacy PUT must not erase a newer client's manual selection.
+    [JsonIgnore] public bool IconKeySpecified { get; private set; }
+    [JsonIgnore] public bool ImportIconIfMissing { get; set; }
+    [StringLength(16)]
+    public string? IconKey { get => iconKey; set { iconKey = value; IconKeySpecified = true; } }
     [Required(ErrorMessage = "Enter a category name."), StringLength(50, ErrorMessage = "Category names can be up to 50 characters."),
      SingleLineText(ErrorMessage = "Category names can't contain line breaks or control characters.")]
     public string Name { get; set; } = string.Empty;

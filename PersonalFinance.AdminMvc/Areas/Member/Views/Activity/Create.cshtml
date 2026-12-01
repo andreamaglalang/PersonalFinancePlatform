@@ -42,14 +42,14 @@
 
             <div class="member-field activity-entry-wide">
                 <label class="member-label" for="CategoryId">Category</label>
-                <div class="activity-entry-category"><span data-entry-category-icon aria-hidden="true"><partial name="_ActivityCategoryIcon" model='@(PersonalFinance.AdminMvc.Services.ActivityProjection.IconKey(Model.Categories.FirstOrDefault(c => c.CategoryId == Model.CategoryId)?.Name ?? "", Model.Type))' /></span><select id="CategoryId" name="CategoryId" required><option value="">Choose a category</option>
+                <div class="activity-entry-category"><span data-entry-category-icon aria-hidden="true"><partial name="_ActivityCategoryIcon" model='@(PersonalFinance.AdminMvc.Services.ActivityProjection.IconKey(Model.Categories.FirstOrDefault(c => c.CategoryId == Model.CategoryId)?.Name ?? "", Model.Type, Model.Categories.FirstOrDefault(c => c.CategoryId == Model.CategoryId)?.IconKey))' /></span><select id="CategoryId" name="CategoryId" required><option value="">Choose a category</option>
                     @foreach (var category in Model.Categories)
                     {
                         <option data-type="@category.Type" selected="@(Model.CategoryId == category.CategoryId)" value="@category.CategoryId">
                             @category.Name (@category.Type)</option>
                     }
                 </select></div>
-                @foreach (var category in Model.Categories) { <template data-category-icon="@category.CategoryId"><partial name="_ActivityCategoryIcon" model='@PersonalFinance.AdminMvc.Services.ActivityProjection.IconKey(category.Name, category.Type)' /></template> }
+                @foreach (var category in Model.Categories) { <template data-category-icon="@category.CategoryId"><partial name="_ActivityCategoryIcon" model='@PersonalFinance.AdminMvc.Services.ActivityProjection.IconKey(category.Name, category.Type, category.IconKey)' /></template> }
                 <partial name="_InlineCategoryActions" model='@(new PersonalFinance.AdminMvc.ViewModels.InlineCategoryField("CategoryId", "Expense", false))' />
                 <span asp-validation-for="CategoryId" class="member-field-error"></span>
                 <p class="owli-caption" data-no-categories hidden="@(Model.Categories.Any(c => c.Type == Model.Type))">No categories of this type yet. Use Add category above.</p>

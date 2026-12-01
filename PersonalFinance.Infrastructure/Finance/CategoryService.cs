@@ -96,6 +96,7 @@ public sealed class CategoryService(
                         Name = CategoryNameNormalization.Trim(request.Name),
                         Type = FinanceValidation.ParseType(request.Type),
                         ColorHEX = request.ColorHEX,
+                        IconKey = PersonalFinance.Domain.Categories.CategoryIconStorage.Store(request.IconKey, request.IconKeySpecified),
                         IsActive = request.IsActive ?? true
                     };
 
@@ -129,6 +130,19 @@ public sealed class CategoryService(
                 {
                     var row = await WritableAsync(id, systemDefault, token);
 
+                    // Explicit legacy import: lock-protected, fill-only and idempotent. Never writes stale name/color/type.
+                    if (request.ImportIconIfMissing)
+                    {
+                        if (!request.IconKeySpecified || request.IconKey is null)
+                            throw new FinanceException(400, "Invalid category data.");
+                        if (row.IconKey is null)
+                        {
+                            row.IconKey = request.IconKey;
+                            await Db.SaveChangesAsync(token);
+                        }
+                        return FinanceResult<CategoryResponse>.Success(Describe(row));
+                    }
+
                     var type = FinanceValidation.ParseType(request.Type);
 
                     if (row.Type != type &&
@@ -147,6 +161,7 @@ public sealed class CategoryService(
                     row.Name = CategoryNameNormalization.Trim(request.Name);
                     row.Type = type;
                     row.ColorHEX = request.ColorHEX;
+                    if (request.IconKeySpecified) row.IconKey = PersonalFinance.Domain.Categories.CategoryIconStorage.Store(request.IconKey, true);
 
                     if (request.IsActive.HasValue)
                         row.IsActive = request.IsActive.Value;
@@ -248,7 +263,8 @@ public sealed class CategoryService(
 
     private static void Validate(CategoryWriteRequest request)
     {
-        if (!FinanceValidation.Valid(request) || CategoryNameNormalization.Trim(request.Name).Length == 0)
+        if (!FinanceValidation.Valid(request) || CategoryNameNormalization.Trim(request.Name).Length == 0
+            || !PersonalFinance.Domain.Categories.CategoryCatalog.ValidOptional(request.IconKey))
             throw new FinanceException(400, "Invalid category data.");
     }
 
@@ -275,5 +291,6 @@ public sealed class CategoryService(
             row.Type.ToString(),
             row.ColorHEX,
             row.IsActive,
-            row.UserId is null);
+            row.UserId is null,
+            PersonalFinance.Domain.Categories.CategoryIconStorage.PublicKey(row.IconKey));
 }

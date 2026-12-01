@@ -45,9 +45,9 @@ class CategoryViewModelsTest {
         var deleteResult: FinanceResult<Unit> = FinanceResult.Success(Unit)
         var writeFailure: FinanceFailure? = null
         override suspend fun create(draft: CategoryDraft): FinanceResult<Category> { calls += "create:${draft.trimmedName}:${draft.colorHex}"
-            return writeFailure?.let { FinanceResult.Failure(it) } ?: FinanceResult.Success(Category(900, draft.trimmedName, draft.type, draft.colorHex, draft.isActive, false)) }
+            return writeFailure?.let { FinanceResult.Failure(it) } ?: FinanceResult.Success(Category(900, draft.trimmedName, draft.type, draft.colorHex, draft.isActive, false, draft.iconKey)) }
         override suspend fun update(categoryId: Int, draft: CategoryDraft): FinanceResult<Category> { calls += "update:$categoryId:${draft.isActive}"
-            return writeFailure?.let { FinanceResult.Failure(it) } ?: FinanceResult.Success(Category(categoryId, draft.trimmedName, draft.type, draft.colorHex, draft.isActive, false)) }
+            return writeFailure?.let { FinanceResult.Failure(it) } ?: FinanceResult.Success(Category(categoryId, draft.trimmedName, draft.type, draft.colorHex, draft.isActive, false, draft.iconKey)) }
         override suspend fun delete(categoryId: Int): FinanceResult<Unit> { calls += "delete:$categoryId"; return deleteResult }
     }
 
@@ -130,7 +130,7 @@ class CategoryViewModelsTest {
         assertTrue(writes.calls.isEmpty()); assertNull(vm.state.value.saved)
     }
 
-    @Test fun createSendsNameTypeColourAndKeepsTheIconOnTheDevice() = runTest(main.dispatcher) {
+    @Test fun createPersistsNameTypeColourAndIconThroughApi() = runTest(main.dispatcher) {
         val writes = FakeWrites(); val presentation = InMemoryCategoryPresentationStore()
         val vm = own { CategoryEditorViewModel(writes, presentation, null, TransactionType.Expense, null, emptyList()) }
         vm.name(" Books "); vm.icon("book"); vm.color("#2F8A5B"); vm.icon("not-an-icon")
@@ -138,16 +138,26 @@ class CategoryViewModelsTest {
         advanceUntilIdle()
         assertEquals(listOf("create:Books:#2F8A5B"), writes.calls)
         assertEquals(900, vm.state.value.saved?.categoryId)
-        assertEquals("book", presentation.icon(900))
+        assertEquals("book", vm.state.value.saved?.iconKey); assertNull(presentation.icon(900)); assertTrue(presentation.iconReconciled(900))
     }
 
-    @Test fun iconOnlyEditSendsNoRequestAndTypeIsLocked() = runTest(main.dispatcher) {
+    @Test fun iconOnlyEditPersistsThroughApiAndTypeIsLocked() = runTest(main.dispatcher) {
         val writes = FakeWrites(); val presentation = InMemoryCategoryPresentationStore()
         val pets = cat(7, "Pets")
         val vm = own { CategoryEditorViewModel(writes, presentation, pets, pets.type, null, listOf(pets)) }
         vm.type(TransactionType.Income); assertEquals(TransactionType.Expense, vm.state.value.type)
         vm.icon("paw"); vm.save(); advanceUntilIdle()
-        assertTrue(writes.calls.isEmpty()); assertEquals("paw", presentation.icon(7)); assertEquals(pets, vm.state.value.saved)
+        assertEquals(listOf("update:7:true"), writes.calls); assertNull(presentation.icon(7)); assertEquals("paw", vm.state.value.saved?.iconKey)
+    }
+
+    @Test fun renameDoesNotConsumeAnUnreconciledLegacyIcon() = runTest(main.dispatcher) {
+        val writes = FakeWrites(); val presentation = InMemoryCategoryPresentationStore()
+        presentation.setIcon(7, "pill")
+        val existing = cat(7, "Legacy category")
+        val vm = own { CategoryEditorViewModel(writes, presentation, existing, existing.type, null, listOf(existing)) }
+        vm.name("Renamed category"); vm.save(); advanceUntilIdle()
+        assertEquals("Renamed category", vm.state.value.saved?.name)
+        assertEquals("pill", presentation.icon(7)); assertFalse(presentation.iconReconciled(7))
     }
 
     @Test fun conflictsAndUnconfirmedSavesAreReportedHonestly() = runTest(main.dispatcher) {
@@ -189,7 +199,7 @@ class CategoryViewModelsTest {
         assertEquals("tag", CategoryVisuals.defaultIconKey("Zzz", TransactionType.Expense))
         assertEquals("heart", CategoryVisuals.defaultIconKey("Healthcare", TransactionType.Expense))
         assertEquals("car", CategoryVisuals.defaultIconKey("Car loan", TransactionType.Expense))
-        assertEquals(15, CategoryVisuals.palette.size)
+        assertEquals(16, CategoryVisuals.palette.size)
         assertEquals(androidx.compose.ui.graphics.Color(0xFF2F8A5B), categoryColor("#2F8A5B"))
         assertEquals("#123ABC", CategoryVisuals.displayHex(Category(1, "X", TransactionType.Expense, "#123abc", true, false)))
     }

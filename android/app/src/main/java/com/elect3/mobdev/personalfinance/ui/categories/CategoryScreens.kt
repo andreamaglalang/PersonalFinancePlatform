@@ -228,6 +228,10 @@ fun CategorySettingsScreen(
             StatusLine(stringResource(if (catalog.demo) R.string.cs_demo_note else R.string.cs_account_note),
                 modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp))
             if (!state.loaded) { LoadingOrError(state, catalog::refresh); return@Column }
+            if (catalog.hasLegacyIcons) {
+                Text("Device icon choices are retained. Sync imports only unset server preferences; saved server choices take priority.")
+                TextButton(onClick = catalog::reconcileLegacyIcons, enabled = state.busyId == null) { Text("Sync device icon choices") }
+            }
             val rows = catalog.everything(tab)
             if (rows.isEmpty()) {
                 EmptyCategories(stringResource(R.string.cat_empty_title, stringResource(typeWord(tab)).lowercase()),
@@ -365,67 +369,11 @@ fun CategoryEditorScreen(editor: CategoryEditorViewModel, state: CategoryEditorS
         CategoryPageHeader(stringResource(if (state.isEdit) R.string.ce_edit_title else R.string.ce_add_title),
             leading = { HeaderTextButton(stringResource(R.string.cat_cancel), editor::back, enabled = !state.saving) })
         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
-            Column(Modifier.padding(horizontal = 20.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(stringResource(R.string.ce_type), style = typography.overline, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.semantics { heading() })
-                CategoryTypeTabs(state.type, editor::type, enabled = !state.isEdit && !locked)
-                if (state.isEdit) StatusLine(stringResource(R.string.ce_type_locked))
-            }
-            HorizontalDivider(color = LocalOwliColors.current.hairline)
-            Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp), verticalAlignment = Alignment.Top,
-                horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                CategoryDisc(state.iconKey, state.displayHex, Modifier.padding(top = 4.dp), size = 56.dp, iconSize = 26.dp)
-                OutlinedTextField(state.name, editor::name, enabled = !locked, singleLine = true,
-                    label = { Text(stringResource(R.string.ce_name)) }, shape = LocalOwliShapes.current.field, colors = owliFieldColors(),
-                    isError = showProblem || state.error == EditorError.NameConflict,
-                    supportingText = {
-                        when {
-                            showProblem -> ErrorLine(when (problem) {
-                                NameProblem.Required -> stringResource(R.string.ce_name_required)
-                                NameProblem.TooLong -> stringResource(R.string.ce_name_long)
-                                NameProblem.ControlCharacters -> stringResource(R.string.ce_name_single_line)
-                                else -> stringResource(R.string.ce_name_duplicate, state.name.trim(), stringResource(typeWord(state.type)).lowercase())
-                            })
-                            state.error == EditorError.NameConflict -> ErrorLine(stringResource(R.string.ce_name_conflict))
-                            else -> Text(stringResource(R.string.ce_name_hint))
-                        }
-                    },
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(onDone = { focus.clearFocus(); editor.save() }),
-                    modifier = Modifier.weight(1f))
-            }
-            EditorPreview(state)
-            SectionLabel(stringResource(R.string.ce_color))
-            val swatches = listOfNotNull(state.customHex?.let { it to null }) + CategoryVisuals.palette.map { it.hex to it.name }
-            Box(Modifier.fillMaxWidth().padding(horizontal = 20.dp)) {
-                val perRow = if (LocalConfiguration.current.fontScale > 1.5f) 4 else 5
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    swatches.chunked(perRow).forEach { row ->
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                            row.forEach { (hex, name) ->
-                                val label = name?.let { stringResource(it) } ?: stringResource(R.string.ce_color_current, hex)
-                                Swatch(hex, label, state.colorHex == hex, !locked) { editor.color(hex) }
-                            }
-                            repeat(perRow - row.size) { Spacer(Modifier.size(48.dp)) }
-                        }
-                    }
-                }
-            }
-            SectionLabel(stringResource(R.string.ce_icon))
-            StatusLine(stringResource(if (demo) R.string.ce_icon_demo_note else R.string.ce_icon_device_note),
-                modifier = Modifier.padding(horizontal = 20.dp))
-            CategoryVisuals.groups.forEach { group ->
-                Text(stringResource(group.title), style = typography.caption, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 8.dp).semantics { heading() })
-                val perRow = if (LocalConfiguration.current.fontScale > 1.5f) 5 else 6
-                Column(Modifier.padding(horizontal = 14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    group.icons.chunked(perRow).forEach { row ->
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                            row.forEach { icon -> IconChoice(icon, state.iconKey == icon.key, state.displayHex, !locked) { editor.icon(icon.key) } }
-                            repeat(perRow - row.size) { Spacer(Modifier.size(48.dp)) }
-                        }
-                    }
-                }
+            Column(Modifier.padding(20.dp)) {
+                CategoryCustomizationFields(state.name, state.type, if (state.automaticIcon) null else state.iconKey, state.colorHex,
+                    !locked, !state.isEdit, editor::name, editor::type,
+                    { if (it == null) editor.automaticIcon() else editor.icon(it) }, editor::color, fallbackHex = state.fallbackHex)
+                if (showProblem) ErrorLine("Choose a unique category name of 1 to 50 characters.")
             }
             Spacer(Modifier.height(24.dp))
         }

@@ -620,7 +620,8 @@ private fun ActivityRow(line: ActivityLine.Row, query: String, showOriginalAmoun
     val r = 18.dp
     val shape = RoundedCornerShape(topStart = if (line.first) r else 0.dp, topEnd = if (line.first) r else 0.dp,
         bottomStart = if (line.last) r else 0.dp, bottomEnd = if (line.last) r else 0.dp)
-    val hex = CategoryVisuals.palette[Math.floorMod(t.categoryId, CategoryVisuals.palette.size)].hex
+    val appearance = com.elect3.mobdev.personalfinance.ui.categories.categoryAppearance(t.categoryId, t.categoryName, t.type)
+    val hex = CategoryVisuals.displayHex(appearance)
     val base = categoryColor(hex)
     val dark = isDarkSurface()
     val meta = listOfNotNull(t.description, if (line.showDate) formatTransactionDate(t.transactionDate) else null).joinToString(" · ")
@@ -634,7 +635,7 @@ private fun ActivityRow(line: ActivityLine.Row, query: String, showOriginalAmoun
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Box(Modifier.size(40.dp).clip(RoundedCornerShape(13.dp)).background(lerp(MaterialTheme.colorScheme.surface, base, if (dark) 0.24f else 0.15f)),
                 contentAlignment = Alignment.Center) {
-                Icon(painterResource(CategoryVisuals.icon(CategoryVisuals.defaultIconKey(t.categoryName, t.type)).drawable), null,
+                Icon(painterResource(CategoryVisuals.icon(CategoryVisuals.resolvedIcon(appearance)).drawable), null,
                     tint = if (dark) lerp(base, Color.White, 0.52f) else lerp(base, MaterialTheme.colorScheme.onSurface, 0.22f), modifier = Modifier.size(19.dp))
             }
             Column(Modifier.weight(1f)) {
@@ -740,8 +741,9 @@ private fun TransactionDetailSheet(t: Transaction, onDismiss: () -> Unit, onEdit
         containerColor = MaterialTheme.colorScheme.surface) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            val hex = CategoryVisuals.palette[Math.floorMod(t.categoryId, CategoryVisuals.palette.size)].hex
-            com.elect3.mobdev.personalfinance.ui.categories.CategoryDisc(CategoryVisuals.defaultIconKey(t.categoryName, t.type), hex, size = 56.dp, iconSize = 26.dp)
+            val appearance = com.elect3.mobdev.personalfinance.ui.categories.categoryAppearance(t.categoryId, t.categoryName, t.type)
+            val hex = CategoryVisuals.displayHex(appearance)
+            com.elect3.mobdev.personalfinance.ui.categories.CategoryDisc(CategoryVisuals.resolvedIcon(appearance), hex, size = 56.dp, iconSize = 26.dp)
             Text(t.categoryName, style = LocalOwliTypography.current.bodyStrong, modifier = Modifier.semantics { heading() })
             Text(rowAmount(t), style = LocalOwliTypography.current.heroAmount.copy(fontSize = LocalOwliTypography.current.heroAmount.fontSize * 0.72f),
                 color = if (t.type == TransactionType.Income) owli.income else MaterialTheme.colorScheme.onSurface)

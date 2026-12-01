@@ -1,0 +1,175 @@
+<!-- Generated; manifest SHA256 6d48a06586db41bdacaf2a95ef37e3f9e72c2014c8dd3433c132679d3e8956de -->
+<svg xmlns="http://www.w3.org/2000/svg">
+<symbol id="food" viewBox="0 0 24 24">
+<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M17 21V3c-1.9 0-3 2.2-3 5.2 0 2.4 1 3.8 3 3.8" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="coffee" viewBox="0 0 24 24">
+<path d="M5 9h11v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3v2M12 3v2" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="cocktail" viewBox="0 0 24 24">
+<path d="M5 5h14l-7 8z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M12 13v7M8.5 20h7" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="apple" viewBox="0 0 24 24">
+<path d="M12 8c-1.5-1.2-5-1-5 3 0 4 2.5 8 5 8s5-4 5-8c0-4-3.5-4.2-5-3z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M12 8c0-2 1-3.5 3-4" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="cart" viewBox="0 0 24 24">
+<path d="M3 4h2.5l2 11h10l2-8H7" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M7.8,19.5a1.2,1.2 0 1,0 2.4,0a1.2,1.2 0 1,0 -2.4,0Z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M15.8,19.5a1.2,1.2 0 1,0 2.4,0a1.2,1.2 0 1,0 -2.4,0Z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="bag" viewBox="0 0 24 24">
+<path d="M5 8h14l-1 12H6zM9 8V7a3 3 0 0 1 6 0v1" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="shirt" viewBox="0 0 24 24">
+<path d="M8 4 3.5 7 6 10.5l2-1V20h8V9.5l2 1L20.5 7 16 4a4 4 0 0 1-8 0z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="gift" viewBox="0 0 24 24">
+<path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M12 7c-3 0-4.5-1-4.5-2.5S10 3 12 7zM12 7c3 0 4.5-1 4.5-2.5S14 3 12 7z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="scissors" viewBox="0 0 24 24">
+<path d="M4.0,7.0a2.5,2.5 0 1,0 5.0,0a2.5,2.5 0 1,0 -5.0,0Z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M4.0,17.0a2.5,2.5 0 1,0 5.0,0a2.5,2.5 0 1,0 -5.0,0Z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M8.5 8.5 20 18M8.5 15.5 20 6" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="bus" viewBox="0 0 24 24">
+<path d="M6 3h12a2 2 0 0 1 2 2v12H4V5a2 2 0 0 1 2-2zM4 11h16M7 17v3M17 17v3" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M7.5 14h.01M16.5 14h.01" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="car" viewBox="0 0 24 24">
+<path d="M4 17v-5l2-5h12l2 5v5z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M4 12h16M7.5 14.5h.01M16.5 14.5h.01M6 17v2M18 17v2" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="plane" viewBox="0 0 24 24">
+<path d="M21 15.5v-1.8l-8-5V4a1 1 0 0 0-2 0v4.7l-8 5v1.8l8-2.4V19l-2 1.5V22l3-.8 3 .8v-1.5L13 19v-5.9z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="fuel" viewBox="0 0 24 24">
+<path d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15zM3.5 20h12M7.5 8h4" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M14 9h2.5a1.5 1.5 0 0 1 1.5 1.5V16a1.5 1.5 0 0 0 3 0V9l-2.5-2.5" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="house" viewBox="0 0 24 24">
+<path d="M3.5 11 12 4l8.5 7" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M5.5 10v10h13V10M10 20v-5h4v5" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="sofa" viewBox="0 0 24 24">
+<path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M3 12a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM5 17v2M19 17v2" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="bolt" viewBox="0 0 24 24">
+<path d="M13 3 5 14h6l-1 7 8-11h-6z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="drop" viewBox="0 0 24 24">
+<path d="M12 3.5C9 8 6.5 10.5 6.5 14a5.5 5.5 0 0 0 11 0c0-3.5-2.5-6-5.5-10.5z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="wifi" viewBox="0 0 24 24">
+<path d="M3 9a14 14 0 0 1 18 0M6 12.5a9.5 9.5 0 0 1 12 0M9 16a5 5 0 0 1 6 0M12 19.5h.01" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="brief" viewBox="0 0 24 24">
+<path d="M4 8h16v11H4zM9 8V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M4 13h16" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="trend" viewBox="0 0 24 24">
+<path d="M4 4v16h16" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="m7.5 15 3.5-4 3 2.5 4.5-6" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="wallet" viewBox="0 0 24 24">
+<path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M4 7.5V18a1.5 1.5 0 0 0 1.5 1.5H20V8H6.5A2.5 2.5 0 0 1 4 7.5z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M15.0,13.5a1.0,1.0 0 1,0 2.0,0a1.0,1.0 0 1,0 -2.0,0Z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="card" viewBox="0 0 24 24">
+<path d="M5.5,6.0h13.0a2.0,2.0 0 0 1 2.0,2.0v8.0a2.0,2.0 0 0 1 -2.0,2.0h-13.0a2.0,2.0 0 0 1 -2.0,-2.0v-8.0a2.0,2.0 0 0 1 2.0,-2.0Z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M3.5 10.5h17M7 15h3" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="coins" viewBox="0 0 24 24">
+<path d="M5.0,7.0a7.0,3.0 0 1,0 14.0,0a7.0,3.0 0 1,0 -14.0,0Z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="trophy" viewBox="0 0 24 24">
+<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5v1.5A3.5 3.5 0 0 0 8 11M16 6h3.5v1.5A3.5 3.5 0 0 1 16 11M12 13v4M8.5 20h7M9.5 17h5" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="cap" viewBox="0 0 24 24">
+<path d="M2.5 9 12 4.5 21.5 9 12 13.5z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M6 11v5c1.5 1.7 3.5 2.5 6 2.5s4.5-.8 6-2.5v-5M21.5 9v5" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="book" viewBox="0 0 24 24">
+<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H12v16H5.5A1.5 1.5 0 0 1 4 18.5zM12 4h6.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H12" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="edit" viewBox="0 0 24 24">
+<path d="M4 20h4L19 9l-4-4L4 16z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="m13.5 6.5 4 4" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="heart" viewBox="0 0 24 24">
+<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.2 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="pulse" viewBox="0 0 24 24">
+<path d="M3 12h4l2-5 4 10 2-5h6" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="pill" viewBox="0 0 24 24">
+<path d="M6.5,9.0h11.0a3.0,3.0 0 0 1 3.0,3.0v0.0a3.0,3.0 0 0 1 -3.0,3.0h-11.0a3.0,3.0 0 0 1 -3.0,-3.0v-0.0a3.0,3.0 0 0 1 3.0,-3.0Z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero" transform="translate(12.0 12.0) rotate(-45) scale(1 1) translate(-12.0 -12.0)"/>
+<path d="m9.2 9.2 5.6 5.6" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="dumbbell" viewBox="0 0 24 24">
+<path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="gamepad" viewBox="0 0 24 24">
+<path d="M7 8h10a4 4 0 0 1 4 4.5l-.7 3.2a2.4 2.4 0 0 1-4.2.8L15 15H9l-1.1 1.5a2.4 2.4 0 0 1-4.2-.8L3 12.5A4 4 0 0 1 7 8z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="music" viewBox="0 0 24 24">
+<path d="M9 18V6l11-2v12" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M4.0,18.0a2.5,2.5 0 1,0 5.0,0a2.5,2.5 0 1,0 -5.0,0Z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M15.0,16.0a2.5,2.5 0 1,0 5.0,0a2.5,2.5 0 1,0 -5.0,0Z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="film" viewBox="0 0 24 24">
+<path d="M5.5,5.0h13.0a2.0,2.0 0 0 1 2.0,2.0v10.0a2.0,2.0 0 0 1 -2.0,2.0h-13.0a2.0,2.0 0 0 1 -2.0,-2.0v-10.0a2.0,2.0 0 0 1 2.0,-2.0Z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M7.5 5v14M16.5 5v14M3.5 9h4M3.5 15h4M16.5 9h4M16.5 15h4" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="headphones" viewBox="0 0 24 24">
+<path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M5.0,14.0h1.0a1.5,1.5 0 0 1 1.5,1.5v3.0a1.5,1.5 0 0 1 -1.5,1.5h-1.0a1.5,1.5 0 0 1 -1.5,-1.5v-3.0a1.5,1.5 0 0 1 1.5,-1.5Z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M18.0,14.0h1.0a1.5,1.5 0 0 1 1.5,1.5v3.0a1.5,1.5 0 0 1 -1.5,1.5h-1.0a1.5,1.5 0 0 1 -1.5,-1.5v-3.0a1.5,1.5 0 0 1 1.5,-1.5Z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="paw" viewBox="0 0 24 24">
+<path d="M5.4,10.0a1.6,1.6 0 1,0 3.2,0a1.6,1.6 0 1,0 -3.2,0Z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M9.4,6.5a1.6,1.6 0 1,0 3.2,0a1.6,1.6 0 1,0 -3.2,0Z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M13.9,7.0a1.6,1.6 0 1,0 3.2,0a1.6,1.6 0 1,0 -3.2,0Z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M16.9,11.0a1.6,1.6 0 1,0 3.2,0a1.6,1.6 0 1,0 -3.2,0Z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M12.5 12.5c-3 0-5.5 3-5 5.3.4 1.8 2.3 2 4 1.2 1-.5 2-.5 3 0 1.700.8 3.600.6 4-1.200.5-2.300-2-5.300-6-5.300z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="leaf" viewBox="0 0 24 24">
+<path d="M5 19c0-8 4-13 14-14 0 9-4.5 14-12 14z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M5 19c2-4 5-7 9-9" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="sun" viewBox="0 0 24 24">
+<path d="M8.0,12.0a4.0,4.0 0 1,0 8.0,0a4.0,4.0 0 1,0 -8.0,0Z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="star" viewBox="0 0 24 24">
+<path d="m12 4 2.4 5 5.4.7-4 3.8 1 5.4L12 16.3 7.2 19l1-5.4-4-3.8 5.4-.7z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="users" viewBox="0 0 24 24">
+<path d="M6.0,8.5a3.0,3.0 0 1,0 6.0,0a3.0,3.0 0 1,0 -6.0,0Z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M3.5 19c.5-3 2.7-4.500 5.500-4.500s5 1.500 5.500 4.500M16 6a3 3 0 0 1 0 5.800M17.500 14.700c2 .4 3.300 1.800 3.700 4.300" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="phone" viewBox="0 0 24 24">
+<path d="M9.0,3.0h6.0a2.0,2.0 0 0 1 2.0,2.0v14.0a2.0,2.0 0 0 1 -2.0,2.0h-6.0a2.0,2.0 0 0 1 -2.0,-2.0v-14.0a2.0,2.0 0 0 1 2.0,-2.0Z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M11 18h2" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="laptop" viewBox="0 0 24 24">
+<path d="M6.5,5.0h11.0a1.5,1.5 0 0 1 1.5,1.5v7.0a1.5,1.5 0 0 1 -1.5,1.5h-11.0a1.5,1.5 0 0 1 -1.5,-1.5v-7.0a1.5,1.5 0 0 1 1.5,-1.5Z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M3 19h18" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="tag" viewBox="0 0 24 24">
+<path d="M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8-9 9z" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+<path d="M8 8h.01" fill="none" fill-opacity="0.0" stroke="currentColor" stroke-opacity="1.0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill-rule="nonzero"/>
+</symbol>
+<symbol id="dots" viewBox="0 0 24 24">
+<path d="M4.6,12.0a1.4,1.4 0 1,0 2.8,0a1.4,1.4 0 1,0 -2.8,0Z" fill="currentColor" fill-opacity="1.0" stroke="none" stroke-opacity="0.0" stroke-width="0" stroke-linecap="butt" stroke-linejoin="miter" fill-rule="nonzero"/>
+<path d="M10.6,12.0a1.4,1.4 0 1,0 2.8,0a1.4,1.4 0 1,0 -2.8,0Z" fill="currentColor" fill-opacity="1.0" stroke="none" stroke-opacity="0.0" stroke-width="0" stroke-linecap="butt" stroke-linejoin="miter" fill-rule="nonzero"/>
+<path d="M16.6,12.0a1.4,1.4 0 1,0 2.8,0a1.4,1.4 0 1,0 -2.8,0Z" fill="currentColor" fill-opacity="1.0" stroke="none" stroke-opacity="0.0" stroke-width="0" stroke-linecap="butt" stroke-linejoin="miter" fill-rule="nonzero"/>
+</symbol>
+</svg>

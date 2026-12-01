@@ -73,48 +73,19 @@ object CategoryVisuals {
     fun icon(key: String?): CategoryIcon = key?.let { byKey[it] } ?: byKey.getValue("tag")
     fun isKnown(key: String) = key in byKey
 
-    /** Curated muted palette from the extension mockup; white icons keep at least 4:1 contrast on each. */
-    val palette: List<CategorySwatch> = listOf(
-        CategorySwatch("#6747C7", R.string.cat_color_violet), CategorySwatch("#7E62D8", R.string.cat_color_lavender),
-        CategorySwatch("#A55AA9", R.string.cat_color_orchid), CategorySwatch("#C9577A", R.string.cat_color_rose),
-        CategorySwatch("#CC5F49", R.string.cat_color_coral), CategorySwatch("#B8691F", R.string.cat_color_amber),
-        CategorySwatch("#93791A", R.string.cat_color_ochre), CategorySwatch("#667F2A", R.string.cat_color_olive),
-        CategorySwatch("#2F8A5B", R.string.cat_color_green), CategorySwatch("#1F8A82", R.string.cat_color_teal),
-        CategorySwatch("#2F7FB0", R.string.cat_color_sky), CategorySwatch("#4468C9", R.string.cat_color_blue),
-        CategorySwatch("#5F6F9A", R.string.cat_color_slate), CategorySwatch("#8F6D5C", R.string.cat_color_clay),
-        CategorySwatch("#74508F", R.string.cat_color_plum),
-    )
+    val palette: List<CategorySwatch> = CategoryCatalogData.presets.zip(listOf(R.string.category_preset_violet, R.string.category_preset_indigo, R.string.category_preset_blue, R.string.category_preset_cyan, R.string.category_preset_teal, R.string.category_preset_green, R.string.category_preset_lime, R.string.category_preset_yellow, R.string.category_preset_amber, R.string.category_preset_orange, R.string.category_preset_red, R.string.category_preset_pink, R.string.category_preset_fuchsia, R.string.category_preset_purple, R.string.category_preset_slate, R.string.category_preset_stone)).map { (hex, label) -> CategorySwatch(hex, label) }
 
     /** Display-only fallback for categories without a stored colour. Never written back to the server. */
     fun displayHex(category: Category): String = category.colorHex?.uppercase()
         ?: palette[Math.floorMod(category.categoryId, palette.size)].hex
 
     /**
-     * Display-only default icon for a category with no device-saved icon, chosen from its name.
-     * Nothing is stored or sent; the user may pick another icon, which is then saved on this device.
+     * Shared automatic suggestion for a category without a supported server icon preference.
+     * The suggestion is derived, not written; manual choices persist through the category API.
      */
-    fun defaultIconKey(name: String, type: TransactionType): String {
-        val n = name.lowercase()
-        val rules = listOf(
-            // Checked first: "healthcare" contains "car".
-            listOf("health", "medic", "doctor", "pharm") to "heart", listOf("fitness", "gym") to "dumbbell",
-            listOf("grocer") to "apple", listOf("coffee", "cafe") to "coffee", listOf("drink", "bar") to "cocktail",
-            listOf("food", "meal", "dining", "restaurant", "lunch") to "food",
-            listOf("transport", "commute", "bus", "fare") to "bus", listOf("car", "parking") to "car",
-            listOf("fuel", "gas") to "fuel", listOf("travel", "flight", "trip") to "plane",
-            listOf("utilit", "electric", "power") to "bolt", listOf("water") to "drop", listOf("internet", "wifi") to "wifi",
-            listOf("rent", "hous", "home") to "house", listOf("furni") to "sofa",
-            listOf("shop") to "cart", listOf("cloth", "apparel") to "shirt", listOf("gift") to "gift",
-            listOf("personal care", "salon", "groom") to "scissors",
-            listOf("educat", "school", "tuition") to "cap", listOf("book") to "book",
-            listOf("entertain", "game") to "gamepad", listOf("music") to "music", listOf("movie", "film") to "film",
-            listOf("pet") to "paw", listOf("phone", "mobile") to "phone", listOf("electronic", "gadget", "laptop") to "laptop",
-            listOf("salary", "wage", "payroll") to "brief", listOf("freelance") to "edit", listOf("business") to "wallet",
-            listOf("invest", "dividend", "interest") to "trend", listOf("bonus") to "trophy", listOf("allowance") to "coins",
-        )
-        rules.firstOrNull { (words, _) -> words.any { n.contains(it) } }?.let { return it.second }
-        return if (n.startsWith("other")) "dots" else if (type == TransactionType.Income) "coins" else "tag"
-    }
+    fun defaultIconKey(name: String, type: TransactionType): String = CategoryCatalogData.suggest(name, type == TransactionType.Income)
+    fun resolvedIcon(category: Category): String = category.iconKey?.takeIf(::isKnown) ?: defaultIconKey(category.name, category.type)
+
 }
 
 fun categoryColor(hex: String): Color {

@@ -30,7 +30,7 @@
     const setBusy = (value, mutation = false) => {
         busy = value;
         writing = value && mutation;
-        dialog().querySelectorAll('button,input').forEach(b => { b.disabled = value; });
+        dialog().querySelectorAll('button,input,select').forEach(b => { b.disabled = value; });
         dialog().querySelector('[data-inline-cancel]').disabled = writing;
     };
     async function options(toolbar) {
@@ -65,7 +65,8 @@
             if (current && current.type !== type) throw new Error('The selected category type has changed. Reload the form.');
             dialog().querySelector('h2').textContent = edit ? 'Edit category' : 'Add category';
             dialog().querySelector('[name="Name"]').value = current?.name || '';
-            dialog().querySelector('[name="ColorHEX"]').value = current?.colorHEX || '#7c3aed';
+            dialog().querySelector('[data-inline-type]').textContent = type + ' category';
+            dialog().querySelector('[data-category-customization]').owliReset(current?.iconKey, current?.colorHEX || (edit ? null : '#8B5CF6'), type, current?.categoryId || 0);
             setBusy(false); status(''); dialog().querySelector('[name="Name"]').focus();
         } catch (error) {
             if (context !== opened) return;
@@ -77,7 +78,7 @@
     function close() { if (!writing) { setBusy(false); dialog().close(); context = null; } }
     document.addEventListener('click', e => { if (e.target.closest('[data-inline-cancel]')) close(); });
     document.addEventListener('input', e => {
-        if (context && e.target === dialog().querySelector('[name="ColorHEX"]')) context.colorTouched = true;
+        if (context && e.target.closest('[data-category-customization]') && e.target.matches('[data-category-hex],[data-hsl]')) context.colorTouched = true;
     });
     document.addEventListener('DOMContentLoaded', () => {
         dialog()?.addEventListener('cancel', e => { e.preventDefault(); close(); });
@@ -95,6 +96,7 @@
             body.set('Name', name);
             if (c.current) {
                 body.set('OriginalName', c.current.name);
+                if (c.current.iconKey) body.set('OriginalIcon', c.current.iconKey);
                 if (c.current.colorHEX) body.set('OriginalColor', c.current.colorHEX);
                 else if (!c.colorTouched) body.delete('ColorHEX');
             }

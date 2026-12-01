@@ -78,7 +78,8 @@ internal fun ReportsBreakdown(report: MonthlyReport, locale: Locale) {
     val currency = report.currency
     val categories = report.expenseCategories
     val total = report.totalExpenses
-    val slices = remember(categories, total) { reportSlices(categories, total) }
+    val categoryColors = com.elect3.mobdev.personalfinance.ui.categories.LocalCategoryAppearance.current.mapNotNull { (id, row) -> row.colorHex?.let { id to it } }.toMap()
+    val slices = remember(categories, total, categoryColors) { reportSlices(categories, total, categoryColors) }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         OwliSectionHeader(stringResource(R.string.reports_breakdown_title), trailing = month)
         OwliGroupCard {

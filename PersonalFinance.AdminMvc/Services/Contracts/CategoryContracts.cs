@@ -10,6 +10,7 @@ public sealed class CategoryResponse
     public required string? ColorHEX { get; init; }
     public required bool IsActive { get; init; }
     public required bool IsSystemDefault { get; init; }
+    public string? IconKey { get; init; }
 }
 
 public sealed class CategoryPageResponse
@@ -22,6 +23,9 @@ public sealed class CategoryPageResponse
 
 public sealed class CategoryWriteRequest
 {
+    private string? iconKey;
+    [System.Text.Json.Serialization.JsonIgnore] public bool IconKeySpecified { get; private set; }
+    [StringLength(16)] public string? IconKey { get => iconKey; set { iconKey = value; IconKeySpecified = true; } }
     [Required, StringLength(50)] public string Name { get; init; } = string.Empty;
     [Required, RegularExpression("^(Income|Expense)$")] public string Type { get; init; } = string.Empty;
     [RegularExpression("^#[0-9A-Fa-f]{6}$")] public string? ColorHEX { get; init; }

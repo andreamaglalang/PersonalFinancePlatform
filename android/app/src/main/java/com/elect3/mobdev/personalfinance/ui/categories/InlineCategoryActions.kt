@@ -3,6 +3,8 @@ package com.elect3.mobdev.personalfinance.ui.categories
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.semantics.contentDescription
@@ -53,21 +55,11 @@ fun InlineCategoryActions(type: TransactionType, selectedId: Int?, enabled: Bool
         onDismissRequest = model::cancel,
         title = { Text(if (state.existing == null) "Add category" else "Edit category") },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (state.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
-                Text("${state.type.name} category. Changes require a connection to OWLI.")
-                OutlinedTextField(state.name, model::name, label = { Text("Category name") }, singleLine = true,
-                    enabled = !state.loading && !state.saving && !state.blocked)
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    CategoryVisuals.palette.take(4).forEach { swatch ->
-                        TextButton(enabled = !state.loading && !state.saving && !state.blocked,
-                            onClick = { model.color(swatch.hex) }, contentPadding = PaddingValues(4.dp),
-                            modifier = Modifier.semantics { contentDescription = "Category color ${swatch.hex}" }) {
-                            Text(if (state.color.equals(swatch.hex, true)) "●" else "○", color = categoryColor(swatch.hex))
-                        }
-                    }
-                }
-                Text("Type, deletion and deactivation remain in Manage Categories.")
+                CategoryCustomizationFields(state.name, state.type, state.iconKey, state.color,
+                    !state.loading && !state.saving && !state.blocked, false, model::name, {}, model::icon, model::color,
+                    fallbackHex = state.existing?.let(CategoryVisuals::displayHex) ?: CategoryCatalogData.presets.first())
                 state.message?.let { FeedbackMessage(it, state.kind) }
             }
         },

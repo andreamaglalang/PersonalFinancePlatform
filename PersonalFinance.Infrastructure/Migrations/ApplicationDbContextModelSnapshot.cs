@@ -337,6 +337,10 @@ namespace PersonalFinance.Infrastructure.Migrations
                     b.Property<string>("ColorHEX")
                         .HasColumnType("char(7)");
 
+                    b.Property<string>("IconKey")
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
                     b.Property<bool>("IsActive")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bit")
@@ -376,6 +380,8 @@ namespace PersonalFinance.Infrastructure.Migrations
                     b.ToTable("Categories", null, t =>
                         {
                             t.HasCheckConstraint("CK_Categories_Color", "[ColorHEX] IS NULL OR ([ColorHEX] COLLATE Latin1_General_100_BIN2 LIKE '#[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]')");
+
+                            t.HasCheckConstraint("CK_Categories_IconKey", "[IconKey] IS NULL OR ([IconKey] COLLATE Latin1_General_100_BIN2 = '~auto' AND DATALENGTH([IconKey]) = 10) OR ([IconKey] COLLATE Latin1_General_100_BIN2 IN ('food','coffee','cocktail','apple','cart','bag','shirt','gift','scissors','bus','car','plane','fuel','house','sofa','bolt','drop','wifi','brief','trend','wallet','card','coins','trophy','cap','book','edit','heart','pulse','pill','dumbbell','gamepad','music','film','headphones','paw','leaf','sun','star','users','phone','laptop','tag','dots') AND [IconKey] COLLATE Latin1_General_100_BIN2 NOT LIKE '%[^a-z]%')");
 
                             t.HasCheckConstraint("CK_Categories_Name", "LEN(LTRIM(RTRIM([Name]))) > 0");
 

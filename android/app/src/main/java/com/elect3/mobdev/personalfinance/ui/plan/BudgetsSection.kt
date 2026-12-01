@@ -208,12 +208,13 @@ private fun statusColor(b: Budget): Color = when (b.status) {
 
 @Composable
 private fun CategoryTile(b: Budget) {
-    val hex = CategoryVisuals.palette[Math.floorMod(b.categoryId, CategoryVisuals.palette.size)].hex
+    val appearance = com.elect3.mobdev.personalfinance.ui.categories.categoryAppearance(b.categoryId, b.categoryName, com.elect3.mobdev.personalfinance.domain.model.TransactionType.Expense)
+    val hex = CategoryVisuals.displayHex(appearance)
     val base = categoryColor(hex)
     val dark = isDarkSurface()
     Box(Modifier.size(40.dp).clip(RoundedCornerShape(13.dp))
         .background(androidx.compose.ui.graphics.lerp(MaterialTheme.colorScheme.surface, base, if (dark) 0.24f else 0.15f)), contentAlignment = Alignment.Center) {
-        Icon(painterResource(CategoryVisuals.icon(CategoryVisuals.defaultIconKey(b.categoryName, com.elect3.mobdev.personalfinance.domain.model.TransactionType.Expense)).drawable),
+        Icon(painterResource(CategoryVisuals.icon(CategoryVisuals.resolvedIcon(appearance)).drawable),
             null, tint = if (dark) androidx.compose.ui.graphics.lerp(base, Color.White, 0.52f) else androidx.compose.ui.graphics.lerp(base, MaterialTheme.colorScheme.onSurface, 0.22f),
             modifier = Modifier.size(19.dp))
     }

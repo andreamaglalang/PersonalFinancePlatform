@@ -15,7 +15,8 @@ internal static class FinanceData
             t.TransactionDate, t.Description, t.CreatedAtUtc, t.BillId, t.BillDueDate);
 
     internal static readonly Expression<Func<Category, CategoryResponse>> CategoryProjection = c =>
-        new(c.CategoryId, c.Name, c.Type.ToString(), c.ColorHEX, c.IsActive, c.UserId == null);
+        new(c.CategoryId, c.Name, c.Type.ToString(), c.ColorHEX, c.IsActive, c.UserId == null,
+            c.IconKey == PersonalFinance.Domain.Categories.CategoryIconStorage.Automatic ? null : c.IconKey);
 
     internal static IQueryable<Category> LockedCategory(ApplicationDbContext db, int id) =>
         db.Database.IsSqlServer()

@@ -10,6 +10,8 @@ Development is complete for the approved scope at `ec73858ef54a7323523f329899422
 PRs #33–#38 are merged and its exact dev-push CI is green.
 
 - Local setup/startup and debug phone installation: [developer setup](DEVELOPER_SETUP.md).
+- Category customization, migration seven, Room four and coordinated local activation:
+  [unified category customization](CATEGORY_CUSTOMIZATION.md).
 - Production operations/signing: [deployment guide](../deployment/README.md) and its templates.
 - Acceptance: [E2E](audits/OWLI_E2E_Acceptance.md), [academic coverage](audits/OWLI_Academic_Traceability.md),
   [local/phone verification](runtime/LOCAL_SETUP_VERIFICATION.md).
