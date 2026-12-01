@@ -1,5 +1,7 @@
 package com.elect3.mobdev.personalfinance.ui.notifications
 
+import com.elect3.mobdev.personalfinance.ui.components.*
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -132,7 +134,7 @@ fun NotificationsScreen(
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (state.sessionExpired) {
-                item { Box(width) { Message(stringResource(R.string.notifications_session)) } }
+                item { Box(width) { Message(stringResource(R.string.notifications_session), kind = FeedbackKind.Warning) } }
                 return@LazyColumn
             }
             item(key = "filters") {
@@ -150,7 +152,7 @@ fun NotificationsScreen(
             state.actionError?.let { error ->
                 item(key = "action-error") {
                     Box(width) {
-                        Message(stringResource(R.string.notifications_action_failed, stringResource(errorText(error)))) {
+                        Message(stringResource(R.string.notifications_action_failed, stringResource(errorText(error))), kind = FeedbackKind.Error) {
                             TextButton(onClick = onDismissError, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.notifications_dismiss)) }
                         }
                     }
@@ -166,7 +168,7 @@ fun NotificationsScreen(
                 }
                 state.loadError != null && state.items.isEmpty() -> item(key = "error") {
                     Box(width) {
-                        Message(stringResource(errorText(state.loadError)), title = stringResource(R.string.notifications_error_title)) {
+                        Message(stringResource(errorText(state.loadError)), title = stringResource(R.string.notifications_error_title), kind = FeedbackKind.Error) {
                             FilledTonalButton(onClick = onRefresh, shape = LocalOwliShapes.current.button, modifier = Modifier.heightIn(min = 48.dp)) {
                                 Text(stringResource(R.string.notifications_retry))
                             }
@@ -182,7 +184,7 @@ fun NotificationsScreen(
                 else -> {
                     if (state.loadError != null) item(key = "banner") {
                         Box(width) {
-                            Message(stringResource(errorText(state.loadError))) {
+                            Message(stringResource(errorText(state.loadError)), kind = FeedbackKind.Error) {
                                 TextButton(onClick = onRefresh, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.notifications_retry)) }
                             }
                         }
@@ -215,12 +217,13 @@ private fun NotificationRow(item: AppNotification, locale: Locale, marking: Bool
     val typography = LocalOwliTypography.current
     val scheme = MaterialTheme.colorScheme
     val owli = LocalOwliColors.current
+    val (feedbackBackground, feedbackForeground) = feedbackColors(notificationFeedback(item.kind))
     val type = stringResource(notificationTypeLabel(item.kind))
     val time = formatNotificationTime(item.createdAtUtc, locale)
     val status = stringResource(if (item.isRead) R.string.notifications_read else R.string.notifications_unread)
     val description = stringResource(R.string.notifications_item_description, type, status, item.message, time)
     Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        Box(Modifier.size(36.dp).clip(CircleShape).background(owli.accentSoft), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(36.dp).clip(CircleShape).background(feedbackBackground), contentAlignment = Alignment.Center) {
             Icon(painterResource(notificationTypeIcon(item.kind)), null, modifier = Modifier.size(18.dp), tint = owli.accent)
         }
         Column(Modifier.weight(1f).semantics(mergeDescendants = true) { contentDescription = description },
@@ -245,13 +248,12 @@ private fun NotificationRow(item: AppNotification, locale: Locale, marking: Bool
 }
 
 @Composable
-private fun Message(message: String, title: String? = null, action: @Composable () -> Unit = {}) {
+private fun Message(message: String, title: String? = null, kind: FeedbackKind = FeedbackKind.Information, action: @Composable () -> Unit = {}) {
     val typography = LocalOwliTypography.current
     OwliGroupCard {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (title != null) Text(title, style = typography.sectionTitle, modifier = Modifier.semantics { heading() })
-            Text(message, style = typography.body, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+            FeedbackMessage(message, kind)
             action()
         }
     }

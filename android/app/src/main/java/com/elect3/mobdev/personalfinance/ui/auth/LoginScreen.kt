@@ -1,5 +1,7 @@
 package com.elect3.mobdev.personalfinance.ui.auth
 
+import com.elect3.mobdev.personalfinance.ui.components.*
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
@@ -153,14 +155,14 @@ fun LoginScreen(
                         Spacer(Modifier.height(14.dp))
                         LoginNotice(stringResource(authErrorResource(it)), isError = true)
                     }
-                    state.accountNotice?.let { LoginNotice(it, isError = false) }
+                    state.accountNotice?.let { LoginNotice(it, isError = false, kind = state.accountNoticeKind) }
                     if (state.registeredEmail != null) {
                         Spacer(Modifier.height(14.dp))
-                        LoginNotice(stringResource(R.string.register_success), isError = false)
+                        LoginNotice(stringResource(R.string.register_success), isError = false, kind = FeedbackKind.Success)
                     }
                     if (state.revocationUnconfirmed) {
                         Spacer(Modifier.height(14.dp))
-                        LoginNotice(stringResource(R.string.auth_logout_unconfirmed), isError = false)
+                        LoginNotice(stringResource(R.string.auth_logout_unconfirmed), isError = false, kind = FeedbackKind.Warning)
                     }
                     Spacer(Modifier.height(18.dp))
                     Button(onClick = { submit() }, enabled = enabled && email.isNotBlank() && password.isNotBlank(),
@@ -232,21 +234,8 @@ fun LoginScreen(
 
 /** Error (container colors) or neutral notice, announced politely. */
 @Composable
-internal fun LoginNotice(message: String, isError: Boolean) {
-    val scheme = MaterialTheme.colorScheme
-    val owli = LocalOwliColors.current
-    Row(
-        Modifier.fillMaxWidth().clip(LocalOwliShapes.current.alert)
-            .background(if (isError) scheme.errorContainer else owli.accentSoft)
-            .padding(horizontal = 12.dp, vertical = 11.dp)
-            .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        Icon(painterResource(R.drawable.ic_owli_alert), contentDescription = null,
-            tint = if (isError) scheme.onErrorContainer else owli.tileContent, modifier = Modifier.size(18.dp))
-        Text(message, style = LocalOwliTypography.current.body,
-            color = if (isError) scheme.onErrorContainer else scheme.onSurface)
-    }
+internal fun LoginNotice(message: String, isError: Boolean, kind: FeedbackKind = if (isError) FeedbackKind.Error else FeedbackKind.Information) {
+    FeedbackMessage(message, kind)
 }
 
 /** Owlight filled field: lavender container, hairline border, ink focus. */

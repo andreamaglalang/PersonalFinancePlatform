@@ -1,5 +1,7 @@
 package com.elect3.mobdev.personalfinance.ui.auth
 
+import com.elect3.mobdev.personalfinance.ui.components.*
+
 import android.util.Patterns
 import androidx.annotation.MainThread
 import androidx.lifecycle.ViewModel
@@ -37,6 +39,7 @@ data class LoginUiState(
     val error: AuthFailure? = null,
     val revocationUnconfirmed: Boolean = false,
     val accountNotice: String? = null,
+    val accountNoticeKind: FeedbackKind = FeedbackKind.Information,
     val isExploringDemo: Boolean = false,
     val isLoggingOut: Boolean = false,
     /** Set after a confirmed registration: shows the "account ready" notice and prefills Login. Never a session. */
@@ -224,7 +227,7 @@ class LoginViewModel(
         ++generation
         request?.cancel(); request = null; expiryWatcher?.cancel()
         repository.clearSession()
-        mutableState.value = LoginUiState(accountNotice = if (confirmed) "Password changed. Sign in with your new password." else "Password change could not be confirmed. Sign in to check before trying again.")
+        mutableState.value = LoginUiState(accountNoticeKind = confirmedFeedback(confirmed, !confirmed), accountNotice = if (confirmed) "Password changed. Sign in with your new password." else "Password change could not be confirmed. Sign in to check before trying again.")
     }
 
     fun sessionExpired() {

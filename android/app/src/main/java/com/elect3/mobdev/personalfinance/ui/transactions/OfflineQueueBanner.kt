@@ -1,5 +1,7 @@
 package com.elect3.mobdev.personalfinance.ui.transactions
 
+import com.elect3.mobdev.personalfinance.ui.components.*
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -54,6 +56,7 @@ data class SyncedReport(val sent: Int, val remaining: Int, val rejected: Int)
 @Composable
 fun OfflineQueueBanner(queue: OfflineQueueUi) {
     val synced = queue.synced
+    val (pendingBackground, pendingForeground) = feedbackColors(FeedbackKind.Information)
     // A confirmed sync is reported once, briefly; automatic retries that send nothing never produce a report.
     if (synced != null) LaunchedEffect(synced) { kotlinx.coroutines.delay(8_000); queue.onSyncedShown() }
     if (queue.items.isEmpty()) { if (synced != null) CaughtUp(synced); return }
@@ -62,17 +65,15 @@ fun OfflineQueueBanner(queue: OfflineQueueUi) {
     val waiting = queue.items.filter { !it.rejected }
     val rejected = queue.items.filter { it.rejected }
     Surface(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 10.dp), shape = LocalOwliShapes.current.group,
-        color = owli.accentSoft, border = BorderStroke(1.dp, owli.hairline)) {
+        color = pendingBackground, contentColor = pendingForeground, border = BorderStroke(1.dp, owli.hairline)) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            if (synced != null) Text(pluralStringResource(R.plurals.offline_synced_some, synced.sent, synced.sent), style = typography.caption,
-                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+            if (synced != null) FeedbackMessage(pluralStringResource(R.plurals.offline_synced_some, synced.sent, synced.sent), FeedbackKind.Success)
             if (waiting.isNotEmpty()) {
                 Text(stringResource(R.string.offline_pending_title, waiting.size), style = typography.bodyStrong,
                     modifier = Modifier.semantics { heading(); liveRegion = LiveRegionMode.Polite })
-                Text(stringResource(R.string.offline_pending_message), style = typography.caption, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(R.string.offline_pending_message), style = typography.caption, color = pendingForeground)
             }
-            if (rejected.isNotEmpty()) Text(stringResource(R.string.offline_rejected_message, rejected.size), style = typography.caption,
-                color = MaterialTheme.colorScheme.error)
+            if (rejected.isNotEmpty()) FeedbackMessage(stringResource(R.string.offline_rejected_message, rejected.size), FeedbackKind.Error)
             queue.items.forEach { item ->
                 Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -101,17 +102,18 @@ fun OfflineQueueBanner(queue: OfflineQueueUi) {
 /** Every offline entry is now on the server: a short confirmation in the banner's place. */
 @Composable
 private fun CaughtUp(report: SyncedReport) {
+    val (background, foreground) = feedbackColors(FeedbackKind.Success)
     val owli = LocalOwliColors.current
     val typography = LocalOwliTypography.current
     Surface(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 10.dp), shape = LocalOwliShapes.current.group,
         color = owli.accentSoft, border = BorderStroke(1.dp, owli.hairline)) {
         Row(Modifier.padding(14.dp).semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Icon(painterResource(R.drawable.ic_cat_check), null, modifier = Modifier.size(20.dp), tint = owli.accent)
+            Icon(painterResource(R.drawable.ic_cat_check), null, modifier = Modifier.size(20.dp), tint = foreground)
             Column {
                 Text(stringResource(R.string.offline_caught_up_title), style = typography.bodyStrong)
                 Text(pluralStringResource(R.plurals.offline_caught_up_message, report.sent, report.sent), style = typography.caption,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    color = foreground)
             }
         }
     }

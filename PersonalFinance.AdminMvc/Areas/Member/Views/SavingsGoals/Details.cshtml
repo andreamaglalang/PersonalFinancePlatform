@@ -13,7 +13,7 @@
     </header>
     <partial name="_PlanNavigation" />
     @if (Model.Error is not null) { <p class="notice login-notice" role="alert">@Model.Error</p> }
-    @if (Model.Notice is not null) { <p class="notice login-notice" role="status">@Model.Notice</p> }
+    @if (Model.Notice is not null) { <p class="feedback feedback-success" role="status">@Model.Notice</p> }
     <section class="member-goal-detail-grid">
         <article class="member-card member-goal-detail-card">
             <p class="owli-overline">@goal.Status</p>

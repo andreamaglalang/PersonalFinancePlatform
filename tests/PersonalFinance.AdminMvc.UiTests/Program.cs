@@ -13,8 +13,11 @@ static void Check(bool condition, string description)
     if (!condition) throw new InvalidOperationException(description);
 }
 
+if (args.Contains("--feedback-only")) { await FeedbackSemanticChecks.RunAsync(); return; }
+
 try
 {
+await FeedbackSemanticChecks.RunAsync();
 await AuthorizationChecks.Run();
 AuthenticationPreservationChecks.Run();
 RoleClaimsChecks.Run();

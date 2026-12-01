@@ -2,6 +2,8 @@
 
 package com.elect3.mobdev.personalfinance.ui.plan
 
+import com.elect3.mobdev.personalfinance.ui.components.*
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -104,9 +106,8 @@ private fun money(amount: BigDecimal, currency: String) = formatTransactionAmoun
 private enum class PlanAction { Pay, Cancel, Delete }
 
 @Composable
-private fun PlanMessage(text: String, error: Boolean = false) {
-    Text(text, style = LocalOwliTypography.current.caption, color = if (error) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+private fun PlanMessage(text: String, error: Boolean = false, kind: FeedbackKind = if (error) FeedbackKind.Error else FeedbackKind.Information) {
+    FeedbackMessage(text, kind)
 }
 
 @Composable
@@ -129,6 +130,7 @@ fun LivePlanSection(live: LiveAccountPlanRepository, bills: Boolean, categories:
     var error by remember { mutableStateOf<Int?>(null) }
     var editing by remember { mutableStateOf<PlanRecord?>(null) }
     var create by remember { mutableStateOf(false) }
+    var savedNotice by remember { mutableStateOf(false) }
     var contribution by remember { mutableStateOf<SavingsGoal?>(null) }
     var action by remember { mutableStateOf<Pair<PlanRecord, PlanAction>?>(null) }
     // Persisted uncertain contributions/payments (survive app restart); shown as pending, never as confirmed.
@@ -147,10 +149,11 @@ fun LivePlanSection(live: LiveAccountPlanRepository, bills: Boolean, categories:
     LaunchedEffect(live, bills, page) { reload() }
     Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(enabled = available && !loading, onClick = { create = true }) { Text(stringResource(if (bills) R.string.plan_add_bill else R.string.plan_add_goal)) }
+            Button(enabled = available && !loading, onClick = { savedNotice = false; create = true }) { Text(stringResource(if (bills) R.string.plan_add_bill else R.string.plan_add_goal)) }
             TextButton(enabled = !loading, onClick = { scope.launch { reload() } }) { Text(stringResource(R.string.plan_refresh)) }
         }
-        if (pending.any { it.startsWith("$path/") }) PlanMessage(stringResource(if (bills) R.string.plan_pending_payment_banner else R.string.plan_pending_contribution_banner), error = true)
+        if (savedNotice) FeedbackMessage(stringResource(R.string.plan_saved), FeedbackKind.Success)
+        if (pending.any { it.startsWith("$path/") }) PlanMessage(stringResource(if (bills) R.string.plan_pending_payment_banner else R.string.plan_pending_contribution_banner), kind = FeedbackKind.Information)
         when (planListState(loading, error, available, records.size)) {
             PlanListState.Loading -> Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -177,8 +180,8 @@ fun LivePlanSection(live: LiveAccountPlanRepository, bills: Boolean, categories:
                         Text(record.categoryName, style = typography.caption)
                         Text(if (record.reminderDaysBefore == 0) stringResource(R.string.bill_reminder_due_date)
                             else pluralStringResource(R.plurals.bill_reminder_days, record.reminderDaysBefore, record.reminderDaysBefore), style = typography.caption)
-                        if (row.paymentPending) PlanMessage(stringResource(R.string.bill_payment_pending), error = true)
-                        if (row.canPay) TextButton(onClick = { action = record to PlanAction.Pay }) {
+                        if (row.paymentPending) PlanMessage(stringResource(R.string.bill_payment_pending), kind = FeedbackKind.Information)
+                        if (row.canPay) TextButton(onClick = { savedNotice = false; action = record to PlanAction.Pay }) {
                             Text(stringResource(if (row.paymentPending) R.string.bill_check_pending_payment else R.string.bill_record_payment))
                         }
                     }
@@ -194,12 +197,12 @@ fun LivePlanSection(live: LiveAccountPlanRepository, bills: Boolean, categories:
                         Text(stringResource(captionRes, percent, money(captionAmount, record.baseCurrency)), style = typography.caption)
                         val status = stringResource(record.status.label)
                         Text(record.targetDate?.let { stringResource(R.string.plan_pair, status, stringResource(R.string.goal_target_date, displayDate(it))) } ?: status, style = typography.caption)
-                        if (goalRow!!.contributionPending) PlanMessage(stringResource(R.string.goal_contribution_pending), error = true)
+                        if (goalRow!!.contributionPending) PlanMessage(stringResource(R.string.goal_contribution_pending), kind = FeedbackKind.Information)
                         if (goalRow.canContribute) TextButton(onClick = { contribution = record }) { Text(stringResource(R.string.goal_contributions)) }
                     }
                 }
                 FlowRow {
-                    if (goalRow?.canEdit != false) TextButton(onClick = { editing = record }) { Text(stringResource(R.string.plan_edit)) }
+                    if (goalRow?.canEdit != false) TextButton(onClick = { savedNotice = false; editing = record }) { Text(stringResource(R.string.plan_edit)) }
                     if (goalRow?.canCancel == true) TextButton(onClick = { action = record to PlanAction.Cancel }) { Text(stringResource(R.string.goal_cancel)) }
                     TextButton(onClick = { action = record to PlanAction.Delete }) { Text(stringResource(R.string.plan_delete)) }
                 }
@@ -212,13 +215,14 @@ fun LivePlanSection(live: LiveAccountPlanRepository, bills: Boolean, categories:
         }
     }
     if (create || editing != null) LivePlanEditor(live, bills, editing, categories,
-        onClose = { create = false; editing = null }, onSaved = { onChanged(); create = false; editing = null; scope.launch { reload() } })
+        onClose = { create = false; editing = null }, onSaved = { savedNotice = true; onChanged(); create = false; editing = null; scope.launch { reload() } })
     contribution?.let { goal -> ContributionDialog(live, goal, onChanged = onChanged, onClose = { contribution = null; scope.launch { reload() } }) }
     action?.let { (record, operation) ->
         val res = LocalContext.current.resources
         val paymentPath = billPaymentPath(record.id)
         var busy by remember { mutableStateOf(false) }
         var message by remember { mutableStateOf<String?>(null) }
+        var messageKind by remember { mutableStateOf(FeedbackKind.Information) }
         var unknown by remember { mutableStateOf(false) }
         var done by remember { mutableStateOf(false) }
         LaunchedEffect(record, operation) {
@@ -233,7 +237,7 @@ fun LivePlanSection(live: LiveAccountPlanRepository, bills: Boolean, categories:
                 PlanAction.Delete -> stringResource(R.string.plan_delete_title, record.name) }) },
             text = { Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(if (record is RecurringBill && operation == PlanAction.Pay) stringResource(R.string.bill_pay_message, displayDate(record.nextDueDate)) else stringResource(R.string.plan_delete_message))
-                message?.let { PlanMessage(it) }
+                message?.let { PlanMessage(it, kind = messageKind) }
             } },
             dismissButton = { TextButton(enabled = !busy, onClick = { action = null; scope.launch { reload() } }) { Text(stringResource(R.string.plan_close)) } },
             confirmButton = { if (!done) TextButton(enabled = !busy && (!unknown || operation == PlanAction.Pay), onClick = { scope.launch {
@@ -244,15 +248,16 @@ fun LivePlanSection(live: LiveAccountPlanRepository, bills: Boolean, categories:
                 when(val result = live.save(requestPath, body, delete = operation == PlanAction.Delete, version = (record as? SavingsGoal)?.version)) {
                     is FinanceResult.Success -> {
                         done = true
+                        messageKind = if (operation == PlanAction.Pay) FeedbackKind.Warning else FeedbackKind.Success
                         message = if (operation == PlanAction.Pay) {
                             val receipt = runCatching { parsePaymentReceipt(result.value) }.getOrNull()
                             if (receipt != null && receipt.matches(body!!, record.id)) {
-                                onChanged(); onPaid(); res.getString(R.string.bill_payment_recorded, money(receipt.amount, receipt.currencyCode))
+                                messageKind = FeedbackKind.Success; onChanged(); onPaid(); res.getString(R.string.bill_payment_recorded, money(receipt.amount, receipt.currencyCode))
                             } else res.getString(R.string.bill_payment_unverified)
                         } else res.getString(R.string.plan_saved)
                         reload()
                     }
-                    is FinanceResult.Failure -> { unknown = if (operation == PlanAction.Pay) result.reason !in definitiveRejections else result.reason in uncertainFailures; message = planFailureText(res, result, true) }
+                    is FinanceResult.Failure -> { unknown = if (operation == PlanAction.Pay) result.reason !in definitiveRejections else result.reason in uncertainFailures; messageKind = if (unknown) FeedbackKind.Warning else FeedbackKind.Error; message = planFailureText(res, result, true) }
                 }
                 busy = false
             } }) { Text(stringResource(if (unknown) R.string.bill_check_same_payment else R.string.plan_confirm)) } })
@@ -359,12 +364,13 @@ private fun ContributionDialog(live: LiveAccountPlanRepository, goal: SavingsGoa
     var note by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
+    var contributionKind by remember { mutableStateOf(FeedbackKind.Error) }
     var request by remember { mutableStateOf<JsonObject?>(null) }
     LaunchedEffect(live, path) {
         // A persisted uncertain contribution is restored exactly (same ClientId and payload), even after a restart.
         live.pendingRequest(path)?.let {
             request = it; amount = it.text("amount"); date = it.text("contributedOn"); note = it.text("note")
-            error = res.getString(R.string.contribution_pending_message)
+            contributionKind = FeedbackKind.Information; error = res.getString(R.string.contribution_pending_message)
         }
     }
     var selected by remember { mutableStateOf<Contribution?>(null) }
@@ -375,8 +381,8 @@ private fun ContributionDialog(live: LiveAccountPlanRepository, goal: SavingsGoa
         when(val result = live.page(path, ledgerPage)) {
             is FinanceResult.Success -> runCatching { parsePlanPage(result.value, ledgerPage, ::parseContribution) }
                 .onSuccess { entries = it.items; total = it.totalCount }
-                .onFailure { error = res.getString(R.string.plan_invalid_list) }
-            is FinanceResult.Failure -> error = planFailureText(res, result)
+                .onFailure { contributionKind = FeedbackKind.Error; error = res.getString(R.string.plan_invalid_list) }
+            is FinanceResult.Failure -> { contributionKind = FeedbackKind.Error; error = planFailureText(res, result) }
         }
     }
     LaunchedEffect(live, ledgerPage) { busy = true; load(); busy = false }
@@ -401,13 +407,13 @@ private fun ContributionDialog(live: LiveAccountPlanRepository, goal: SavingsGoa
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), singleLine = true)
             OutlinedTextField(date, { date = it }, enabled = editable, label = { Text(stringResource(R.string.contribution_field_date)) })
             OutlinedTextField(note, { if (it.length <= 200) note = it }, enabled = editable, label = { Text(stringResource(R.string.contribution_field_note)) })
-            error?.let { PlanMessage(it) }
+            error?.let { PlanMessage(it, kind = contributionKind) }
             if (selected != null && request == null) TextButton(enabled = !busy, onClick = { if (!confirmDelete) confirmDelete = true else scope.launch {
                 busy = true
                 val item = selected!!
                 when(val result = live.save("$path/${item.id}", null, delete = true, version = item.version)) {
                     is FinanceResult.Success -> { onChanged(); selected = null; amount = ""; load() }
-                    is FinanceResult.Failure -> error = planFailureText(res, result, true)
+                    is FinanceResult.Failure -> { contributionKind = FeedbackKind.Error; error = planFailureText(res, result, true) }
                 }
                 busy = false
             } }) { Text(stringResource(if (confirmDelete) R.string.contribution_confirm_delete else R.string.contribution_delete)) }
@@ -415,7 +421,7 @@ private fun ContributionDialog(live: LiveAccountPlanRepository, goal: SavingsGoa
     }, dismissButton = { TextButton(enabled = !busy, onClick = onClose) { Text(stringResource(R.string.plan_close)) } }, confirmButton = {
         TextButton(enabled = !busy, onClick = {
             val decimal = positiveAmount(amount)
-            if (decimal == null || !validPlanDate(date) || LocalDate.parse(date) > LocalDate.now()) error = res.getString(R.string.contribution_invalid)
+            if (decimal == null || !validPlanDate(date) || LocalDate.parse(date) > LocalDate.now()) { contributionKind = FeedbackKind.Error; error = res.getString(R.string.contribution_invalid) }
             else scope.launch {
                 busy = true
                 val item = selected
@@ -425,11 +431,12 @@ private fun ContributionDialog(live: LiveAccountPlanRepository, goal: SavingsGoa
                     is FinanceResult.Success -> {
                         val receipt = if (item == null) runCatching { parseContributionReceipt(result.value) }.getOrNull() else null
                         val valid = item != null || (receipt != null && receipt.matches(body, goal.id))
+                        contributionKind = if (!valid) FeedbackKind.Warning else if (receipt?.deleted == true) FeedbackKind.Information else FeedbackKind.Success
                         error = res.getString(if (!valid) R.string.contribution_unverified else if (receipt?.deleted == true) R.string.contribution_previously_deleted else R.string.contribution_saved)
                         if (valid) onChanged()
                         request = null; selected = null; amount = ""; note = ""; load()
                     }
-                    is FinanceResult.Failure -> { error = planFailureText(res, result, true); if (result.reason in definitiveRejections) request = null }
+                    is FinanceResult.Failure -> { contributionKind = if (result.reason in uncertainFailures) FeedbackKind.Warning else FeedbackKind.Error; error = planFailureText(res, result, true); if (result.reason in definitiveRejections) request = null }
                 }
                 busy = false
             }

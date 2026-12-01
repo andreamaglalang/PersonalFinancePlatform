@@ -1,5 +1,7 @@
 package com.elect3.mobdev.personalfinance.ui.plan
 
+import com.elect3.mobdev.personalfinance.ui.components.*
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -115,15 +117,14 @@ fun BudgetsSection(state: BudgetsState, vm: BudgetsViewModel, demo: Boolean, tod
     // Confirmation at the top of the section, where it is seen (and announced) right after a change.
     state.notice?.let { notice ->
         // Stays until the next action (no timer), so the list never jumps under the user's finger.
-        Text(stringResource(when (notice) {
+        FeedbackMessage(stringResource(when (notice) {
             com.elect3.mobdev.personalfinance.ui.plan.BudgetNotice.Created -> R.string.budget_notice_created
             com.elect3.mobdev.personalfinance.ui.plan.BudgetNotice.Updated -> R.string.budget_notice_updated
             com.elect3.mobdev.personalfinance.ui.plan.BudgetNotice.Deleted -> R.string.budget_notice_deleted
             com.elect3.mobdev.personalfinance.ui.plan.BudgetNotice.DeleteBlocked -> R.string.budget_notice_delete_blocked
         }) + if (demo) " " + stringResource(R.string.budget_demo_suffix) else "",
-            style = typography.label, color = scheme.onPrimary,
-            modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 12.dp).clip(RoundedCornerShape(14.dp))
-                .background(scheme.primary).padding(horizontal = 14.dp, vertical = 12.dp).semantics { liveRegion = LiveRegionMode.Polite })
+            kind = budgetFeedback(notice),
+            modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 12.dp))
     }
 
     when {
@@ -420,18 +421,19 @@ private fun MonthStepper(state: BudgetsState, vm: BudgetsViewModel, current: Yea
 /** Shown when a reload failed but earlier figures for this month are still on screen. */
 @Composable
 private fun StaleBanner(state: BudgetsState, onRetry: () -> Unit) {
+    val (warningBackground, warningForeground) = feedbackColors(FeedbackKind.Warning)
     val owli = LocalOwliColors.current
     val typography = LocalOwliTypography.current
     val time = state.loadedAt!!.toLocalTime().format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(Locale.getDefault()))
     val offline = state.staleReason == com.elect3.mobdev.personalfinance.domain.repository.FinanceFailure.Unavailable ||
         state.staleReason == com.elect3.mobdev.personalfinance.domain.repository.FinanceFailure.Timeout
     Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 12.dp).clip(RoundedCornerShape(14.dp))
-        .background(owli.accentSoft).border(1.dp, owli.accent.copy(alpha = 0.35f), RoundedCornerShape(14.dp))
+        .background(warningBackground).border(1.dp, warningForeground.copy(alpha = 0.35f), RoundedCornerShape(14.dp))
         .padding(start = 14.dp, end = 4.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-        Icon(painterResource(if (offline) R.drawable.ic_cat_wifi else R.drawable.ic_cat_info), null, tint = owli.accent, modifier = Modifier.size(18.dp))
+        Icon(painterResource(if (offline) R.drawable.ic_cat_wifi else R.drawable.ic_cat_info), null, tint = warningForeground, modifier = Modifier.size(18.dp))
         Spacer(Modifier.size(10.dp))
         Text(stringResource(if (offline) R.string.budget_stale_offline else R.string.budget_stale_failed, time),
-            style = typography.caption, color = MaterialTheme.colorScheme.onSurface,
+            style = typography.caption, color = warningForeground,
             modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite })
         TextButton(onClick = onRetry, modifier = Modifier.heightIn(min = 48.dp)) {
             Text(stringResource(R.string.transactions_retry), style = typography.label, color = owli.accent)

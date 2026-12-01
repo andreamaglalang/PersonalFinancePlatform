@@ -2,7 +2,7 @@
 @{ ViewData["Title"] = "Account"; Layout = "_MemberLayout"; }
 <section class="member-dashboard member-account-page">
 <header class="member-dashboard-head account-heading"><div class="member-dashboard-title"><p class="owli-greeting">Your profile and settings</p><h1 class="owli-screen-title">Account</h1></div></header>
-@if (Model.Notice is not null) { <p class="notice" role="status">@Model.Notice</p> }
+@if (Model.Notice is not null) { <p class="feedback feedback-success" role="status">@Model.Notice</p> }
 @if (Model.Error is not null) { <p class="notice login-notice" role="alert">@Model.Error <a asp-action="Index">Refresh</a></p> }
 <section class="account-profile-hero" aria-label="Your profile">
 <span class="account-initials" aria-hidden="true">@(string.IsNullOrWhiteSpace(Model.Initials) ? "O" : Model.Initials)</span>

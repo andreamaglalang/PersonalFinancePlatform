@@ -1,5 +1,7 @@
 package com.elect3.mobdev.personalfinance.ui.transactions.add
 
+import com.elect3.mobdev.personalfinance.ui.components.*
+
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.material3.Text
@@ -20,7 +22,7 @@ internal class OfflineSaveReceipt(private val listing: TransactionListViewModel)
     }
 }
 @Composable internal fun OfflineSaveReceiptBanner(confirmed: Boolean) {
-    if (confirmed) Text(stringResource(R.string.form_offline_success))
+    if (confirmed) FeedbackMessage(stringResource(R.string.form_offline_success), FeedbackKind.Information)
 }
 @Composable internal fun AddTransactionCompletionEffects(
     model: AddTransactionViewModel, state: AddTransactionUiState,

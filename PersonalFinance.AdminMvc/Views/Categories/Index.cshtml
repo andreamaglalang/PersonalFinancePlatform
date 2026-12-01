@@ -9,7 +9,7 @@
 </header>
 @if (TempData["CategoryNotice"] is string notice)
 {
-    <p class="success-notice" role="status">@notice</p>
+    <p class="success-notice feedback feedback-success" role="status">@notice</p>
 }
 <section class="card category-list default-category-list admin-category-workspace" aria-labelledby="categories-title">
     <form asp-action="Index" method="get" class="category-filters" data-busy="Loading categories…">

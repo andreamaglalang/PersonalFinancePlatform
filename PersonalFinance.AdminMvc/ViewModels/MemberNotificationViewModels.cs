@@ -13,6 +13,7 @@ public sealed class MemberNotificationIndexViewModel
 
     [BindNever] public NotificationPage? Results { get; set; }
     [BindNever] public string? Notice { get; set; }
+    [BindNever] public FeedbackKind NoticeKind { get; set; } = FeedbackKind.Information;
     [BindNever] public string? Error { get; set; }
 
     /// <summary>Accessible summary of the page, e.g. "3 of 7 notifications". Never a bare number.</summary>

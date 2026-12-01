@@ -7,7 +7,7 @@
 <header class="member-dashboard-head"><div class="member-dashboard-title"><p class="owli-greeting">Finance setup</p><h1 class="owli-screen-title">Manage categories</h1></div><a class="member-btn" asp-action="Create"><partial name="_NavIcon" model='"plus"' />New category</a></header>
 <a class="account-back" asp-area="Member" asp-controller="Account" asp-action="Index"><partial name="_NavIcon" model='"chevl"' />Back to Account</a>
 @if (Model.Error is not null) { <p class="notice login-notice" role="alert">@Model.Error <a asp-action="Index">Refresh</a></p> }
-@if (Model.Notice is not null) { <p class="notice" role="status">@Model.Notice</p> }
+@if (Model.Notice is not null) { <p class="feedback feedback-success" role="status">@Model.Notice</p> }
 <div class="member-category-toolbar"><p class="owli-caption">Personal categories can be edited or deactivated. Shared OWLI categories remain read-only here.</p>
 <form class="member-filter" method="get" asp-action="Index"><label>Type<select name="Type"><option value="">All categories</option><option value="Expense" selected="@(Model.Type == "Expense")">Expenses</option><option value="Income" selected="@(Model.Type == "Income")">Income</option></select></label><button class="member-btn member-btn-secondary" type="submit">Apply</button></form></div>
 @if (Model.Items.Count == 0 && Model.Error is null) { <p class="member-empty">No categories match this filter.</p> }

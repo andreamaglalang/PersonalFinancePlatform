@@ -1,5 +1,7 @@
 package com.elect3.mobdev.personalfinance.ui.transactions.edit
 
+import com.elect3.mobdev.personalfinance.ui.components.*
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
@@ -134,9 +136,13 @@ fun EditTransactionScreen(model: EditTransactionViewModel, state: EditTransactio
                     else -> stringResource(R.string.fx_edit_online_only)
                 }
                 val problem = state.failure != null || state.deleteFailure != null || state.locked || (state.needsReload && !done)
-                Text(status, style = typography.caption,
-                    color = if (problem) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                FeedbackMessage(status, when {
+                    state.deleted == DeleteOutcome.AlreadyDeleted -> FeedbackKind.Information
+                    done -> FeedbackKind.Success
+                    state.failure == EditFailure.Unknown || state.deleteFailure == DeleteFailure.Unknown -> FeedbackKind.Warning
+                    problem -> FeedbackKind.Error
+                    else -> FeedbackKind.Information
+                })
                 if (state.needsReload && !done) OutlinedButton(onClick = { focus.clearFocus(); model.reload() }, enabled = state.canReload,
                     shape = shapes.button, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
                     if (state.reloading) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = LocalContentColor.current)

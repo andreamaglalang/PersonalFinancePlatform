@@ -1,0 +1,23 @@
+/* Semantic feedback is independent of OWLI navigation/category colors. */
+:root {
+ --feedback-success-bg: #DCFCE7; --feedback-success-fg: #166534;
+ --feedback-error-bg: #FEE2E2; --feedback-error-fg: #991B1B;
+ --feedback-warning-bg: #FEF3C7; --feedback-warning-fg: #92400E;
+ --feedback-information-bg: #DBEAFE; --feedback-information-fg: #1E40AF;
+ --error-bg: #FEE2E2; --error-text: #991B1B;
+ --warning-bg: #FEF3C7; --warning-text: #92400E; --warning-border: #92400E;
+}
+[data-theme="dark"] {
+ --feedback-success-bg: #052E16; --feedback-success-fg: #BBF7D0;
+ --feedback-error-bg: #450A0A; --feedback-error-fg: #FECACA;
+ --feedback-warning-bg: #451A03; --feedback-warning-fg: #FDE68A;
+ --feedback-information-bg: #172554; --feedback-information-fg: #BFDBFE;
+ --error-bg: #450A0A; --error-text: #FECACA;
+ --warning-bg: #451A03; --warning-text: #FDE68A; --warning-border: #FDE68A;
+}
+.feedback { border-radius:12px; padding:12px 14px; border:0; }
+.feedback.feedback-success,.member-notification-icon.feedback-success { background:var(--feedback-success-bg); color:var(--feedback-success-fg); }
+.feedback.feedback-error,.member-notification-icon.feedback-error,.notice[role="alert"],.notice.validation-summary,.reports-notice { background:var(--feedback-error-bg); color:var(--feedback-error-fg); }
+.feedback.feedback-warning,.notice.feedback-warning,.member-notification-icon.feedback-warning { background:var(--feedback-warning-bg); color:var(--feedback-warning-fg); }
+.feedback.feedback-information,.member-notification-icon.feedback-information { background:var(--feedback-information-bg); color:var(--feedback-information-fg); }
+.feedback.feedback-success::before { content:"\2713"; display:inline-block; margin-inline-end:.5rem; font-weight:700; }

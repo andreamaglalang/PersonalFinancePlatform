@@ -65,6 +65,7 @@ public sealed class AccountController(AuthenticationCoordinator coordinator, IAu
         AuthenticatedLoginResult() ?? View(new LoginViewModel
         {
             ReturnUrl = Url.IsLocalUrl(returnUrl) ? returnUrl : null,
+            MessageKind = !unavailable && expired ? FeedbackKind.Warning : FeedbackKind.Error,
             Message = unavailable ? "Authentication is temporarily unavailable. Please sign in again later."
                 : expired ? MemberSessionGate.ExpiredNotice : null
         });
