@@ -2,7 +2,7 @@
 
 OWLI brings personal finance to Android and the web through one ASP.NET Core API and SQL Server database. It supports income and expenses, budgets, savings goals, recurring bills, reports, currency conversion and financial notifications.
 
-The submission integration branch is **`dev`**. `main` is the preserved release branch; a release merge requires explicit owner approval.
+The final stable submission branch is **`main`**, also the default GitHub branch. `dev` is the development/integration branch and is synchronized with `main` for this release. Future release updates require explicit owner approval.
 
 ## Applications
 
@@ -22,7 +22,7 @@ The worker runs independently of the API with separate Hangfire storage. Financi
 Install .NET SDK 10 and SQL Server. Android development also needs Android Studio, Java 17, Android SDK 36 and Build Tools 36.0.0.
 
 ```sh
-git clone --branch dev https://github.com/andreamaglalang/PersonalFinancePlatform.git OWLI
+git clone --branch main https://github.com/andreamaglalang/PersonalFinancePlatform.git OWLI
 cd OWLI
 dotnet build PersonalFinancePlatform.slnx
 ```

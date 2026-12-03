@@ -10,4 +10,4 @@ Start with [persistent developer setup](../DEVELOPER_SETUP.md), then use:
 - [Final handoff](../FINAL_HANDOFF.md) and [submission closeout](../audits/SUBMISSION_CLOSEOUT.md)
 - [Production deployment](../../deployment/README.md)
 
-Current source uses dev. Historical phase reports retain dated evidence; they are not current startup instructions.
+Clone main for the final stable submission. Dev remains the development/integration branch and is synchronized with main for this release. Historical phase reports retain dated evidence; they are not current startup instructions.

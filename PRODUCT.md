@@ -28,4 +28,4 @@ A build alone is insufficient. Record relevant unit, SQL, API, rendered-client, 
 
 Cross-user administrator budgets/reports remain decision D6. Full offline edit/delete, closed-app synchronization, realtime push, email/SMS, new administrative scope and architectural expansion are not added by closeout. Production activation, signing and migration/restore verification remain operational responsibilities.
 
-See [requirements coverage](docs/developer-guide/REQUIREMENTS_STATUS.md), [contracts](docs/backend-integration.md), [final handoff](docs/FINAL_HANDOFF.md) and [submission closeout](docs/audits/SUBMISSION_CLOSEOUT.md). Development integrates through dev; main requires explicit owner release approval.
+See [requirements coverage](docs/developer-guide/REQUIREMENTS_STATUS.md), [contracts](docs/backend-integration.md), [final handoff](docs/FINAL_HANDOFF.md) and [submission closeout](docs/audits/SUBMISSION_CLOSEOUT.md). Main is the owner-approved final stable submission branch. Development integrates through dev, synchronized with main for this release; future releases require explicit owner approval.
