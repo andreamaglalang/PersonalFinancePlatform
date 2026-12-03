@@ -9,7 +9,7 @@ certificates, debug Android trust or the test-worker profile.
 ## Prerequisites and source
 
 - .NET SDK 10; restore/build the repository's pinned dependencies.
-- An approved local SQL Server with an already initialized testing catalog.
+- An approved local SQL Server with a dedicated testing catalog.
   Windows LocalDB is also supported. Docker is optional when SQL already exists.
 - Android Studio, Java 17, SDK 36, Build Tools 36.0.0 and the included Gradle wrapper
   for Android. Put SDK `platform-tools` on PATH once if using `adb` tasks.
@@ -32,6 +32,12 @@ else's worktree. User secrets are associated with project IDs and are shared by
 worktrees under the same OS account. Agree on target settings before changing them.
 
 ## One-time private configuration
+
+For a fresh catalog, follow [database setup](developer-guide/DATABASE_SETUP.md)
+after configuring the private API connection. The current SQL model requires all
+seven ordered migrations, ending in `20261201144416_PersistCategoryIconCustomization`.
+Do not use the fresh-catalog procedure against existing financial data. Android
+uses explicit Room schema-four upgrades; preserve pending records during updates.
 
 API, MVC and Worker now have stable `UserSecretsId` registrations. Development
 launch profiles load their own secret stores automatically. No shell script,
@@ -244,14 +250,15 @@ can generate `android:testOnly=true` APKs that the normal phone installer reject
 an invalid package. Check the packaged manifest before sharing an APK. Android
 Studio's automatic USB deployment remains subject to the phone's USB-install policy.
 
-Sources: [Android build/install variants](https://developer.android.com/build/build-for-release),
-[Xiaomi File Manager installation](https://www.mi.com/global/support/faq/details/KA-113603/).
+See [Android build/install variants](https://developer.android.com/build/build-for-release).
+Phone-vendor installation policy varies by device and OS version; verify it on
+the intended test device without weakening its security settings.
 
 ## Database/admin safeguards and troubleshooting
 
 No automatic migrations, SQL-container restart, administrator creation or operational
 worker activation occurs during setup. A new database/schema needs verified target
-identity and explicit migration/provisioning authorization; use [database guidance](handoff/DATABASE.md)
+identity and explicit migration/provisioning authorization; use [database guidance](developer-guide/DATABASE_SETUP.md)
 and [worker guidance](worker-config/README.md), not an untargeted EF update command.
 
 [Administrator provisioning](Development_Admin_Provisioning.md) is a separate

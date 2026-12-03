@@ -17,7 +17,7 @@ public static class SafeValidationResponses
     public static IActionResult Create(ActionContext context)
     {
         var parameters = context.ActionDescriptor.Parameters.Select(p => p.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        var json = context.ModelState.Any(e => e.Key.StartsWith('$') && e.Value.Errors.Count > 0);
+        var json = context.ModelState.Any(e => e.Key.StartsWith('$') && e.Value is { Errors.Count: > 0 });
         var clean = new ModelStateDictionary();
         foreach (var (key, entry) in context.ModelState)
         {

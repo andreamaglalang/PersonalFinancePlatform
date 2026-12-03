@@ -19,6 +19,7 @@ if (args.Contains("--inline-only")) { await InlineCategoryChecks.RunAsync(); ret
 
 try
 {
+await LoginChallengeChecks.RunAsync();
 await InlineCategoryChecks.RunAsync();
 await CategoryCustomizationChecks.RunAsync();
 await FeedbackSemanticChecks.RunAsync();

@@ -1,7 +1,8 @@
 # Phase 9 — targeted corrections (28 November 2026)
 
-Local candidate: `fix/phase9-targeted-corrections`, based on remote `dev`
-`10668d07c009545bc90f5c41721cd4bef47975f5`. Not approved, published or deployed.
+Integrated into dev by PR #40, merge `5342a236fa930a0da6e44e30cddbc8a5aa72d70d`.
+The original candidate was based on `10668d07c009545bc90f5c41721cd4bef47975f5`.
+This dated record does not establish production deployment.
 Earlier handoff results retain their original scope. Detailed progress, commands,
 red/green evidence and final verification are saved outside Git by the owner.
 

@@ -27,6 +27,18 @@ public sealed class AdminCookieEvents(AuthenticationCoordinator coordinator) : C
 
     public override Task RedirectToLogin(RedirectContext<CookieAuthenticationOptions> context)
     {
+        // A challenge from a save request must never turn that POST-only address into
+        // a GET after sign-in. Return to the landing page; do not replay the mutation.
+        var redirectUri = context.RedirectUri;
+        if (!HttpMethods.IsGet(context.Request.Method) && !HttpMethods.IsHead(context.Request.Method))
+        {
+            var uri = new Uri(redirectUri, UriKind.Absolute);
+            var query = Microsoft.AspNetCore.WebUtilities.QueryHelpers.ParseQuery(uri.Query);
+            query.Remove(context.Options.ReturnUrlParameter);
+            redirectUri = Microsoft.AspNetCore.WebUtilities.QueryHelpers.AddQueryString(
+                uri.GetLeftPart(UriPartial.Path), query);
+        }
+
         if (context.HttpContext.Items[FailureItem] is ApiFailure.RateLimited)
         {
             context.Response.StatusCode = StatusCodes.Status429TooManyRequests;
@@ -47,8 +59,8 @@ public sealed class AdminCookieEvents(AuthenticationCoordinator coordinator) : C
         // the session expired; a visitor without the cookie simply hasn't signed in yet.
         else if (context.HttpContext.Items[FailureItem] is ApiFailure.Unauthorized
             || context.Request.Cookies.ContainsKey(SessionCookie))
-            context.Response.Redirect(Microsoft.AspNetCore.WebUtilities.QueryHelpers.AddQueryString(context.RedirectUri, "expired", "true"));
-        else context.Response.Redirect(context.RedirectUri);
+            context.Response.Redirect(Microsoft.AspNetCore.WebUtilities.QueryHelpers.AddQueryString(redirectUri, "expired", "true"));
+        else context.Response.Redirect(redirectUri);
         return Task.CompletedTask;
     }
 }
