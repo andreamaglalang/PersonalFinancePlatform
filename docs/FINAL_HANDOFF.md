@@ -1,8 +1,10 @@
 # OWLI final submission handoff
 
-This guide describes the submission integration source on **dev**. The closeout began from `8f33b5814d19f3f9535142e76674d9aa29bebf2e` (PR #42). Phase 9 fixes, semantic feedback/inline categories and unified category customization are already integrated. Earlier references to `ec73858` remain historical verification snapshots.
+The final stable submission branch is **main**, the default GitHub branch. **dev** remains the integration branch and is synchronized with main for this release. The owner explicitly approved the final release on 3 December 2026.
 
-Use [submission closeout](audits/SUBMISSION_CLOSEOUT.md) for fresh results and exact integration evidence. The definitive package identity is the commit selected from dev after its hosted checks pass, not a moving branch name. Main remains untouched pending explicit owner release approval.
+The verified implementation baseline is `5f34e8f1c5d717ba2b7f1bc04c6b4c03bc770039`, integrating [PR #43](https://github.com/andreamaglalang/PersonalFinancePlatform/pull/43). Its [.NET, Android and SQL/worker CI passed](https://github.com/andreamaglalang/PersonalFinancePlatform/actions/runs/47124161701). The release adds documentation/CI-trigger updates only; application code, migrations and private configuration are unchanged. Main advances by fast-forward, preserving history.
+
+Use [submission closeout](audits/SUBMISSION_CLOSEOUT.md) for verification details. Record the final identical main/dev commit and its hosted runs from the release pull request and final delivery report; a branch name alone is not a package identity. Earlier references to `ec73858` and `8f33b58` remain historical snapshots.
 
 ## Implemented scope and academic coverage
 
@@ -22,7 +24,7 @@ Use [submission closeout](audits/SUBMISSION_CLOSEOUT.md) for fresh results and e
 
 Fresh closeout results are in [the report](audits/SUBMISSION_CLOSEOUT.md). Historical E2E, phone and worker evidence stays scoped to the date/scenarios actually recorded. No build or offline result certifies production, a release-signed upgrade or a full physical-device matrix.
 
-The owner reports development and presentation complete and has approved repository corrections, verification and integration into dev. This does not authorize release into main or operational changes.
+The owner reports development and presentation complete and has approved repository corrections, verification, integration into dev and the final fast-forward release to main. This release authorization does not change operational databases, signing credentials or deployed services.
 
 ## Historical issues versus remaining limits
 
@@ -41,14 +43,14 @@ Remaining limits:
 
 ## Final receiving-team handoff checklist
 
-1. Record the selected dev commit and successful hosted .NET, SQL/worker and Android jobs.
+1. Record the identical main/dev release commit and successful hosted .NET, SQL/worker and Android jobs. Clone main for submission and reproduction.
 2. Follow [developer setup](DEVELOPER_SETUP.md) on a fresh environment using private settings and trusted HTTPS.
 3. Verify target database identity, seven EF migrations and a tested recovery plan. Never reset or blindly migrate an existing financial catalog.
 4. Start API and MVC, register a synthetic member and smoke-test login, categories, expense/budget/goal/bill/report flows, notifications and cross-client refresh.
 5. Verify Android offline creation/reconnect, account isolation and same-key upgrade on dedicated test devices without clearing intended data.
 6. Configure the independent worker with separate storage; verify one processor and the three Manila schedules before operational cutover.
 7. Follow [production deployment](../deployment/README.md) for signing, TLS, backups, migration bundles and rollback. Exchange actual credentials privately.
-8. Obtain explicit owner approval before merging the verified release into main.
+8. Preserve the released source and recovery worktrees. Any later release update requires new explicit owner approval.
 
 ## Documentation
 

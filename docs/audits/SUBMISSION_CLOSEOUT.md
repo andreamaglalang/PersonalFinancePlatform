@@ -1,6 +1,8 @@
 # OWLI submission closeout — 3 December 2026
 
-Scope: owner-approved repository reconciliation, the MVC expired-session HTTP 405 correction, documentation/security cleanup, regression verification and integration into dev. Main is excluded from release changes.
+Scope: owner-approved repository reconciliation, the MVC expired-session HTTP 405 correction, documentation/security cleanup, regression verification and integration into dev. This closeout completed at `5f34e8f1c5d717ba2b7f1bc04c6b4c03bc770039` through [PR #43](https://github.com/andreamaglalang/PersonalFinancePlatform/pull/43), with [all hosted jobs passing](https://github.com/andreamaglalang/PersonalFinancePlatform/actions/runs/47124161701).
+
+The owner subsequently approved the final stable release to main on 3 December 2026. See [final handoff](../FINAL_HANDOFF.md) for current release-branch guidance. The original audit observations below retain their dated scope.
 
 ## Source and reconciliation
 
@@ -73,6 +75,6 @@ Administrator reports/budgets remain own-account scoped (D6). Broad physical-dev
 
 ## Git and hosted acceptance
 
-Integrate this focused closeout through a pull request into dev, require successful hosted .NET, SQL/worker and Android jobs, then verify the integrated dev-push run and clean submission checkout. The pull request and final delivery report record the exact commits/runs; the baseline CI link above certifies only its stated SHA.
+PR #43 is merged into dev at `5f34e8f1c5d717ba2b7f1bc04c6b4c03bc770039`. Hosted .NET, SQL/worker and Android checks passed for both the PR and integrated dev commit. The clean submission checkout was synchronized with origin/dev; no intended closeout commits remained unpushed or unintegrated.
 
-Old dirty checkouts and WIP branches remain preserved recovery material, outside the intended submission changes. Main remains at its original commit until explicit owner release approval.
+Old dirty checkouts and WIP branches remain preserved recovery material, outside the intended submission changes. Main remained at its original commit during this closeout; the subsequent owner-approved release fast-forwards it to the verified source plus release documentation, with main/dev synchronized. CI runs on pushes to both stable main and integration dev.

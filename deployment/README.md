@@ -1,25 +1,25 @@
 # OWLI deployment handoff guide
 
-> **Phase 9 candidate override:** [targeted corrections](../docs/PHASE9_CORRECTIONS.md)
-> adds `20261128102603_RetainDeletedTransactionIdentities` (six migrations total) and
-> version-aware transaction DELETE. Five-migration/source statements below describe
-> the earlier handoff. For an approved Phase 9 release, pin its exact `dev` commit,
-> rehearse the sixth migration and verify it as the final history entry. No operation
-> is authorized by this note. An old API ignores deletion identities: do not enable
-> writes on it after rollback; preserve the table/data and use compatible recovery.
+> **Final stable submission:** use the exact accepted commit on `main`, synchronized
+> with `dev` for this release. The current model has seven migrations, ending in
+> `20261201144416_PersistCategoryIconCustomization`. [Phase 9 corrections](../docs/PHASE9_CORRECTIONS.md)
+> and [category customization](../docs/CATEGORY_CUSTOMIZATION.md) are integrated.
+> Rehearse all required upgrades against the verified target. Repository release
+> approval does not authorize production operations. An old API ignores retained
+> deletion identities: do not enable writes on it after rollback; use compatible recovery.
 
 **Audience:** the external deployment team that hosts OWLI through its existing Cloudflare configuration
 (public site: https://www.owli-auf.online/).
 
 **Division of responsibilities (decision D10):**
-- The development team delivers a verified, deployment-ready codebase on `dev` and this guide.
+- The development team delivers the stable submission on `main` and this guide; `dev` is synchronized for this release.
 - The deployment team owns hosting, Cloudflare, production databases, secrets, signing keys, operational
   Hangfire activation and every production operation.
 - Local release readiness and production deployment are **separate verification statuses**. Nothing in this
   repository claims that production deployment or production runtime verification has passed.
 
-**Final implementation source:** `ec73858ef54a7323523f32989942220ca53461b1` on `dev`,
-PRs #33–#38 merged; its exact [dev-push CI passed](https://github.com/andreamaglalang/PersonalFinancePlatform/actions/runs/46097900708).
+**Verified implementation baseline:** `5f34e8f1c5d717ba2b7f1bc04c6b4c03bc770039`,
+including PR #43; its exact [.NET, Android and SQL/worker CI passed](https://github.com/andreamaglalang/PersonalFinancePlatform/actions/runs/47124161701).
 [Final handoff](../docs/FINAL_HANDOFF.md) holds the single receiving-team checklist, owner acceptance,
 current limitations and the distinction between implementation and documentation/package commits.
 Dated [E2E](../docs/audits/OWLI_E2E_Acceptance.md) and [Phase3–5](../docs/audits/OWLI_Phase3_Acceptance.md)
@@ -57,25 +57,26 @@ The API never hosts Hangfire. Jobs run only in the worker.
 ## 3. Get the release source
 
 ```bash
-git clone https://github.com/andreamaglalang/PersonalFinancePlatform.git
+git clone --branch main https://github.com/andreamaglalang/PersonalFinancePlatform.git
 cd PersonalFinancePlatform
-git switch --detach <accepted-handoff-or-package-commit>
+git switch --detach <accepted-main-release-commit>
 git rev-parse HEAD   # record the full documentation/package SHA
 ```
 
-The final verified **implementation** is `ec73858ef54a7323523f32989942220ca53461b1`.
-The accepted documentation/package commit can be later. Confirm ancestry and inspect its delta:
+The verified **implementation** baseline is `5f34e8f1c5d717ba2b7f1bc04c6b4c03bc770039`.
+The stable release adds documentation and a main CI trigger. Confirm ancestry and inspect its delta:
 
 ```bash
-git merge-base --is-ancestor ec73858ef54a7323523f32989942220ca53461b1 HEAD
-git diff --name-only ec73858ef54a7323523f32989942220ca53461b1 HEAD
+git merge-base --is-ancestor 5f34e8f1c5d717ba2b7f1bc04c6b4c03bc770039 HEAD
+git diff --name-only 5f34e8f1c5d717ba2b7f1bc04c6b4c03bc770039 HEAD
 ```
 
-For this closeout, every changed path must be Markdown. If later changes include code, scripts,
-configuration templates, tests or migration files, do not silently reuse this verification;
+For this release, changed paths are Markdown plus the CI branch filter in `.github/workflows/handoff.yml`.
+If later changes include application code, scripts, configuration templates, tests or migration files, do not silently reuse this verification;
 obtain the corresponding reviewed source/evidence. Keep both SHAs in the release record.
 
-`main` is not the release branch until the owner explicitly approves a `dev` → `main` merge.
+The owner approved the final fast-forward release to `main` on 3 December 2026. Main is the
+stable/default submission branch; dev is synchronized with it. Production activation remains separate.
 
 ## 4. Private configuration (never commit)
 
@@ -103,8 +104,9 @@ Rules:
 
 ## 5. Database backup and migration
 
-The Phase 9 candidate schema has 6 EF Core migrations. The sixth adds retained deletion
-identities; review [the candidate contract](../docs/PHASE9_CORRECTIONS.md) before approval.
+The current schema has seven EF Core migrations. The sixth retains deletion identities;
+the seventh persists category customization. Review [the deletion contract](../docs/PHASE9_CORRECTIONS.md)
+and [category upgrade](../docs/CATEGORY_CUSTOMIZATION.md) before target-specific migration approval.
 The applications never migrate on startup.
 
 Choose the target branch **before** running anything:
@@ -114,7 +116,7 @@ Choose the target branch **before** running anything:
 - **Fresh production initialization:** the receiving DBA creates an approved empty SQL Server
   database and least-privilege runtime/separate migration logins on the verified instance.
   Confirm it is empty and is the intended target, then apply the same reviewed migration bundle
-  below, verify all six history entries and required roles/reference data, and start with no
+  below, verify all seven history entries and required roles/reference data, and start with no
   imported development/synthetic records. No LocalDB, sample database, demo seed or owner's
   private backup is a production prerequisite. Arrange approved administrator access separately (§4).
 
@@ -148,13 +150,17 @@ The commands below are receiving-team instructions, not operations performed by 
 5. Apply to production with the same bundle, only after the rehearsal succeeds, inside the maintenance window and
    with the worker stopped and public/API/MVC writes gated (§7).
 6. Verify with `SELECT MigrationId FROM __EFMigrationsHistory ORDER BY MigrationId;`. The last entry must be
-   `20261128102603_RetainDeletedTransactionIdentities` for an approved Phase 9 release.
+   `20261201144416_PersistCategoryIconCustomization` for this release.
 
-Verified locally (27 November 2026, disposable databases):
+Historical verification (27 November 2026, five-migration snapshot, disposable databases):
 - `BACKUP … WITH COPY_ONLY, CHECKSUM`, `RESTORE VERIFYONLY` and `RESTORE … WITH MOVE` work;
 - the bundle upgrades a database from migration 3 through migrations 4 and 5, and a second run is a no-op;
 - `database update` is a no-op on a populated copy that is already current, and its row counts are unchanged;
 - all 5 migrations apply to an empty database, also in CI.
+
+The [submission closeout](../docs/audits/SUBMISSION_CLOSEOUT.md) records later disposable
+SQL/worker verification for the seven-migration implementation. Neither historical nor
+disposable evidence replaces a rehearsal against the intended production backup.
 
 **Not verified:** upgrading a populated database that predates migration 4. Only the production rehearsal can
 prove that against real data; the guards stop it safely if that data needs reconciliation.
@@ -379,7 +385,7 @@ Financial data that users record after the cutover must survive any rollback.
   3. Re-enable traffic.
   - The database stays as it is, so every transaction, contribution, payment and notification recorded on the
     new release is kept.
-  - Phase 9 adds a sixth migration. Keep its retained identities: Down refuses their loss.
+  - Migration six adds retained deletion identities. Keep them: Down refuses their loss.
     An older API ignores them, so do not run that API with writes enabled as a rollback.
     Use a compatible recovery build or remain gated pending an approved recovery plan.
   - Rehearse compatibility with the specific previous API/MVC and installed APK versions. Do not
@@ -415,14 +421,16 @@ and exercise the unchanged three recurring IDs, including overdue and both budge
 Check shared unread totals/read state, isolation, duplicates and Android offline feedback.
 Do not infer worker-off status from old PID files alone. Current candidate evidence is in
 [E2E acceptance](../docs/audits/OWLI_E2E_Acceptance.md#notification-enhancement-continuation--28-november-2026).
-This delta is preparation for release; it does not certify production runtime or authorize
-`main` integration/deployment.
+This dated notification delta does not certify production runtime or authorize deployment.
+The later owner approval authorizes the repository release to main only.
 
 
 ## Final release record and checklist
 
-Development closeout is complete at `ec73858ef54a7323523f32989942220ca53461b1`; owner testing
-is recorded at its stated scope. Use the [single receiving-team checklist](../docs/FINAL_HANDOFF.md#final-receiving-team-handoff-checklist).
+Development closeout is complete at `5f34e8f1c5d717ba2b7f1bc04c6b4c03bc770039`; the owner
+approved its stable main release with documentation/CI-trigger updates. Record the final identical
+main/dev SHA and hosted results from the release PR. Owner testing retains its stated scope.
+Use the [single receiving-team checklist](../docs/FINAL_HANDOFF.md#final-receiving-team-handoff-checklist).
 Production cutover, administrator access, real-data migration/rollback rehearsal, private secrets,
 Cloudflare routing, release signing and actual production verification still belong to the
 receiving team. No operation in this guide was executed by this documentation closeout.

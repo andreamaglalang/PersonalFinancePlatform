@@ -28,7 +28,11 @@ Migration four has preconditions for recurring-bill data. Migration seven adds c
 dotnet ef migrations script 0 20261201144416_PersistCategoryIconCustomization --idempotent --project PersonalFinance.Infrastructure --startup-project PersonalFinance.Api --output artifacts/fresh-development.sql
 ```
 
-Create the ignored output directory first if necessary. After confirming the target is your new empty catalog, apply that reviewed script or use the explicitly targeted EF command:
+Create the ignored output directory first if necessary. The generated script is for review only;
+the deployment rehearsal documented SQL Server compilation problems when these guarded migrations
+were applied as raw scripts. Do not apply it through sqlcmd/SSMS. After confirming the target is
+your new empty catalog, use the explicitly targeted EF command below or the reviewed migration
+bundle described in [deployment](../../deployment/README.md):
 
 ```sh
 dotnet ef database update 20261201144416_PersistCategoryIconCustomization --project PersonalFinance.Infrastructure --startup-project PersonalFinance.Api

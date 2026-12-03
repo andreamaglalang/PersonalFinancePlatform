@@ -1,6 +1,6 @@
 # MOBDEV and ELECT3 requirements
 
-This is the current submission coverage map. Implemented source, historical runtime acceptance and fresh closeout results are distinct. See [closeout evidence](../audits/SUBMISSION_CLOSEOUT.md) and [academic traceability](../audits/OWLI_Academic_Traceability.md).
+This is the coverage map for the final stable submission on main, synchronized with dev for this release. Implemented source, historical runtime acceptance and fresh closeout results are distinct. See [closeout evidence](../audits/SUBMISSION_CLOSEOUT.md) and [academic traceability](../audits/OWLI_Academic_Traceability.md).
 
 | Requirement | Implemented coverage | Verification |
 | --- | --- | --- |

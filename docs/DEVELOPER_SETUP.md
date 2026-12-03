@@ -16,14 +16,19 @@ certificates, debug Android trust or the test-worker profile.
 - VS Code with the Microsoft C# extension for debugging; CLI startup needs no IDE.
   PowerShell 7 is needed only for the cross-platform verification script.
 
-Clone `dev`, then use a task branch from synchronized `origin/dev`:
+Clone the final stable submission from `main`:
 
 ```sh
-git clone --branch dev https://github.com/andreamaglalang/PersonalFinancePlatform.git OWLI
+git clone --branch main https://github.com/andreamaglalang/PersonalFinancePlatform.git OWLI
 cd OWLI
+dotnet build PersonalFinancePlatform.slnx
+```
+
+For future development, start a task branch from synchronized `origin/dev`:
+
+```sh
 git fetch origin
 git switch -c local/my-testing origin/dev
-dotnet build PersonalFinancePlatform.slnx
 ```
 
 If `dev` is checked out in another worktree, leave it there. `git worktree list`

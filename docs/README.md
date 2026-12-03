@@ -1,6 +1,6 @@
 # OWLI documentation
 
-Use these current guides for the submission source on `dev`. Dated reports describe their own snapshots and do not override current source or fresh verification.
+Use these current guides for the final stable submission on `main`, the default GitHub branch. `dev` remains the development/integration branch and is synchronized with `main` for this release. Dated reports describe their own snapshots and do not override current source or fresh verification.
 
 | Topic | Guide |
 | --- | --- |

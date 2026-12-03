@@ -25,9 +25,8 @@ winget install Microsoft.DotNet.SDK.10
 # SQL Server Express LocalDB: install from the SQL Server Express installer ("LocalDB" option) or with Visual Studio
 winget install Google.AndroidStudio
 
-git clone https://github.com/andreamaglalang/PersonalFinancePlatform.git OWLI
+git clone --branch main https://github.com/andreamaglalang/PersonalFinancePlatform.git OWLI
 cd OWLI
-git switch dev
 dotnet tool restore
 dotnet --list-sdks
 sqllocaldb info          # should list MSSQLLocalDB
