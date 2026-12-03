@@ -99,8 +99,9 @@ Reuse the verified public localhost certificate and existing debug signer.
 
 ## Coordinated local activation — separate approval required
 
-1. Review and commit this branch; publish a PR to `dev` only after owner approval.
-   Require configured .NET, SQL, Android and applicable review checks before merge.
+1. Pin the accepted stable release commit on `main`, synchronized with `dev` for this
+   release, and verify its .NET, SQL/worker and Android CI. The category implementation
+   is already integrated; operational activation still requires target-specific approval.
 2. Pin the approved merged commit. Preserve operational configuration, signing key,
    certificates, accounts and running version. Keep Cloudflared stopped and worker
    disabled. Inspect/reconcile pending Android operations using supported sync only.
