@@ -7,7 +7,9 @@ savings goals and financial reports across web and mobile. Approved additions (P
 - bidirectional synchronization;
 - an independent Hangfire console application.
 
-**Final implementation source:** `dev` `ec73858ef54a7323523f32989942220ca53461b1` (PRs #33–#38 merged).
+**Historical implementation snapshot:** `dev` `ec73858ef54a7323523f32989942220ca53461b1` (PRs #33–#38 merged).
+Current submission coverage and fresh results are in [requirements status](../developer-guide/REQUIREMENTS_STATUS.md)
+and [submission closeout](SUBMISSION_CLOSEOUT.md); the dated matrix below retains its original evidence scope.
 [Final closeout](../FINAL_HANDOFF.md) records exact dev-push CI PASS, owner-confirmed app/website testing,
 remaining limits and receiving-team responsibilities. Matrix scenarios/counts below retain their original
 recorded test-session scope; no comprehensive audit was repeated for documentation closeout.

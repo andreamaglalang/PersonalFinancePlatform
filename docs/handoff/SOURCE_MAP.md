@@ -1,5 +1,9 @@
 # Consolidation decisions
 
+> Historical source-consolidation record from 25 November. Current source has
+> seven EF migrations and one selected job family. See the
+> [submission reconciliation](../audits/SUBMISSION_CLOSEOUT.md) for the final disposition.
+
 The isolated branch starts at `integration/owli-platform` (`0731268`), which contains the Hermes handoff (`12fbf9a`) and merged Android budgets, currency, reports, FX, MVC administrator, backend reports/FX/Hangfire and admin-username feature lines. Every local PersonalFinance repository/worktree was inspected. Full branch names, original heads and dirty-file inventories are in [SOURCE_INVENTORY.json](SOURCE_INVENTORY.json). Original working directories and uncommitted files were left intact; no stash, reset, checkout, cleanup, database operation or deployment restart was used.
 
 | Component | Selected source |
@@ -11,7 +15,7 @@ The isolated branch starts at `integration/owli-platform` (`0731268`), which con
 | Administrator provisioning | Main working folder's current explicit username implementation and offline tests, layered on integrated source |
 | Alternative jobs / SQL checks | Main working folder's untracked automation classes and SQL-test projects retained; no SQL test was activated |
 
-`deployment/owli-server`, backend, FX, reports, MVC review, Hermes, Android budgets/currency/FX/reports worktrees were clean at inspection. Their compatible feature history was already integrated. The original Android folder is based on `36b6a9f` and has another, divergent set of live bills/savings/notifications and auth/cache changes. Blindly replacing integrated OWLI with it would lose the newer reports/currency/session integration. Its tracked and new Android source changes are preserved in [ANDROID_ALTERNATIVE_WIP.patch](ANDROID_ALTERNATIVE_WIP.patch), relative to `36b6a9f`, for selective porting. It is an inert recovery artifact, not applied to the active source and not certified as compatible. Its stale backend copy was not overlaid. The old `wip/android-worktree-snapshot-20261121` branch remains reference-only.
+`deployment/owli-server`, backend, FX, reports, MVC review, Hermes, Android budgets/currency/FX/reports worktrees were clean at inspection. Their compatible feature history was already integrated. The original Android folder is based on `36b6a9f` and has another, divergent set of live bills/savings/notifications and auth/cache changes. Blindly replacing integrated OWLI with it would lose the newer reports/currency/session integration. Its tracked and new Android source changes are preserved in the historical `ANDROID_ALTERNATIVE_WIP.patch` (recoverable from commit `8f33b58` in Git history; removed from the submission tree as superseded experimental source), relative to `36b6a9f`, for selective porting. It is an inert recovery artifact, not applied to the active source and not certified as compatible. Its stale backend copy was not overlaid. The old `wip/android-worktree-snapshot-20261121` branch remains reference-only.
 
 The alternative jobs are deliberately not registered with the active worker. They use different recurring IDs and SQL transaction behavior; a maintainer must choose and test one family before activation. The selected backend preserves the stable existing IDs and dedicated-storage validation.
 

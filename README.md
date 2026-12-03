@@ -1,27 +1,68 @@
 # OWLI — Personal Finance Platform
 
-**Local Phase 9 candidate:** [targeted corrections and migration requirements](docs/PHASE9_CORRECTIONS.md).
-Based on `dev` `10668d0`; not yet approved or merged. Subsequent deployment must use
-an explicitly approved `dev` commit, not `main` or a historical handoff.
+OWLI brings personal finance to Android and the web through one ASP.NET Core API and SQL Server database. It supports income and expenses, budgets, savings goals, recurring bills, reports, currency conversion and financial notifications.
 
-Android (Kotlin/Compose), ASP.NET Core MVC, Web API, EF Core SQL Server, and an independent optional Hangfire console worker.
+The submission integration branch is **`dev`**. `main` is the preserved release branch; a release merge requires explicit owner approval.
 
-**Start here:** [Persistent local setup and exact startup commands](docs/DEVELOPER_SETUP.md). After one-time private setup, run `dotnet run --project PersonalFinance.Api` and `dotnet run --project PersonalFinance.AdminMvc` in separate terminals. No per-terminal configuration exports are needed.
+## Applications
 
-**Development closeout:** [Final handoff and receiving-team checklist](docs/FINAL_HANDOFF.md).
-Final implementation source: `ec73858ef54a7323523f32989942220ca53461b1` on `dev`; PRs #33–#38 merged;
-[hosted CI passed](https://github.com/andreamaglalang/PersonalFinancePlatform/actions/runs/46097900708).
-The owner reports personally testing the app and website. Production deployment remains the receiving team's responsibility.
+| Component | Technology | Purpose |
+| --- | --- | --- |
+| Android | Kotlin, Jetpack Compose, Room | Personal finance, local history, offline creation and synchronization |
+| Web | ASP.NET Core MVC | Member portal and role-protected administrator pages |
+| API | ASP.NET Core 10, Identity, JWT | Shared authentication, validation, ownership and financial operations |
+| Persistence | EF Core 10, SQL Server | Financial records, ledgers, concurrency and historical exchange rates |
+| Worker | .NET 10 console host, Hangfire | Bill reminders, budget alerts and monthly summaries |
+| Exchange rates | Frankfurter HTTPS API | Reference rates and historical conversion snapshots |
 
-- [Current developer setup and API/MVC startup](docs/DEVELOPER_SETUP.md)
-- [Production deployment, SQL migration/backup/rollback, worker, Cloudflare and APK signing](deployment/README.md)
-- [Notification testing guide](docs/NOTIFICATION_TESTING.md)
-- [Verification evidence and final status](docs/FINAL_HANDOFF.md#verification-and-owner-acceptance)
-- [E2E acceptance](docs/audits/OWLI_E2E_Acceptance.md) and [academic traceability](docs/audits/OWLI_Academic_Traceability.md)
+The worker runs independently of the API with separate Hangfire storage. Financial results remain in the shared finance database.
 
-The [original handoff](docs/handoff/README.md), [issue history](docs/handoff/ISSUES.md) and
-[source consolidation](docs/handoff/SOURCE_MAP.md) are retained as dated references.
+## Get started
 
-Development uses permanent branch `dev`, initialized from the latest approved documentation commit on `handoff/owli-20261125`. Start temporary task branches from synchronized `dev` and integrate verified work back into it. Preserve handoff as the original baseline; reserve `main` for explicitly approved stable releases. See [Git workflow](docs/DEVELOPMENT_WORKFLOW.md), [shared agent instructions](AGENTS.md), and [Claude Code instructions](CLAUDE.md). Older developer-guide and Hermes reports remain historical references; use the current development setup for startup details.
+Install .NET SDK 10 and SQL Server. Android development also needs Android Studio, Java 17, Android SDK 36 and Build Tools 36.0.0.
 
-Use an approved local testing database, persistent private user secrets and your own trusted development certificate. Preserve existing credentials and databases. The API never hosts Hangfire; the worker is disabled by default. Its explicit development test profile validates disposable storage before activation. No personal records, original machine configuration, database backup, deployment credentials or original certificate are needed. Build and offline checks do not contact the existing database or deployment.
+```sh
+git clone --branch dev https://github.com/andreamaglalang/PersonalFinancePlatform.git OWLI
+cd OWLI
+dotnet build PersonalFinancePlatform.slnx
+```
+
+Follow [developer setup](docs/DEVELOPER_SETUP.md) for a fresh database, private configuration, local HTTPS and Android setup. Then start the API and MVC in separate terminals:
+
+```sh
+dotnet run --project PersonalFinance.Api
+dotnet run --project PersonalFinance.AdminMvc
+```
+
+Open the MVC HTTPS address printed at startup. Keep passwords, signing keys, certificates, connection strings, databases and real financial data outside Git.
+
+## Verify
+
+```powershell
+dotnet build PersonalFinancePlatform.slnx
+./tools/Test-Handoff.ps1
+```
+
+These executable harnesses require `dotnet run`; `dotnet test` alone does not execute them. See [verification](docs/developer-guide/VERIFICATION.md) for individual commands and disposable SQL checks. From `android/`:
+
+```sh
+./gradlew assembleDebug testDebugUnitTest testReleaseUnitTest lintDebug lintRelease compileDebugAndroidTestKotlin
+```
+
+Use `gradlew.bat` on Windows. Compilation of instrumentation sources does not execute device tests.
+
+## Documentation
+
+- [Documentation index](docs/README.md)
+- [Architecture](docs/developer-guide/ARCHITECTURE.md)
+- [MOBDEV and ELECT3 requirements](docs/developer-guide/REQUIREMENTS_STATUS.md)
+- [Final handoff](docs/FINAL_HANDOFF.md) and [submission closeout](docs/audits/SUBMISSION_CLOSEOUT.md)
+- [Deployment, backups, rollback and Android signing](deployment/README.md)
+- [API/client contracts](docs/backend-integration.md)
+- [Category customization and schema upgrades](docs/CATEGORY_CUSTOMIZATION.md)
+
+Administrator budgets/reports cover the signed-in administrator's own account. Android supports durable offline creation/retry and history; full offline edit/delete and closed-app synchronization are outside its implemented boundary. Notifications refresh through the clients rather than push, email or SMS.
+
+## Attribution
+
+OWLI was developed for the MOBDEV/ELECT3 academic project. Preserve author history and course-required assistance disclosures. Plus Jakarta Sans uses the SIL Open Font License; copies accompany the [web font](PersonalFinance.AdminMvc/wwwroot/fonts/PlusJakartaSans-OFL.txt) and [Android font](android/app/src/main/assets/licenses/plus_jakarta_sans_ofl.txt). Frankfurter provides reference exchange-rate data, not executable market quotes.
